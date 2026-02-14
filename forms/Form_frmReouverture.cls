@@ -59,7 +59,7 @@ End Sub
 ' Rechercher l'identifiant d'une categorie comptable par son code
 Private Function idCat(Cat As String) As Long
     Dim rst As DAO.Recordset
-    Set rst = CurrentDb.OpenRecordset("select id from cat where cpte= '" & Cat & "'", dbOpenSnapshot)
+    Set rst = CurrentDb.OpenRecordset("select id from cat where cpte= '" & EchapperSQL(Cat) & "'", dbOpenSnapshot)
     If Not rst.EOF Then
         idCat = Nz(rst!Id, 0)
     Else

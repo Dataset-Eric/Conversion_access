@@ -10,13 +10,13 @@ Attribute VB_Exposed = False
 '=============================================================
 ' Formulaire : Form_AchatsVentes
 ' Description : Formulaire principal des achats et ventes comptables
-'               Navigation, ajout de pièces et sélection de journaux
-' Dépendances : Form_frmPiece, Form_frmAVDetail
+'               Navigation, ajout de piï¿½ces et sï¿½lection de journaux
+' Dï¿½pendances : Form_frmPiece, Form_frmAVDetail
 '=============================================================
 Option Compare Database
 Option Explicit
 
-' Créer une nouvelle pièce comptable avec numéro auto-incrémenté
+' Crï¿½er une nouvelle piï¿½ce comptable avec numï¿½ro auto-incrï¿½mentï¿½
 Private Sub btnNouveau_Click()
     On Error GoTo erreur
     Dim SF As Object
@@ -25,7 +25,7 @@ Private Sub btnNouveau_Click()
     Set SF = Forms("AchatsVentes").Form("frmPiece")
     SF.SetFocus
     SF!Piece.SetFocus
-    'Trier sur les numéros de piece
+    'Trier sur les numï¿½ros de piece
     DoCmd.RunCommand acCmdSortAscending
     'Aller sur le dernier enregistrement
     DoCmd.GoToRecord , , acLast
@@ -43,7 +43,7 @@ erreur:
     Resume Fin
 End Sub
 
-' Naviguer vers l'enregistrement précédent
+' Naviguer vers l'enregistrement prï¿½cï¿½dent
 Private Sub btnPrec_Click()
 On Error GoTo Err_btnPrec_Click
 
@@ -122,11 +122,11 @@ End Sub
 
 Private Sub cboJou_AfterUpdate()
     On Error GoTo erreur
-    ' Rechercher l'enregistrement correspondant au contrôle.
+    ' Rechercher l'enregistrement correspondant au contrï¿½le.
     Dim rs As Object
 
     Set rs = Me.Recordset.Clone
-    rs.FindFirst "[CODEJ] = '" & Me![cboJou] & "'"
+    rs.FindFirst "[CODEJ] = '" & EchapperSQL(Me![cboJou]) & "'"
     If Not rs.NoMatch Then
         Me.Bookmark = rs.Bookmark
     End If

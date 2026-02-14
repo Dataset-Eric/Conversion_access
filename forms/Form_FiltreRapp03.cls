@@ -24,14 +24,14 @@ On Error GoTo Err_BtnRapport_Click
     Dim filtre As String
      
     If Not IsNull(Me.cboTypeCat) Then
-        filtre = filtre & "typecat1='" & Me.cboTypeCat & "' and "
+        filtre = filtre & "typecat1='" & EchapperSQL(Me.cboTypeCat) & "' and "
     End If
     
     If Not IsNull(Me.cboCpt1) And Not IsNull(Me.cboCpt2) Then
-        filtre = filtre & "cpte>='" & Me.cboCpt1 & "' and cpte<='" & Me.cboCpt2 & "'"
+        filtre = filtre & "cpte>='" & EchapperSQL(Me.cboCpt1) & "' and cpte<='" & EchapperSQL(Me.cboCpt2) & "'"
     End If
 
-    'Enlever le "and " final si présent
+    'Enlever le "and " final si prï¿½sent
     If Len(filtre) >= 5 And Right(filtre, 5) = " and " Then
         filtre = Left(filtre, Len(filtre) - 5)
     End If

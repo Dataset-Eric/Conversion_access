@@ -10,15 +10,15 @@ Attribute VB_Exposed = False
 '=============================================================
 ' Formulaire : Form_FinPrinc
 ' Description : Formulaire principal de gestion des extraits
-'               financiers (navigation, création, contrôle caisse)
-' Dépendances : Form_FinExt, Form_FinDet, Form_frmMenu,
+'               financiers (navigation, crï¿½ation, contrï¿½le caisse)
+' Dï¿½pendances : Form_FinExt, Form_FinDet, Form_frmMenu,
 '               Form_frmLiqBal
 '=============================================================
 Option Compare Database
 Option Explicit
 Dim fReserve As Form_FinPrinc
 
-' Crée un nouvel extrait financier avec numéro incrémenté et report du solde
+' Crï¿½e un nouvel extrait financier avec numï¿½ro incrï¿½mentï¿½ et report du solde
 Private Sub btnNouveau_Click()
     On Error GoTo erreur
     
@@ -33,14 +33,14 @@ Private Sub btnNouveau_Click()
     
     SF.SetFocus
     SF!Extrait.SetFocus
-    'Trier le sous formulaire par numéro d'extrait
+    'Trier le sous formulaire par numï¿½ro d'extrait
     'RunCommand acCmdSortAscending
     DoCmd.GoToRecord , , acLast
     
-    'Dernier numéro
+    'Dernier numï¿½ro
     numInt = SF!Extrait
 
-    'Dernière date
+    'Derniï¿½re date
     AncDate = SF!DateExtrait
 
     If Not IsNull(Form_FinPrinc.FinDet!Total) Then
@@ -68,7 +68,7 @@ erreur:
     Resume Fin
 End Sub
 
-' Navigue vers l'enregistrement précédent
+' Navigue vers l'enregistrement prï¿½cï¿½dent
 Private Sub btnPrec_Click()
 On Error GoTo Err_btnPrec_Click
 
@@ -104,12 +104,12 @@ Err_btnSuiv_Click:
     
 End Sub
 
-' Filtre les données selon le journal sélectionné
+' Filtre les donnï¿½es selon le journal sï¿½lectionnï¿½
 Private Sub cboJou_AfterUpdate()
     On Error GoTo erreur
     Dim rs As Object
     Set rs = Me.Recordset.Clone
-    rs.FindFirst "CodeJ='" & Me.cboJou & "'"
+    rs.FindFirst "CodeJ='" & EchapperSQL(Me.cboJou) & "'"
     Me.Bookmark = rs.Bookmark
     Call Dernier
 Fin:
@@ -121,7 +121,7 @@ erreur:
 End Sub
 
 
-' Organise les fenêtres en mosaïque horizontale
+' Organise les fenï¿½tres en mosaï¿½que horizontale
 Private Sub Commande38_Click()
     DoCmd.RunCommand acCmdTileHorizontally
 End Sub
@@ -155,7 +155,7 @@ erreur:
 
 End Sub
 
-' Gére la fermeture du formulaire
+' Gï¿½re la fermeture du formulaire
 Private Sub Form_Unload(Cancel As Integer)
     On Error GoTo erreur
     'Form_frmMenu.SetFocus
@@ -169,9 +169,9 @@ erreur:
     Resume Fin
 End Sub
 
-' Bascule vers la vue Réserve (ouvre une seconde instance filtrée)
+' Bascule vers la vue Rï¿½serve (ouvre une seconde instance filtrï¿½e)
 Private Sub BascRes_Click()
-On Error GoTo Err_Réserve_Click
+On Error GoTo Err_Rï¿½serve_Click
     If BascRes.Value = True Then
         'Minimiser le menu
         Form_frmMenu.SetFocus
@@ -186,16 +186,16 @@ On Error GoTo Err_Réserve_Click
     End If
 
 
-Exit_Réserve_Click:
+Exit_Rï¿½serve_Click:
     Exit Sub
 
-Err_Réserve_Click:
+Err_Rï¿½serve_Click:
     MsgBox Err.Description
-    Resume Exit_Réserve_Click
+    Resume Exit_Rï¿½serve_Click
     
 End Sub
 
-' Ouvre le formulaire de contrôle de caisse (liquidités/balance)
+' Ouvre le formulaire de contrï¿½le de caisse (liquiditï¿½s/balance)
 Private Sub btnControleCaisse_Click()
 On Error GoTo Err_btnControleCaisse_Click
 
@@ -213,7 +213,7 @@ Err_btnControleCaisse_Click:
     Resume Exit_btnControleCaisse_Click
     
 End Sub
-' Actualise les données du formulaire
+' Actualise les donnï¿½es du formulaire
 Private Sub btnActualiser_Click()
 On Error GoTo Err_btnActualiser_Click
 

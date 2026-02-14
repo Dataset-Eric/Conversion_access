@@ -20,7 +20,7 @@ Private Sub Piece_DblClick(Cancel As Integer)
 
 On Error GoTo erreur
 
-    DoCmd.OpenForm "AchatsVentes", acNormal, , "codeJ='" & Me.JOURNAL & "'"
+    DoCmd.OpenForm "AchatsVentes", acNormal, , "codeJ='" & EchapperSQL(Me.JOURNAL) & "'"
     DoCmd.FindRecord Me.Piece
     
 Fin:

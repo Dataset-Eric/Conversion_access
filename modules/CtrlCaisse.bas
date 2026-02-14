@@ -55,21 +55,21 @@ Public Function totalBal(ByVal DateTicket As Date, ByVal typeCtrl As ConstTypeCt
     Dim CodeOp As String
 
     If typeCtrl = ConstTypeCtrl.OFFIC Then
-        CodeOp = "REC_BAL"
+        CodeOp = CODEOP_BAL_OFFICIEL
     Else
-        CodeOp = "REC_BAL_ND"
+        CodeOp = CODEOP_BAL_COMPLET
     End If
 
     ssql = "SELECT H.DateTicket, SUM(H.montant*L.signe) AS Total"
     ssql = ssql & " FROM LiquideBalance L INNER JOIN LiquideBalanceHisto H ON L.CodeOp = H.CodeOp"
-    ssql = ssql & " WHERE l.codeOp like '" & CodeOp & "'"
+    ssql = ssql & " WHERE l.codeOp like '" & EchapperSQL(CodeOp) & "'"
 
     If typeCtrl = ConstTypeCtrl.OFFIC Then
         ssql = ssql & " and l.nd = false "
     End If
 
     ssql = ssql & " GROUP BY H.DateTicket"
-    ssql = ssql & " HAVING H.dateticket = #" & Format(DateTicket, "MM/dd/yyyy") & "#"
+    ssql = ssql & " HAVING H.dateticket = " & FormatDateSQL(DateTicket)
 
     Debug.Print ssql
     Set rst = CurrentDb.OpenRecordset(ssql, dbOpenForwardOnly)
@@ -96,8 +96,8 @@ Public Function ComptageTypePaiem(ByVal DateTicket As Date, ByVal TypePaiement A
 
     ssql = " SELECT Sum(Comptage.total) AS Total " & _
          " FROM TypeArgent INNER JOIN Comptage ON TypeArgent.CodeAg = Comptage.CodeTypePaiem " & _
-         " WHERE Comptage.jrnl='caiss' " & _
-         " AND Comptage.DateComptage=#" & Format(CDate(DateTicket), "yyyy/MM/dd") & "# " & _
+         " WHERE Comptage.jrnl='" & JOU_CAISSE & "' " & _
+         " AND Comptage.DateComptage=" & FormatDateSQL(DateTicket) & " " & _
          " And TypeArgent.IdPaiement = " & TypePaiement
 
     'Debug.Print ssql
@@ -126,9 +126,9 @@ Public Function ComptageHorsChequeRepas(ByVal DateTicket As Date) As Double
 
     ssql = "SELECT Comptage.jrnl, Sum(Comptage.total) AS Total" & _
             " FROM Comptage " & _
-            " WHERE Comptage.DateComptage=#" & Format(DateTicket, "yyyy/MM/dd") & "# AND Comptage.CodeTypePaiem Not Like 'chRep' " & _
+            " WHERE Comptage.DateComptage=" & FormatDateSQL(DateTicket) & " AND Comptage.CodeTypePaiem Not Like '" & TYPEPAIEM_CHEQUE_REPAS & "' " & _
             " GROUP BY Comptage.jrnl " & _
-            " HAVING Comptage.jrnl='caiss';"
+            " HAVING Comptage.jrnl='" & JOU_CAISSE & "';"
 
     Set rst = CurrentDb.OpenRecordset(ssql, dbOpenForwardOnly)
     'Debug.Print ssql
@@ -154,8 +154,8 @@ Public Function Virement(ByVal idJrnl As String, ByVal DateTicket As Date, ByVal
 
     ssql = "SELECT sum(d.Montant) AS total  " & _
             " FROM Tiers T inner join (paiemExt p inner join paiemDet d on p.id=d.idExt) on d.tiers = t.id " & _
-            " WHERE P.idJou = '" & idJrnl & "' and p.dateExtrait=#" & Format(DateTicket, "MM/dd/yyyy") & "#" & _
-            " AND T.ref='VI' and d.codeVi = '" & CodeVi & "'" & _
+            " WHERE P.idJou = '" & EchapperSQL(idJrnl) & "' and p.dateExtrait=" & FormatDateSQL(DateTicket) & _
+            " AND T.ref='" & TIERS_VIREMENT & "' and d.codeVi = '" & EchapperSQL(CodeVi) & "'" & _
             " GROUP BY p.dateExtrait "
 
     Set rst = CurrentDb.OpenRecordset(ssql, dbOpenForwardOnly)
@@ -183,9 +183,9 @@ Public Function totalTermPaiem(ByVal DateTicket As Date) As Double
 
     ssql = "SELECT H.DateTicket, l.nd , SUM(H.montant*L.signe) AS Total"
     ssql = ssql & " FROM LiquideBalance L INNER JOIN LiquideBalanceHisto H ON L.CodeOp = H.CodeOp"
-    ssql = ssql & " WHERE (l.codeOp = 'BANC' OR l.codeOp = 'VISA')"
+    ssql = ssql & " WHERE (l.codeOp = '" & CODEOP_BANCONTACT & "' OR l.codeOp = '" & CODEOP_VISA & "')"
     ssql = ssql & " GROUP BY H.DateTicket, l.nd"
-    ssql = ssql & " HAVING l.nd=false and H.dateticket = #" & Format(DateTicket, "MM/dd/yyyy") & "#"
+    ssql = ssql & " HAVING l.nd=false and H.dateticket = " & FormatDateSQL(DateTicket)
 
     'Debug.Print ssql
     Set rst = CurrentDb.OpenRecordset(ssql, dbOpenForwardOnly)
@@ -212,7 +212,7 @@ Public Function totalFondCaisse(ByVal DateTicket As Date) As Double
 
     ssql = "SELECT jrnl, datecomptage, sum(Total) as tot" & _
              " FROM comptage" & _
-             " WHERE jrnl = 'FC' and dateComptage = #" & Format(DateTicket, "MM/dd/yyyy") & "#" & _
+             " WHERE jrnl = '" & JOU_FOND_CAISSE & "' and dateComptage = " & FormatDateSQL(DateTicket) & _
              " GROUP BY jrnl, datecomptage "
 
     'Debug.Print ssql
@@ -237,7 +237,7 @@ Public Function SOLDEINI(ByVal IdJou As String, ByVal DateExtrait As Date) As Do
     Dim rst As DAO.Recordset
     Dim ssql As String
 
-    ssql = "select si from paiemExt where idJou='" & IdJou & "' and dateExtrait=#" & Format(DateExtrait, "MM/dd/yyyy") & "#;"
+    ssql = "select si from paiemExt where idJou='" & EchapperSQL(IdJou) & "' and dateExtrait=" & FormatDateSQL(DateExtrait) & ";"
 
     Set rst = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
 
@@ -263,7 +263,7 @@ Public Function BalanceCredit(ByVal DateTicket As Date, ByVal typeCtrl As ConstT
     Dim ssql As String
 
     ssql = "select sum(montant)*(-1) as total from balanceCredit "
-    ssql = ssql & " where dateTicket =#" & Format(DateTicket, "MM/dd/yyyy") & "#"
+    ssql = ssql & " where dateTicket =" & FormatDateSQL(DateTicket)
     If typeCtrl = OFFIC Then
         ssql = ssql & " and nd=false "
     End If
@@ -293,8 +293,8 @@ Public Function Mvt(ByVal idJrnl As String, ByVal DateTicket As Date, ByVal type
 
     ssql = "SELECT sum(d.Montant) AS total  "
     ssql = ssql & " FROM Tiers T inner join (paiemExt p inner join paiemDet d on p.id=d.idExt) on d.tiers = t.id "
-    ssql = ssql & " WHERE P.idJou = '" & idJrnl & "' and p.dateExtrait=#" & Format(DateTicket, "MM/dd/yyyy") & "#"
-    ssql = ssql & " AND T.ref <> 'COMPTOIR' AND T.ref<>'VI' AND T.REF <> '-ECART' AND T.REF <>'+ECART' "
+    ssql = ssql & " WHERE P.idJou = '" & EchapperSQL(idJrnl) & "' and p.dateExtrait=" & FormatDateSQL(DateTicket)
+    ssql = ssql & " AND T.ref <> '" & TIERS_COMPTOIR & "' AND T.ref<>'" & TIERS_VIREMENT & "' AND T.REF <> '" & TIERS_ECART_NEG & "' AND T.REF <>'" & TIERS_ECART_POS & "' "
     If typeCtrl = ConstTypeCtrl.OFFIC Then
         ssql = ssql & " and d.nd=false "
     End If
@@ -322,13 +322,13 @@ Public Function Comptage(ByVal idJrnl As String, ByVal DateTicket As Date) As Do
     Dim rst As DAO.Recordset
     Dim ssql As String
 
-    ssql = "select sum(total) as total from comptage where jrnl='" & idJrnl & "' and dateComptage=#" & Format(DateTicket, "MM/dd/yyyy") & "#;"
+    ssql = "select sum(total) as total from comptage where jrnl='" & EchapperSQL(idJrnl) & "' and dateComptage=" & FormatDateSQL(DateTicket) & ";"
 
     Set rst = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
 
     If Not rst.EOF Then
         If Not IsNull(rst!Total) Then
-            Comptage = Round(rst!Total, 2)
+            Comptage = Round(rst!Total, PRECISION_MONTANT)
         Else
             Comptage = 0
         End If
@@ -350,9 +350,9 @@ Public Function ecart(ByVal idJrnl As String, ByVal DateTicket As Date, ByVal co
     ssql = "SELECT PaiemExt.IdJou, PaiemExt.DateExtrait, Tiers.Ref, Sum(PaiemDet.Montant) AS total " & _
            " FROM Tiers INNER JOIN (PaiemExt INNER JOIN PaiemDet ON PaiemExt.Id = PaiemDet.IdExt) ON Tiers.id = PaiemDet.Tiers " & _
            " GROUP BY PaiemExt.IdJou, PaiemExt.DateExtrait, Tiers.Ref " & _
-           " HAVING PaiemExt.IdJou='" & idJrnl & "'" & _
-           "   AND PaiemExt.DateExtrait=#" & Format(DateTicket, "MM/dd/yyyy") & "#" & _
-           "   AND Tiers.Ref = '" & codeTiers & "';"
+           " HAVING PaiemExt.IdJou='" & EchapperSQL(idJrnl) & "'" & _
+           "   AND PaiemExt.DateExtrait=" & FormatDateSQL(DateTicket) & _
+           "   AND Tiers.Ref = '" & EchapperSQL(codeTiers) & "';"
 
     'Debug.Print ssql
 
@@ -360,7 +360,7 @@ Public Function ecart(ByVal idJrnl As String, ByVal DateTicket As Date, ByVal co
 
     If Not rst.EOF Then
         If Not IsNull(rst!Total) Then
-            ecart = Round(rst!Total, 2)
+            ecart = Round(rst!Total, PRECISION_MONTANT)
         Else
             ecart = 0
         End If

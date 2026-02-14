@@ -75,7 +75,7 @@ End Sub
 
 ' Ouvre la fiche categorie correspondant au compte en double-clic
 Private Sub cpte_DblClick(Cancel As Integer)
-    DoCmd.OpenForm "cat", , , "cpte='" & Me.Cpte & "'"
+    DoCmd.OpenForm "cat", , , "cpte='" & EchapperSQL(Me.Cpte) & "'"
 End Sub
 ' Ouvre le formulaire des types de categories
 Private Sub btnTypecat_Click()
@@ -84,7 +84,7 @@ On Error GoTo Err_btnTypecat_Click
     Dim stDocName As String
     Dim stLinkCriteria As String
 
-    stDocName = "Type Catégorie"
+    stDocName = "Type Catï¿½gorie"
     DoCmd.OpenForm stDocName, , , stLinkCriteria
 
 Exit_btnTypecat_Click:

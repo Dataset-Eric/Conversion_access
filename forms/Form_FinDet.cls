@@ -9,22 +9,22 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 '=============================================================
 ' Formulaire : Form_FinDet
-' Description : Dôtail des mouvements financiers (paiements)
+' Description : Dï¿½tail des mouvements financiers (paiements)
 '               Sous-formulaire de FinPrinc, affiche les lignes
 '               de paiement par extrait
-' Dépendances : FinPrinc, FinExt, TiersFacture, tables PaiemDet/Jou
+' Dï¿½pendances : FinPrinc, FinExt, TiersFacture, tables PaiemDet/Jou
 '=============================================================
 Option Compare Database
 Option Explicit
 
-' Date du dernier extrait (reportée entre les enregistrements)
+' Date du dernier extrait (reportï¿½e entre les enregistrements)
 Public DateExt As Date
 
 Private Sub RechTypePaiem()
     On Error GoTo erreur
     Dim rst As DAO.Recordset
     Dim ssql As String
-    ssql = "select codej, typepaiem from jou where codej='" & Forms!finprinc!CODEJ & "'"
+    ssql = "select codej, typepaiem from jou where codej='" & EchapperSQL(Forms!finprinc!CODEJ) & "'"
     Set rst = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
     If Not IsNull(rst!TypePaiem) And rst!TypePaiem <> "" Then
         Me.cboTypePaiem = rst!TypePaiem
@@ -45,13 +45,13 @@ Private Sub btnFactAuto_Click()
         Exit Sub
     End If
     
-    If Me.Payé = True Then
-        MsgBox "la facture est déjé lettrée"
+    If Me.Payï¿½ = True Then
+        MsgBox "la facture est dï¿½jï¿½ lettrï¿½e"
         Exit Sub
     End If
     
     If TypeTiers(Me.cboTiers) = "C" Or TypeTiers(Me.cboTiers) = "V" Then
-        MsgBox "Veuillez choisir une dépense"
+        MsgBox "Veuillez choisir une dï¿½pense"
         Exit Sub
     End If
     
@@ -73,7 +73,7 @@ End Sub
 Private Sub SauverDate()
 On Error GoTo erreur
     DoCmd.GoToRecord , , acLast
-    'Sauver date par défaut
+    'Sauver date par dï¿½faut
     If Not IsNull(Me.Date) Then
         DateExt = Me.Date
     End If
@@ -104,7 +104,7 @@ Private Sub VerifExt()
 
     On Error GoTo erreur
     If Me.IdExt = 0 Or IsNull(Me.IdExt) Then
-        MsgBox "Attention, veuillez d'abord entrer un numéro d'extrait!"
+        MsgBox "Attention, veuillez d'abord entrer un numï¿½ro d'extrait!"
         Me.Parent!FinExt.SetFocus
         Forms!finprinc!FinExt!Extrait.SetFocus
         Cancel = True
@@ -180,8 +180,8 @@ Private Sub LettrageAuto()
     Set f = Forms!TiersFacture
     Set rs = Form_TiersFactDet.RecordsetClone
     If rs.RecordCount = 1 Then
-        f.Form!TiersFact!Payé = True
-        Me.Payé = True
+        f.Form!TiersFact!Payï¿½ = True
+        Me.Payï¿½ = True
     End If
 End Sub
 
@@ -223,13 +223,13 @@ Private Function ctrlData() As Boolean
     If Me.Parent!FinExt.Form!Extrait <> 0 Then
         
         If IsNull(Me.cboTiers.Value) Or Me.cboTiers = "" Or Me.cboTiers = 0 Then
-            MsgBox "Le tiers est manquant, veuillez le complèter"
+            MsgBox "Le tiers est manquant, veuillez le complï¿½ter"
             Me.cboTiers.SetFocus
             flag = False
         End If
         
         If IsNull(Me.Date) Then
-            MsgBox "La date ne peut être null"
+            MsgBox "La date ne peut ï¿½tre null"
             flag = False
         Else
             If DateLimite(Me.Date, NbrAnnee) = True Then
@@ -237,7 +237,7 @@ Private Function ctrlData() As Boolean
             End If
         End If
         
-        If Me.cboTiers.Column(1) = "VI" Then
+        If Me.cboTiers.Column(1) = TIERS_VIREMENT Then
             If Me.cboCodeVi = "" Or IsNull(Me.cboCodeVi) Then
                 MsgBox "Veuillez entrer un type de virement interne"
                 Me.cboCodeVi.SetFocus
@@ -246,7 +246,7 @@ Private Function ctrlData() As Boolean
         End If
         ctrlData = flag
      Else
-        MsgBox ("Veuillez d'abord complèter l'extrait parent dans le formulaire à gauche de l'écran")
+        MsgBox ("Veuillez d'abord complï¿½ter l'extrait parent dans le formulaire ï¿½ gauche de l'ï¿½cran")
         ctrlData = flag
     End If
     

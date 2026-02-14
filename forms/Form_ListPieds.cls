@@ -35,7 +35,7 @@ Private Sub btnOk_Click()
     On Error GoTo erreur
     Dim fPiece As String
     Etat = EDITER
-    fPiece = "piece=" & Me.Piece & " and journal='" & Me.JOURNAL & "'"
+    fPiece = "piece=" & Me.Piece & " and journal='" & EchapperSQL(Me.JOURNAL) & "'"
     'Forms!frmmenu.gTypeJou = Me.TypeJou
     DoCmd.OpenForm "frmPieds", acNormal, , fPiece
     DoCmd.Close acForm, "frmRech"

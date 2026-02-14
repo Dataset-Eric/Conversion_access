@@ -11,7 +11,7 @@ Public Function NumSuivant(Tbl As String, champ As String, Jou As String) As Lon
     On Error GoTo erreur
     Dim ssql As String
     Dim rst As DAO.Recordset
-    ssql = "select max(" & champ & ")as maxnum from " & Tbl & " where journal='" & Jou & "'"
+    ssql = "select max(" & champ & ")as maxnum from " & Tbl & " where journal='" & EchapperSQL(Jou) & "'"
     Set rst = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
     If Not rst.EOF Then
         If IsNull(rst!maxnum) Then

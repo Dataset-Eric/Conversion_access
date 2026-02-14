@@ -42,16 +42,16 @@ Private Sub Piece_DblClick(Cancel As Integer)
     Dim ssql As String
     Dim TypeJou As String
     
-    ssql = "Select codeJ,TypeJ from Jou where codeJ='" & Me.JOURNAL & "'"
+    ssql = "Select codeJ,TypeJ from Jou where codeJ='" & EchapperSQL(Me.JOURNAL) & "'"
     
     Set rst = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
     TypeJou = rst!TYPEJ
     
     If TypeJou = "A" Or TypeJou = "V" Then
-        DoCmd.OpenForm "AchatsVentes", acNormal, , "CodeJ='" & Me.JOURNAL & "'"
+        DoCmd.OpenForm "AchatsVentes", acNormal, , "CodeJ='" & EchapperSQL(Me.JOURNAL) & "'"
         DoCmd.FindRecord Me.Piece
     ElseIf TypeJou = "F" Then
-        DoCmd.OpenForm "FinPrinc", acNormal, , "codeJ='" & Me.JOURNAL & "'"
+        DoCmd.OpenForm "FinPrinc", acNormal, , "codeJ='" & EchapperSQL(Me.JOURNAL) & "'"
         DoCmd.FindRecord Me.Piece
     Else
         MsgBox "Type du journal manquant ou inconnu !"

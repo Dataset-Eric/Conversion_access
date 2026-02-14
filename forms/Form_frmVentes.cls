@@ -11,7 +11,7 @@ Attribute VB_Exposed = False
 ' Formulaire : Form_frmVentes
 ' Description : Gestion des documents de vente (factures, devis, etc.)
 '               Permet l'ajout, la sauvegarde et la transformation de documents
-' Dépendances : Form_frmPiedsV, Form_frmLigneV, frmchoixjou
+' Dï¿½pendances : Form_frmPiedsV, Form_frmLigneV, frmchoixjou
 '=============================================================
 Option Compare Database
 Option Explicit
@@ -64,7 +64,7 @@ End Sub
 Private Sub btnTrsf_Click()
 On Error GoTo erreur
     If Me.frmPiedsV!Doc = 0 Or IsNull(Me.frmPiedsV!Doc) Then
-        MsgBox "Le document à transformer n'existe pas!"
+        MsgBox "Le document ï¿½ transformer n'existe pas!"
         Exit Sub
     End If
     DoCmd.OpenForm "frmchoixjou", acNormal, , , , acDialog
@@ -80,7 +80,7 @@ erreur:
 
 End Sub
 
-' Exécuter la transformation du document vers le journal de destination
+' Exï¿½cuter la transformation du document vers le journal de destination
 Public Sub Transf(jouDestination As String)
 On Error GoTo erreur
     Dim ssql As String
@@ -104,7 +104,7 @@ On Error GoTo erreur
     rPieds2!IdCli = rPieds!IdCli
     rPieds2!Ref = rPieds!Ref
     rPieds2!Rem = rPieds!Rem
-    rPieds2!Imprimé = False
+    rPieds2!Imprimï¿½ = False
     rPieds2!Acpt = rPieds!Acpt
     rPieds2.Update
     'Copier les lignes
@@ -131,7 +131,7 @@ End Sub
 Private Sub CopierLigne(ByVal AncId As Long, ByVal NouvId As Long)
 On Error GoTo erreur
     Dim ssql As String
-    'Requête d'ajout lignesv
+    'Requï¿½te d'ajout lignesv
     ssql = "Insert into lignesv (idArt,cle1,idVente,Designation,q,pu,Remise,TotalHtva,TauxTva, Tva, Total) " & _
     "select IdArt,cle1," & NouvId & ",Designation,q,pu,remise,TotalHtva,Tauxtva,tva,total " & _
     "from lignesv " & _
@@ -144,7 +144,7 @@ erreur:
     MsgBox Err.Number & " " & Err.Description
     Resume Fin
 End Sub
-' Supprimer l'ancien document après transformation (avec confirmation)
+' Supprimer l'ancien document aprï¿½s transformation (avec confirmation)
 Private Sub SuppLigne(ByVal AncId As Long)
 On Error GoTo erreur
     Dim rep As Long
@@ -162,14 +162,14 @@ erreur:
     Resume Fin
 End Sub
 
-' Filtrer les documents selon le journal sélectionné
+' Filtrer les documents selon le journal sï¿½lectionnï¿½
 Private Sub cboJou_AfterUpdate()
     On Error GoTo erreur
-    ' Rechercher l'enregistrement correspondant au contrôle.
+    ' Rechercher l'enregistrement correspondant au contrï¿½le.
     Dim rs As Object
     Me.FilterOn = False
     Set rs = Me.Recordset.Clone
-    rs.FindFirst "[Jou] = '" & Me![cboJou] & "'"
+    rs.FindFirst "[Jou] = '" & EchapperSQL(Me![cboJou]) & "'"
     If Not rs.NoMatch Then
         Me.Bookmark = rs.Bookmark
     End If
@@ -182,7 +182,7 @@ erreur:
 End Sub
 
 
-' Ouvrir l'aperçu avant impression du document de vente
+' Ouvrir l'aperï¿½u avant impression du document de vente
 Private Sub btnDoc_Click()
 On Error GoTo Err_btnDoc_Click
 
@@ -202,7 +202,7 @@ Err_btnDoc_Click:
     
 End Sub
 
-' Rafraîchir les lignes et le journal lors du changement d'enregistrement
+' Rafraï¿½chir les lignes et le journal lors du changement d'enregistrement
 Private Sub Form_Current()
     On Error GoTo erreur
     Forms!frmventes.Form!frmLigneV.Requery
@@ -229,7 +229,7 @@ erreur:
     MsgBox Err.Number & " " & Err.Description
     Resume Fin
 End Sub
-' Fermer le formulaire après sauvegarde
+' Fermer le formulaire aprï¿½s sauvegarde
 Private Sub btnClose_Click()
 On Error GoTo Err_btnClose_Click
 

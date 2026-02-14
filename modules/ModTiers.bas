@@ -60,7 +60,7 @@ Public Function RechTypeJouTiers(ByVal TypeTiers As String) As String
     Dim ssql As String
     Dim rst As DAO.Recordset
 
-    ssql = "select typeJou from typeTiers where typeTiers='" & TypeTiers & "'"
+    ssql = "select typeJou from typeTiers where typeTiers='" & EchapperSQL(TypeTiers) & "'"
     Set rst = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
 
     If Not rst.EOF Then
@@ -120,7 +120,7 @@ Public Function getRDTiers(ByVal TypeTiers As String) As String
     On Error GoTo erreur
     Dim ssql As String
     Dim rst As DAO.Recordset
-    ssql = "select rd from TypeTiers where typeTiers='" & TypeTiers & "'"
+    ssql = "select rd from TypeTiers where typeTiers='" & EchapperSQL(TypeTiers) & "'"
     Set rst = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
 
     If Not rst.EOF Then

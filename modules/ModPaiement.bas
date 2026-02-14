@@ -16,7 +16,7 @@ Public Function FctVCS(ByVal Code As String) As Boolean
     'on efface les / si il y en a
     VCS = Trim(Replace(Code, "/", ""))
     
-    If Len(VCS) <> 12 Then
+    If Len(VCS) <> VCS_LONGUEUR Then
         MsgBox "la longueur du VCS est incorrect"
         FctVCS = False
         Exit Function
@@ -25,8 +25,8 @@ Public Function FctVCS(ByVal Code As String) As Boolean
             MsgBox "le code VCS n'est pas num�ric"
             FctVCS = False
         Else
-            digit = Val(Right(VCS, 2))
-            If ResteModulo97(Left(VCS, 10)) = digit Then
+            digit = Val(Right(VCS, VCS_DIGITS_CONTROLE))
+            If ResteModulo97(Left(VCS, VCS_DIGITS_BASE)) = digit Then
                 FctVCS = True
             Else
                 FctVCS = False
@@ -49,7 +49,7 @@ Function ResteModulo97(ByVal str As String) As Integer
 
     Reste = 0
     For I = 0 To Len(str) - 1
-        Reste = (Reste * 10 + CInt(Mid(str, I + 1, 1))) Mod 97
+        Reste = (Reste * 10 + CInt(Mid(str, I + 1, 1))) Mod VCS_MODULO
     Next I
 
     ResteModulo97 = Reste

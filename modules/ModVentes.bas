@@ -12,7 +12,7 @@ Public Function FctTaux(Code As String) As Double
     On Error GoTo erreur
     Dim rst As DAO.Recordset
     Dim ssql As String
-    ssql = "select taux from tva where code='" & Code & "'"
+    ssql = "select taux from tva where code='" & EchapperSQL(Code) & "'"
     Set rst = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
     If Not rst.EOF Then
         FctTaux = Nz(rst!Taux, 0)
@@ -30,7 +30,7 @@ End Function
 ' Ouvre le formulaire frmVentes filtre sur un journal et positionne sur un document
 Public Sub RechDoc(Jou As String, Doc As Integer)
     On Error GoTo erreur
-    DoCmd.OpenForm "frmVentes", acNormal, , "Jou='" & Jou & "'"
+    DoCmd.OpenForm "frmVentes", acNormal, , "Jou='" & EchapperSQL(Jou) & "'"
     Forms!frmventes.Form!frmPiedsV.SetFocus
     DoCmd.FindRecord Doc
     
@@ -46,7 +46,7 @@ Public Function NumPieds(Jou As String) As Integer
     On Error GoTo erreur
     Dim ssql As String
     Dim rst As DAO.Recordset
-    ssql = "select max(DOC)as maxnum from piedsV where jou='" & Jou & "'"
+    ssql = "select max(DOC)as maxnum from piedsV where jou='" & EchapperSQL(Jou) & "'"
     Set rst = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
     If Not rst.EOF Then
         If IsNull(rst!maxnum) Then

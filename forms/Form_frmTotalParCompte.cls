@@ -37,5 +37,5 @@ End Sub
 
 ' Ouvre le formulaire Cat filtre sur le compte selectionne
 Private Sub Cpte_Click()
-    DoCmd.OpenForm "Cat", , , "cpte='" & Me.Cpte & "'"
+    DoCmd.OpenForm "Cat", , , "cpte='" & EchapperSQL(Me.Cpte) & "'"
 End Sub

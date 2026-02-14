@@ -18,7 +18,7 @@ Option Explicit
 ' Ouvre le detail de la categorie au double-clic sur le compte
 Private Sub cpte_DblClick(Cancel As Integer)
     On Error GoTo erreur
-    DoCmd.OpenForm "cat", , , "Cpte='" & Me.Cpte & "'"
+    DoCmd.OpenForm "cat", , , "Cpte='" & EchapperSQL(Me.Cpte) & "'"
     
 Fin:
     Exit Sub

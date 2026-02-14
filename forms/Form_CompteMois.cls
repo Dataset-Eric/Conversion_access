@@ -30,11 +30,11 @@ End Sub
 ' Recherche et positionne sur le type selectionne
 Private Sub Modifiable7_AfterUpdate()
     On Error GoTo erreur
-    ' Rechercher l'enregistrement correspondant au contrôle.
+    ' Rechercher l'enregistrement correspondant au contrï¿½le.
     Dim rs As Object
 
     Set rs = Me.Recordset.Clone
-    rs.FindFirst "[idType] = '" & Me![Modifiable7] & "'"
+    rs.FindFirst "[idType] = '" & EchapperSQL(Me![Modifiable7]) & "'"
     Me.Bookmark = rs.Bookmark
     
 Fin:

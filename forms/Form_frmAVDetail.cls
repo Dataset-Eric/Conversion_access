@@ -9,14 +9,14 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 '=============================================================
 ' Formulaire : Form_frmAVDetail
-' Description : Dôtail des achats/ventes - gestion des catégories,
+' Description : Dï¿½tail des achats/ventes - gestion des catï¿½gories,
 '               taux de TVA et calculs HTVA/TVA/Total
-' Dépendances : ModTiers, ModCat, Form_AchatsVentes
+' Dï¿½pendances : ModTiers, ModCat, Form_AchatsVentes
 '=============================================================
 Option Compare Database
 Option Explicit
 
-' Mettre à jour le taux de TVA après sélection de la catégorie
+' Mettre ï¿½ jour le taux de TVA aprï¿½s sï¿½lection de la catï¿½gorie
 Private Sub cbocat_AfterUpdate()
     On Error GoTo erreur
     majTaux
@@ -29,7 +29,7 @@ erreur:
 End Sub
 
 
-' Vérifier la cohérence du type RD entre le tiers et la catégorie
+' Vï¿½rifier la cohï¿½rence du type RD entre le tiers et la catï¿½gorie
 Private Sub cboCat_BeforeUpdate(Cancel As Integer)
     Dim IdTiers As Long
     Dim TypeTiers As String
@@ -42,29 +42,29 @@ Private Sub cboCat_BeforeUpdate(Cancel As Integer)
     rdCat = ModCat.getRDCat(Me.Cat)
     
     If rdTiers <> rdCat Then
-        MsgBox "Attention le type RD du tiers est différents du type RD de la catégorie"
+        MsgBox "Attention le type RD du tiers est diffï¿½rents du type RD de la catï¿½gorie"
         Cancel = True
     Else
         Cancel = False
     End If
 End Sub
 
-' Rafraîchir la liste des catégories lors de la prise de focus
+' Rafraï¿½chir la liste des catï¿½gories lors de la prise de focus
 Private Sub cboCat_GotFocus()
     Me.cboCat.Requery
 End Sub
 
-' Positionner le focus sur la catégorie à l'entrée du formulaire
+' Positionner le focus sur la catï¿½gorie ï¿½ l'entrï¿½e du formulaire
 Private Sub Form_GotFocus()
     Me.cboCat.SetFocus
 End Sub
 
 
-' Recalculer la TVA et le total après modification du montant HTVA
+' Recalculer la TVA et le total aprï¿½s modification du montant HTVA
 Private Sub Htva_AfterUpdate()
     On Error GoTo erreur
     Me.Tva = Me.Htva * (Me.Taux / 100)
-    Me.Total = Round(Me.Htva + Me.Tva, 2)
+    Me.Total = Round(Me.Htva + Me.Tva, PRECISION_MONTANT)
     
 Fin:
     Exit Sub
@@ -73,7 +73,7 @@ erreur:
     Resume Fin
     
 End Sub
-' Ouvrir le formulaire de gestion des catégories
+' Ouvrir le formulaire de gestion des catï¿½gories
 Private Sub btnCat_Click()
 On Error GoTo Err_btnCat_Click
 
@@ -92,7 +92,7 @@ Err_btnCat_Click:
     
 End Sub
 
-' Récupérer et appliquer le taux de TVA depuis la table des catégories
+' Rï¿½cupï¿½rer et appliquer le taux de TVA depuis la table des catï¿½gories
 Private Sub majTaux()
     On Error GoTo erreur
     Dim rst As DAO.Recordset
@@ -116,18 +116,18 @@ erreur:
     Resume Fin
 End Sub
 
-' Rafraîchir la liste des remarques
+' Rafraï¿½chir la liste des remarques
 Private Sub Rem_GotFocus()
     Me.Rem.Requery
 End Sub
 
-' Recalculer TVA et total après modification du taux
+' Recalculer TVA et total aprï¿½s modification du taux
 Private Sub Taux_AfterUpdate()
     Me.Tva = Me.Htva * Taux / 100
     Me.Total = Me.Htva + Me.Tva
 End Sub
 
-' Recalculer HTVA et TVA à partir du total TTC
+' Recalculer HTVA et TVA ï¿½ partir du total TTC
 Private Sub Total_AfterUpdate()
     Me.Htva = Me.Total / (1 + Taux / 100)
     Me.Tva = Me.Total - Me.Htva

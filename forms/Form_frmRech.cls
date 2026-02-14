@@ -28,7 +28,7 @@ Private Sub btnOk_Click()
     
     'ouvrir formulaire achat et filtrer les enregistrements
     If Me.cboJou <> "" Then
-        fJou = "journal='" & Me.cboJou & "'"
+        fJou = "journal='" & EchapperSQL(Me.cboJou) & "'"
     Else
         fJou = "(journal>=""A"" and journal<=""ZZZZZ"")"
     End If

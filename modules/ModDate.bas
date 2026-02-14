@@ -105,7 +105,7 @@ Public Function DateLimite(maDate As Date, NbrAnnee As Integer) As Boolean
     'modif du 8/12/2018 � la demande de fabrice
     'premi�re fature est en 2011
     If maDate <> "00:00:00" Then
-        If Year(maDate) < 2011 Then
+        If Year(maDate) < ANNEE_PREMIERE_FACTURE Then
             MsgBox "date trop loin dans le pass�"
             DateLimite = True
         Else

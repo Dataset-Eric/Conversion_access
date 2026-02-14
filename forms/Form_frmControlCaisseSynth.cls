@@ -45,7 +45,7 @@ Private Function SauverExt(ByVal Jou As String, ByVal datecaisse As Date) As Dou
     Dim rst As DAO.Recordset
     Dim ssql As String
 
-    ssql = "select * from paiemExt where idjou='" & Jou & "' and dateExtrait =#" & Format(datecaisse, "yyyy/MM/dd") & "#"
+    ssql = "select * from paiemExt where idjou='" & EchapperSQL(Jou) & "' and dateExtrait =" & FormatDateSQL(datecaisse)
 
     Set rst = CurrentDb.OpenRecordset(ssql, dbOpenDynaset)
 
@@ -75,7 +75,7 @@ Private Function NouvelExt(ByVal Jou As String) As Long
     Dim rst As DAO.Recordset
     Dim ssql As String
 
-    ssql = "select id, extrait from paiemExt where idjou='" & Jou & "' order by ID desC"
+    ssql = "select id, extrait from paiemExt where idjou='" & EchapperSQL(Jou) & "' order by ID desC"
     Set rst = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
 
     If Not rst.EOF Then
@@ -102,8 +102,8 @@ Private Sub btnGenVenteComptoir_Click()
     If Not IsNull(Me.T1) And Me.T1 <> "0" And IsNumeric(Me.T1) Then
     
         If MsgBox("Voulez-vous comptabiliser une vente comptoir de " & Me.T1 & " ?", vbYesNo) = vbYes Then
-            IdExt = SauverExt("CAISS", Me.DateSynth)
-            EcrCaisse IdExt, Me.DateSynth, "COMPTOIR", Me.T1, ""
+            IdExt = SauverExt(JOU_CAISSE, Me.DateSynth)
+            EcrCaisse IdExt, Me.DateSynth, TIERS_COMPTOIR, Me.T1, ""
             MsgBox "Le montant total des ventes comptoir a �t� ajout� � la caisse "
             
             If IsObjectLoaded("frmFin", acForm) Then
@@ -123,7 +123,7 @@ End Sub
 
 ' Comptabilise l'ecart de caisse
 Private Sub btnGenEcartCaisse_click()
-    AjoutEcart "CAISS", Me.T3
+    AjoutEcart JOU_CAISSE, Me.T3
 End Sub
 
 ' Comptabilise l'ecart de reserve
@@ -145,9 +145,9 @@ Private Sub AjoutEcart(ByVal Jou As String, ByVal ctrlEcart As control)
             IdExt = SauverExt(Jou, Me.DateSynth)
             
             If ecart > 0 Then
-                EcrCaisse IdExt, Me.DateSynth, "+ECART", ecart, ""
+                EcrCaisse IdExt, Me.DateSynth, TIERS_ECART_POS, ecart, ""
             Else
-                EcrCaisse IdExt, Me.DateSynth, "-ECART", ecart, ""
+                EcrCaisse IdExt, Me.DateSynth, TIERS_ECART_NEG, ecart, ""
             End If
             
             If IsObjectLoaded("frmFinPrinc", acForm) Then
@@ -191,10 +191,10 @@ On Error GoTo Err_btnVI_Click
             lReserve = CDbl(Me.txtReserve)
         End If
         
-        IdExt = SauverExt("CAISS", Me.DateSynth)
-        EcrCaisse IdExt, Me.DateSynth, "VI", lReserve, "CR"
+        IdExt = SauverExt(JOU_CAISSE, Me.DateSynth)
+        EcrCaisse IdExt, Me.DateSynth, TIERS_VIREMENT, lReserve, "CR"
         IdExt = SauverExt("RES", Me.DateSynth)
-        EcrCaisse IdExt, Me.DateSynth, "VI", lReserve * -1, "CR"
+        EcrCaisse IdExt, Me.DateSynth, TIERS_VIREMENT, lReserve * -1, "CR"
         MsgBox "Le transfert vers la r�serve a �t� enregistr� en caisse et en reserve"
         'Me.txtReserve = 0
         Form_FrmLiqBalJour.requeryFrm
@@ -219,7 +219,7 @@ Private Sub EcrCaisse(ByVal IdExt As Long, ByVal DateTicket As Date, ByVal Compt
     Dim IdTiers As Long
 
     'Teste l'existance du tiers
-    ssql = "select id from Tiers where ref='" & CompteTiers & "'"
+    ssql = "select id from Tiers where ref='" & EchapperSQL(CompteTiers) & "'"
     Set rstTiers = CurrentDb.OpenRecordset(ssql, dbOpenDynaset)
 
     'Tester l'existence du compte tiers et r�cup�rer son id
@@ -231,7 +231,7 @@ Private Sub EcrCaisse(ByVal IdExt As Long, ByVal DateTicket As Date, ByVal Compt
     End If
 
     'Tester si compte tiers est un VI et que le code VI est rempli
-    If CompteTiers = "VI" Then
+    If CompteTiers = TIERS_VIREMENT Then
         If CodeVi = "" Or IsNull(CodeVi) Then
             MsgBox "Veuillez d�finir un code VI"
             GoTo Fin
@@ -240,7 +240,7 @@ Private Sub EcrCaisse(ByVal IdExt As Long, ByVal DateTicket As Date, ByVal Compt
 
     ssql = "select paiemDet.id, idExt, paiemDet.[date], paiemDet.fact, paiemDet.tiers, paiemDet.typepaiem, paiemDet.montant, paiemDet.codeVi " & _
             " from paiemDet " & _
-            " where idext=" & IdExt & " and [date]=#" & Format(DateTicket, "yyyy/MM/dd") & "# and paiemDet.tiers=" & IdTiers
+            " where idext=" & IdExt & " and [date]=" & FormatDateSQL(DateTicket) & " and paiemDet.tiers=" & IdTiers
 
     Set rstPaiemDet = CurrentDb.OpenRecordset(ssql, dbOpenDynaset)
 

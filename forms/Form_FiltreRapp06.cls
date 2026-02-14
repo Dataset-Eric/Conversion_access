@@ -24,7 +24,7 @@ On Error GoTo Err_BtnRapport_Click
     Dim filtre As String
     
     If Not IsNull(Me.cboTypeTiers) Then
-        filtre = "Ttiers='" & Me.cboTypeTiers & "'"
+        filtre = "Ttiers='" & EchapperSQL(Me.cboTypeTiers) & "'"
     End If
     If Me.Dirty Then Me.Dirty = False
     stDocName = "TotalTiers"

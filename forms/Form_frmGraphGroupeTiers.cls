@@ -22,7 +22,7 @@ Private Sub cboTypeTiers_AfterUpdate()
     Dim rs As Object
 
     Set rs = Me.Recordset.Clone
-    rs.FindFirst "[GrTypeTiers] = '" & Me![cboTypeTiers] & "'"
+    rs.FindFirst "[GrTypeTiers] = '" & EchapperSQL(Me![cboTypeTiers]) & "'"
     If Not rs.NoMatch Then Me.Bookmark = rs.Bookmark
 Fin:
     Exit Sub

@@ -42,7 +42,7 @@ Public Function TotTitre(Compte As String) As Double
 
     ssql = "select sum(total) as Tot " & _
     "FROM [date],cat INNER JOIN (Pieds INNER JOIN Lignes ON Pieds.Id=Lignes.idPieds) ON Cat.id=Lignes.cat " & _
-    "WHERE Cat.Cpte like '" & Compte & "%' AND (pieds.Date>=[date].[Debut] and pieds.date<=[date].[fin])"
+    "WHERE Cat.Cpte like '" & EchapperSQL(Compte) & "%' AND (pieds.Date>=[date].[Debut] and pieds.date<=[date].[fin])"
 
     Set rst = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
 
