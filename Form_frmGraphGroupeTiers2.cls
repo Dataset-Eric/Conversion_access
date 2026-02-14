@@ -1,0 +1,71 @@
+VERSION 1.0 CLASS
+BEGIN
+  MultiUse = -1  'True
+END
+Attribute VB_Name = "Form_frmGraphGroupeTiers2"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = True
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = False
+Option Compare Database
+
+Private Sub cboTypeTiers_AfterUpdate()
+    Dim rs As Object
+
+    Set rs = Me.Recordset.Clone
+    rs.FindFirst "[GrTypeTiers] = '" & Me![cboTypeTiers] & "'"
+    Me.Bookmark = rs.Bookmark
+End Sub
+
+Private Sub cboTypeTiers_Change()
+    Me.graph1.Requery
+End Sub
+Private Sub Commande10_Click()
+On Error GoTo Err_Commande10_Click
+
+    Dim stDocName As String
+    Dim stLinkCriteria As String
+
+    stDocName = "Date"
+    DoCmd.OpenForm stDocName, , , stLinkCriteria
+
+Exit_Commande10_Click:
+    Exit Sub
+
+Err_Commande10_Click:
+    MsgBox Err.Description
+    Resume Exit_Commande10_Click
+    
+End Sub
+Private Sub BtnRapport_Click()
+On Error GoTo Err_BtnRapport_Click
+
+    Dim stDocName As String
+
+    stDocName = "RappGroupeTiers"
+    DoCmd.OpenReport stDocName, acPreview
+
+Exit_BtnRapport_Click:
+    Exit Sub
+
+Err_BtnRapport_Click:
+    MsgBox Err.Description
+    Resume Exit_BtnRapport_Click
+    
+End Sub
+Private Sub btnImprimer_Click()
+On Error GoTo Err_btnImprimer_Click
+
+    Dim stDocName As String
+
+    stDocName = "RappFinBaton"
+    DoCmd.OpenReport stDocName, acPreview
+
+Exit_btnImprimer_Click:
+    Exit Sub
+
+Err_btnImprimer_Click:
+    MsgBox Err.Description
+    Resume Exit_btnImprimer_Click
+    
+End Sub

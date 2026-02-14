@@ -1,0 +1,161 @@
+VERSION 1.0 CLASS
+BEGIN
+  MultiUse = -1  'True
+END
+Attribute VB_Name = "Form_frmPiece"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = True
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = False
+Option Compare Database
+Option Explicit
+
+Private Sub cboTiers_AfterUpdate()
+    On Error GoTo erreur
+    'recheche du compte par d�faut du tiers
+    Dim rst As ADODB.Recordset
+    Dim ssql As String
+    If Forms("achatsVentes").Form("frmAvDetail")!cboCat.Value = 0 Then
+        Set rst = New ADODB.Recordset
+        ssql = "select cpt,nomcat from tiers inner join cat on tiers.cpt=cat.id where tiers.id=" & Me.cboTiers
+        rst.Open ssql, CurrentProject.Connection, adOpenForwardOnly, adLockReadOnly
+        If Not rst.EOF Then
+            Forms("achatsVentes").Form("frmAvDetail")!cboCat.Value = rst!Cpt
+            Call majTaux
+        End If
+        Set rst = Nothing
+    End If
+Fin:
+    Exit Sub
+erreur:
+    MsgBox Err.Description
+    Resume Fin
+End Sub
+
+Private Sub btnTiers_LostFocus()
+    On Error GoTo erreur
+    Me.Parent.Form!frmPiece2.SetFocus
+    Me.Parent.Form!Echeance.SetFocus
+Fin:
+    Exit Sub
+erreur:
+    MsgBox Err.Description
+    Resume Fin
+End Sub
+
+Private Sub cboTiers_BeforeUpdate(Cancel As Integer)
+    Dim flag As Boolean
+    flag = False
+    flag = ModTiers.isValidTypeJou(Me.TiersId, Me.Parent!TYPEJ)
+    Cancel = Not flag
+End Sub
+
+Private Sub cboTiers_LostFocus()
+    On Error GoTo erreur
+    If Me.Dirty Then Me.Dirty = False
+    Me.Parent.Form!frmPiece2.Requery
+    Me.Parent.Form!frmPiece2.SetFocus
+    If Not IsNull(Me.Date) Then
+        Me.Parent.Form!frmPiece2!Annee = Year(Me.Date)
+    End If
+Fin:
+    Exit Sub
+erreur:
+    MsgBox Err.Description
+    Resume Fin:
+End Sub
+
+Private Sub Form_BeforeUpdate(Cancel As Integer)
+    If IsNull(Me.Date) Then
+        MsgBox "La date ne peut �tre nulle"
+        Cancel = True
+    Else
+        If DateLimite(Me.Date, NbrAnnee) = True Then
+            Cancel = True
+        End If
+    End If
+
+End Sub
+
+Sub Form_Current()
+
+    Dim ParentDocName As String
+
+    On Error Resume Next
+    ParentDocName = Me.Parent.Name
+
+    If Err <> 0 Then
+        GoTo Form_Current_Exit
+    Else
+        On Error GoTo Form_Current_Err
+        If Me.Dirty Then Me.Dirty = False
+        Me.Parent![frmPiece2].Requery
+        Me.Parent![frmAVDetail].Requery
+        
+    End If
+
+Form_Current_Exit:
+    Exit Sub
+
+Form_Current_Err:
+    MsgBox Error$
+    Resume Form_Current_Exit
+
+End Sub
+
+Public Sub majTaux()
+    On Error GoTo erreur
+    Dim rst As New ADODB.Recordset
+    Dim ssql As String
+    Dim sfCboCat As New SubForm
+    Set sfCboCat = Forms("AchatsVentes").Form("frmAvDetail")
+    If Not IsNull(sfCboCat!cboCat) Then
+        ssql = "select taux from cat where id=" & sfCboCat!cboCat
+        rst.Open ssql, CurrentProject.Connection, adOpenStatic, adLockReadOnly
+        If Not rst.EOF Then
+           sfCboCat!Taux = rst!Taux
+        End If
+    End If
+    rst.Close
+    Set rst = Nothing
+    
+Fin:
+    Exit Sub
+erreur:
+    MsgBox Err.Description
+    Resume Fin
+End Sub
+Private Sub btnTypeTiers_Click()
+On Error GoTo Err_btnTypeTiers_Click
+
+    Dim stDocName As String
+    Dim stLinkCriteria As String
+
+    stDocName = "TypeTiers"
+    DoCmd.OpenForm stDocName, , , stLinkCriteria
+
+Exit_btnTypeTiers_Click:
+    Exit Sub
+
+Err_btnTypeTiers_Click:
+    MsgBox Err.Description
+    Resume Exit_btnTypeTiers_Click
+    
+End Sub
+Private Sub btnSup_Click()
+On Error GoTo Err_btnSup_Click
+    Dim ssql As String
+    If MsgBox("Voulez-vous effacer cette facture !", vbYesNo, "SuppressiOn") = vbYes Then
+        ssql = "delete * from pieds where id=" & Me.Id
+        CurrentDb.Execute ssql, dbFailOnError
+        MsgBox "Facture effac�e !"
+        Me.Requery
+    End If
+Exit_btnSup_Click:
+    Exit Sub
+
+Err_btnSup_Click:
+    MsgBox Err.Description
+    Resume Exit_btnSup_Click
+    
+End Sub
