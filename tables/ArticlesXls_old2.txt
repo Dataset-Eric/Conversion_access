@@ -1,0 +1,24 @@
+==========================================
+ TABLE : ArticlesXls_old2
+==========================================
+
+CHAMPS :
+------------------------------------------------------------
+Nom                           Type           Taille    Requis
+------------------------------------------------------------
+ID                            Long           4         Non
+Store                         Text           255       Non
+Dept                          Double         8         Non
+Description                   Text           255       Non
+Group                         Double         8         Non
+PLU                           Double         8         Non
+EAN                           Double         8         Non
+Price1                        Currency       8         Non
+Piece                         Double         8         Non
+Familles                      Text           255       Non
+
+INDEX :
+------------------------------------------------------------
+  ID [CLÉ PRIMAIRE] [UNIQUE]
+    -> ID
+

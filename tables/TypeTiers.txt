@@ -1,0 +1,21 @@
+==========================================
+ TABLE : TypeTiers
+==========================================
+
+CHAMPS :
+------------------------------------------------------------
+Nom                           Type           Taille    Requis
+------------------------------------------------------------
+TypeTiers                     Text           1         Oui
+LibTypeTiers                  Text           50        Non
+Groupe                        Text           3         Non
+TypeJou                       Text           1         Non
+RD                            Text           1         Non
+
+INDEX :
+------------------------------------------------------------
+  {4AEEBBD0-0DA1-4280-B6C0-CC7B41F846EA}
+    -> Groupe
+  PrimaryKey [CLÉ PRIMAIRE] [UNIQUE]
+    -> TypeTiers
+

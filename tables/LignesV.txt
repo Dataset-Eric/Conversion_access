@@ -1,0 +1,38 @@
+==========================================
+ TABLE : LignesV
+==========================================
+
+CHAMPS :
+------------------------------------------------------------
+Nom                           Type           Taille    Requis
+------------------------------------------------------------
+Id                            Long           4         Non
+cle1                          Text           10        Non
+IdVente                       Long           4         Oui
+    Défaut : 0
+IdArt                         Long           4         Non
+    Défaut : 0
+Designation                   Text           50        Non
+Q                             Double         8         Non
+    Défaut : 1
+Pu                            Double         8         Non
+    Défaut : 0
+Remise                        Double         8         Non
+    Défaut : 0
+TotalHtva                     Double         8         Non
+    Défaut : 0
+TauxTva                       Double         8         Non
+    Défaut : 0
+Tva                           Double         8         Non
+    Défaut : 0
+Total                         Double         8         Non
+    Défaut : 0
+DateLiv                       Date/Time      8         Non
+
+INDEX :
+------------------------------------------------------------
+  {4EC556D1-2F58-447E-80CF-635F08F50BAD}
+    -> IdVente
+  PrimaryKey [CLÉ PRIMAIRE] [UNIQUE]
+    -> Id
+

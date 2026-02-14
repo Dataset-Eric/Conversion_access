@@ -1,0 +1,26 @@
+==========================================
+ TABLE : ParamAgee
+==========================================
+
+CHAMPS :
+------------------------------------------------------------
+Nom                           Type           Taille    Requis
+------------------------------------------------------------
+N°                            Long           4         Non
+TypeRapp                      Long           4         Non
+    Défaut : 0
+Annee                         Long           4         Non
+    Défaut : 0
+DateRef                       Date/Time      8         Non
+TypeTiers                     Text           1         Non
+TiersDe                       Text           50        Non
+TiersA                        Text           50        Non
+Lettrage                      Boolean        1         Non
+Detaillé                      Boolean        1         Non
+ClauseWhere                   Text           50        Non
+
+INDEX :
+------------------------------------------------------------
+  PrimaryKey [CLÉ PRIMAIRE] [UNIQUE]
+    -> N°
+

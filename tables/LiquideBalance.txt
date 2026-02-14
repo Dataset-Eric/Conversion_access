@@ -1,0 +1,20 @@
+==========================================
+ TABLE : LiquideBalance
+==========================================
+
+CHAMPS :
+------------------------------------------------------------
+Nom                           Type           Taille    Requis
+------------------------------------------------------------
+CodeOp                        Text           10        Oui
+Operation                     Text           255       Oui
+Signe                         Long           4         Oui
+Ordre                         Long           4         Oui
+ND                            Boolean        1         Non
+    Défaut : 0
+
+INDEX :
+------------------------------------------------------------
+  PrimaryKey [CLÉ PRIMAIRE] [UNIQUE]
+    -> CodeOp
+

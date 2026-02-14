@@ -1,0 +1,118 @@
+==========================================
+ RELATIONS DE LA BASE
+==========================================
+
+[C:\Users\etnic\Documents\Gargantua\Gestion\v3.0.0\Gestion_BE.accdb].{09C5CEBE-F65A-4389-9A42-8945190C77DF}
+  Table parent  : Pieds
+  Table enfant  : Lignes
+  Attributs     : Mise à jour en cascade, Suppression en cascade, N-N
+  Champ : id -> IdPieds
+
+[C:\Users\etnic\Documents\Gargantua\Gestion\v3.0.0\Gestion_BE.accdb].{1393571C-C088-4504-BCDB-96676A3EB4A0}
+  Table parent  : Tiers
+  Table enfant  : Pieds
+  Attributs     : Mise à jour en cascade, N-N
+  Champ : id -> TiersId
+
+[C:\Users\etnic\Documents\Gargantua\Gestion\v3.0.0\Gestion_BE.accdb].{236B8A5C-9485-4CC2-9CD6-77398D5D6537}
+  Table parent  : Jou
+  Table enfant  : Pieds
+  Attributs     : N-N
+  Champ : CODEJ -> Journal
+
+[C:\Users\etnic\Documents\Gargantua\Gestion\v3.0.0\Gestion_BE.accdb].{2AF44653-EB99-45ED-861B-6A18A4B2560D}
+  Table parent  : Cat
+  Table enfant  : Lignes
+  Attributs     : Mise à jour en cascade, N-N
+  Champ : Id -> Cat
+
+[C:\Users\etnic\Documents\Gargantua\Gestion\v3.0.0\Gestion_BE.accdb].{2CDD2540-B725-4D4E-9F4B-1E8F5D7869C9}
+  Table parent  : LiquideBalanceJour
+  Table enfant  : Comptage
+  Attributs     : Mise à jour en cascade, N-N
+  Champ : DateTicket -> DateComptage
+
+[C:\Users\etnic\Documents\Gargantua\Gestion\v3.0.0\Gestion_BE.accdb].{487B6E83-3CAB-4663-A5D4-B01751AD2077}
+  Table parent  : Tiers
+  Table enfant  : PaiemDet
+  Attributs     : Mise à jour en cascade, N-N
+  Champ : id -> Tiers
+
+[C:\Users\etnic\Documents\Gargantua\Gestion\v3.0.0\Gestion_BE.accdb].{4AEEBBD0-0DA1-4280-B6C0-CC7B41F846EA}
+  Table parent  : GrTypeTiers
+  Table enfant  : TypeTiers
+  Attributs     : Mise à jour en cascade, N-N
+  Champ : GrTypeTiers -> Groupe
+
+[C:\Users\etnic\Documents\Gargantua\Gestion\v3.0.0\Gestion_BE.accdb].{4EC556D1-2F58-447E-80CF-635F08F50BAD}
+  Table parent  : PiedsV
+  Table enfant  : LignesV
+  Attributs     : Mise à jour en cascade, Suppression en cascade, N-N
+  Champ : Id -> IdVente
+
+[C:\Users\etnic\Documents\Gargantua\Gestion\v3.0.0\Gestion_BE.accdb].{55CC12C3-6D0A-4B52-B8F0-8FC920124210}
+  Table parent  : PaiemExt
+  Table enfant  : PaiemDet
+  Attributs     : Mise à jour en cascade, Suppression en cascade, N-N
+  Champ : Id -> IdExt
+
+[C:\Users\etnic\Documents\Gargantua\Gestion\v3.0.0\Gestion_BE.accdb].{5A45C6A6-3CE9-482C-97E3-EDF05FC6856B}
+  Table parent  : TypeCat
+  Table enfant  : Cat
+  Attributs     : Mise à jour en cascade, N-N
+  Champ : idType -> TypeCat
+
+[C:\Users\etnic\Documents\Gargantua\Gestion\v3.0.0\Gestion_BE.accdb].{6D12F464-A321-4562-BC67-DBC9C692EFD7}
+  Table parent  : JouFact
+  Table enfant  : PiedsV
+  Attributs     : Mise à jour en cascade, N-N
+  Champ : Jou -> Jou
+
+[C:\Users\etnic\Documents\Gargantua\Gestion\v3.0.0\Gestion_BE.accdb].{702409FC-2B90-4378-A90E-55554A749049}
+  Table parent  : TypeTiers
+  Table enfant  : Tiers
+  Attributs     : Mise à jour en cascade, N-N
+  Champ : TypeTiers -> TypeTiers
+
+[C:\Users\etnic\Documents\Gargantua\Gestion\v3.0.0\Gestion_BE.accdb].{82F7E590-7BBB-4141-A4F5-DB237EE825C6}
+  Table parent  : Art
+  Table enfant  : LignesV
+  Attributs     : 1-1
+  Champ : Id -> IdArt
+
+[C:\Users\etnic\Documents\Gargantua\Gestion\v3.0.0\Gestion_BE.accdb].{B81A0CCD-E275-4686-BBD9-B3B33996E476}
+  Table parent  : LiquideBalanceJour
+  Table enfant  : LiquideBalanceHisto
+  Attributs     : Mise à jour en cascade, N-N
+  Champ : DateTicket -> DateTicket
+
+[C:\Users\etnic\Documents\Gargantua\Gestion\v3.0.0\Gestion_BE.accdb].{E122AD5B-5934-4C8E-AE60-66A1CDEA004A}
+  Table parent  : Jou
+  Table enfant  : PaiemExt
+  Attributs     : Mise à jour en cascade, N-N
+  Champ : CODEJ -> IdJou
+
+[C:\Users\etnic\Documents\Gargantua\Gestion\v3.0.0\Gestion_BE.accdb].{E77C6EF7-44C0-4630-AB82-0E1C8C882C9C}
+  Table parent  : GroupeTiers
+  Table enfant  : Tiers
+  Attributs     : N-N
+  Champ : ID -> GroupeTiers
+
+[C:\Users\etnic\Documents\Gargantua\Gestion\v3.0.0\Gestion_BE.accdb].{E7BF779F-B009-45A2-A3D3-34A53830621C}
+  Table parent  : LiquideBalance
+  Table enfant  : LiquideBalanceHisto
+  Attributs     : Mise à jour en cascade, N-N
+  Champ : CodeOp -> CodeOp
+
+[C:\Users\etnic\Documents\Gargantua\Gestion\v3.0.0\Gestion_BE.accdb].{FB08EB94-072E-4EB7-B835-3E1FEC92249F}
+  Table parent  : GroupeCompte
+  Table enfant  : Cat
+  Attributs     : N-N
+  Champ : Id -> Groupe
+
+[C:\Users\etnic\Documents\Gargantua\Gestion\v3.0.0\Gestion_BE.accdb].{FD9C244C-D40E-4CF3-BEF1-2FDC4B605694}
+  Table parent  : TypePaiem
+  Table enfant  : PaiemDet
+  Attributs     : Mise à jour en cascade, N-N
+  Champ : IdPaiem -> TypePaiem
+

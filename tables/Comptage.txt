@@ -1,0 +1,28 @@
+==========================================
+ TABLE : Comptage
+==========================================
+
+CHAMPS :
+------------------------------------------------------------
+Nom                           Type           Taille    Requis
+------------------------------------------------------------
+ID                            Long           4         Non
+jrnl                          Text           5         Non
+DateComptage                  Date/Time      8         Non
+CodeTypePaiem                 Text           10        Non
+Unite                         Single         4         Non
+Qte                           Long           4         Oui
+    Défaut : 0
+Total                         Single         4         Oui
+    Défaut : 0
+Rem                           Text           255       Non
+
+INDEX :
+------------------------------------------------------------
+  {2CDD2540-B725-4D4E-9F4B-1E8F5D7869C9}
+    -> DateComptage
+  CodeTypePaiem
+    -> CodeTypePaiem
+  PrimaryKey [CLÉ PRIMAIRE] [UNIQUE]
+    -> ID
+

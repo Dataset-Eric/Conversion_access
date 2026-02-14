@@ -1,0 +1,21 @@
+==========================================
+ TABLE : Etiquettes
+==========================================
+
+CHAMPS :
+------------------------------------------------------------
+Nom                           Type           Taille    Requis
+------------------------------------------------------------
+Id                            Long           4         Non
+Nom1                          Text           30        Non
+Prenom                        Text           30        Non
+Adresse                       Text           30        Non
+Cp                            Text           5         Non
+Ville                         Text           30        Non
+Cpte                          Text           15        Non
+
+INDEX :
+------------------------------------------------------------
+  PrimaryKey [CLÉ PRIMAIRE] [UNIQUE]
+    -> Id
+

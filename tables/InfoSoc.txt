@@ -1,0 +1,29 @@
+==========================================
+ TABLE : InfoSoc
+==========================================
+
+CHAMPS :
+------------------------------------------------------------
+Nom                           Type           Taille    Requis
+------------------------------------------------------------
+N°                            Long           4         Non
+NomSoc                        Text           20        Non
+AdresseSoc                    Text           35        Non
+CpSoc                         Text           6         Non
+VilleSoc                      Text           20        Non
+PaysSoc                       Text           20        Non
+TelSoc                        Text           15        Non
+FaxSoc                        Text           50        Non
+GsmSoc                        Text           15        Non
+NumTvaSoc                     Text           15        Non
+BqueSoc                       Text           20        Non
+Ligne1                        Text           255       Non
+Ligne2                        Text           255       Non
+
+INDEX :
+------------------------------------------------------------
+  NumTvaSoc
+    -> NumTvaSoc
+  PrimaryKey [CLÉ PRIMAIRE] [UNIQUE]
+    -> N°
+

@@ -1,0 +1,20 @@
+==========================================
+ TABLE : TypeArgent
+==========================================
+
+CHAMPS :
+------------------------------------------------------------
+Nom                           Type           Taille    Requis
+------------------------------------------------------------
+CodeAg                        Text           10        Oui
+DescAg                        Text           255       Non
+Unite                         Single         4         Non
+    Défaut : 0
+Ordre                         Long           4         Non
+IdPaiement                    Long           4         Non
+
+INDEX :
+------------------------------------------------------------
+  PrimaryKey [CLÉ PRIMAIRE] [UNIQUE]
+    -> CodeAg
+

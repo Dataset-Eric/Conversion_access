@@ -1,0 +1,23 @@
+==========================================
+ TABLE : LiquideBalanceHisto
+==========================================
+
+CHAMPS :
+------------------------------------------------------------
+Nom                           Type           Taille    Requis
+------------------------------------------------------------
+DateTicket                    Date/Time      8         Oui
+CodeOp                        Text           10        Oui
+Montant                       Currency       8         Oui
+    Défaut : 0
+
+INDEX :
+------------------------------------------------------------
+  {B81A0CCD-E275-4686-BBD9-B3B33996E476}
+    -> DateTicket
+  {E7BF779F-B009-45A2-A3D3-34A53830621C}
+    -> CodeOp
+  PrimaryKey [CLÉ PRIMAIRE] [UNIQUE]
+    -> DateTicket
+    -> CodeOp
+

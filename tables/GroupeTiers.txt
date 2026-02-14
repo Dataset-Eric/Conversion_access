@@ -1,0 +1,19 @@
+==========================================
+ TABLE : GroupeTiers
+==========================================
+
+CHAMPS :
+------------------------------------------------------------
+Nom                           Type           Taille    Requis
+------------------------------------------------------------
+ID                            Long           4         Non
+RefGroupeTiers                Text           10        Non
+GroupeTiers                   Text           50        Non
+
+INDEX :
+------------------------------------------------------------
+  GroupeTiersGroupeTiers
+    -> GroupeTiers
+  PrimaryKey [CLÉ PRIMAIRE] [UNIQUE]
+    -> ID
+

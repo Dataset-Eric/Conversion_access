@@ -1,0 +1,44 @@
+==========================================
+ TABLE : Tiers
+==========================================
+
+CHAMPS :
+------------------------------------------------------------
+Nom                           Type           Taille    Requis
+------------------------------------------------------------
+id                            Long           4         Non
+Ref                           Text           50        Non
+Nom                           Text           50        Non
+TypeTiers                     Text           1         Non
+Adresse                       Text           50        Non
+cp                            Text           50        Non
+ville                         Text           50        Non
+Tel                           Text           50        Non
+Gsm                           Text           50        Non
+Fax                           Text           50        Non
+Bque                          Text           50        Non
+Cpt                           Long           4         Non
+    Défaut : 0
+Type                          Long           4         Non
+    Défaut : 0
+Contact                       Text           50        Non
+Tva                           Text           50        Non
+Remise                        Long           4         Non
+    Défaut : 0
+Memo                          Memo           0         Non
+Pays                          Text           50        Non
+GroupeTiers                   Long           4         Non
+    Défaut : 0
+FactAuto                      Boolean        1         Non
+
+INDEX :
+------------------------------------------------------------
+  {702409FC-2B90-4378-A90E-55554A749049}
+    -> TypeTiers
+  {E77C6EF7-44C0-4630-AB82-0E1C8C882C9C}
+    -> GroupeTiers
+  PrimaryKey [CLÉ PRIMAIRE] [UNIQUE]
+    -> id
+  Ref [UNIQUE]
+    -> Ref
+

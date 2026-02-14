@@ -1,0 +1,23 @@
+==========================================
+ TABLE : ParamFactAuto
+==========================================
+
+CHAMPS :
+------------------------------------------------------------
+Nom                           Type           Taille    Requis
+------------------------------------------------------------
+N°                            Long           4         Non
+Annee                         Long           4         Non
+    Défaut : 0
+DateDebut                     Date/Time      8         Non
+DateFin                       Date/Time      8         Non
+JrnlFactAuto                  Text           5         Non
+TypeTiers                     Text           1         Non
+DateFacture                   Date/Time      8         Non
+RemFacture                    Text           50        Non
+
+INDEX :
+------------------------------------------------------------
+  PrimaryKey [CLÉ PRIMAIRE] [UNIQUE]
+    -> N°
+

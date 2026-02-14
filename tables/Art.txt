@@ -1,0 +1,43 @@
+==========================================
+ TABLE : Art
+==========================================
+
+CHAMPS :
+------------------------------------------------------------
+Nom                           Type           Taille    Requis
+------------------------------------------------------------
+Id                            Long           4         Non
+Cle1                          Text           10        Non
+Cle2                          Text           10        Non
+Cle3                          Text           10        Non
+Designation                   Text           100       Non
+Fam1                          Long           4         Non
+    Défaut : 0
+Fam2                          Long           4         Non
+    Défaut : 0
+Fam3                          Long           4         Non
+    Défaut : 0
+Cat1                          Long           4         Non
+    Défaut : 0
+Cat2                          Long           4         Non
+    Défaut : 0
+Cat3                          Long           4         Non
+    Défaut : 0
+Pu                            Double         8         Non
+    Défaut : 0
+TauxTva                       Double         8         Non
+    Défaut : 0
+Tva                           Double         8         Non
+    Défaut : 0
+Tvac                          Double         8         Non
+    Défaut : 0
+PaHtva                        Double         8         Non
+    Défaut : 0
+Rem                           Text           255       Non
+Memo                          Memo           0         Non
+
+INDEX :
+------------------------------------------------------------
+  PrimaryKey [CLÉ PRIMAIRE] [UNIQUE]
+    -> Id
+

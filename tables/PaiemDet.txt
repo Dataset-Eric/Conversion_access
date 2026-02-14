@@ -1,0 +1,45 @@
+==========================================
+ TABLE : PaiemDet
+==========================================
+
+CHAMPS :
+------------------------------------------------------------
+Nom                           Type           Taille    Requis
+------------------------------------------------------------
+id                            Long           4         Non
+IdExt                         Long           4         Oui
+    Défaut : 0
+Date                          Date/Time      8         Non
+fact                          Text           50        Non
+Tiers                         Long           4         Non
+    Défaut : 0
+TypePaiem                     Long           4         Oui
+    Défaut : 0
+Rem                           Text           50        Non
+Montant                       Currency       8         Non
+    Défaut : 0
+DateEnc                       Date/Time      8         Non
+    Défaut : now()
+Payé                          Boolean        1         Non
+vcs                           Text           12        Non
+ND                            Boolean        1         Non
+    Défaut : 0
+CodeVi                        Text           2         Non
+
+INDEX :
+------------------------------------------------------------
+  {487B6E83-3CAB-4663-A5D4-B01751AD2077}
+    -> Tiers
+  {55CC12C3-6D0A-4B52-B8F0-8FC920124210}
+    -> IdExt
+  {FD9C244C-D40E-4CF3-BEF1-2FDC4B605694}
+    -> TypePaiem
+  CodeVi
+    -> CodeVi
+  IdExt
+    -> IdExt
+  PrimaryKey [CLÉ PRIMAIRE] [UNIQUE]
+    -> id
+  TypePaiem
+    -> TypePaiem
+

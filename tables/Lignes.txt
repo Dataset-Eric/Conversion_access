@@ -1,0 +1,37 @@
+==========================================
+ TABLE : Lignes
+==========================================
+
+CHAMPS :
+------------------------------------------------------------
+Nom                           Type           Taille    Requis
+------------------------------------------------------------
+Id                            Long           4         Non
+IdPieds                       Long           4         Oui
+    Défaut : 0
+Cat                           Long           4         Oui
+    Défaut : 0
+Taux                          Single         4         Non
+    Défaut : 0
+Htva                          Currency       8         Non
+    Défaut : 0
+Tva                           Currency       8         Non
+    Défaut : 0
+Total                         Currency       8         Non
+    Défaut : 0
+Rem                           Text           100       Non
+flag                          Boolean        1         Non
+
+INDEX :
+------------------------------------------------------------
+  {09C5CEBE-F65A-4389-9A42-8945190C77DF}
+    -> IdPieds
+  {2AF44653-EB99-45ED-861B-6A18A4B2560D}
+    -> Cat
+  Cat
+    -> Cat
+  IdPieds
+    -> IdPieds
+  PrimaryKey [CLÉ PRIMAIRE] [UNIQUE]
+    -> Id
+

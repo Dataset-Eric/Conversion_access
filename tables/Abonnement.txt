@@ -1,0 +1,75 @@
+==========================================
+ TABLE : Abonnement
+==========================================
+
+CHAMPS :
+------------------------------------------------------------
+Nom                           Type           Taille    Requis
+------------------------------------------------------------
+Id                            Long           4         Non
+IdTiers                       Long           4         Oui
+    Défaut : 0
+    Description : Numéro du client ou du fournisseur
+Montant                       Double         8         Non
+    Défaut : 0
+    Description : Montant périodique
+Comment                       Text           50        Non
+    Description : Remarque
+TypePeriod                    Byte           1         Non
+    Défaut : 1
+    Description : 1:Quotidien 2:Hebdomadaire 3:Mensuel 4:Annuel
+Methode                       Byte           1         Non
+    Défaut : 1
+    Description : 1:n fois par jour,sem,mois,annee  2:lundi à dimanche ou nieme jour de la sem ou nieme jour de la semaine du mois
+IntervJour                    Integer        2         Non
+    Défaut : 1
+    Description : tous les n jours  (TypePeriode 1 ; Methode 1)
+IntervSem                     Integer        2         Non
+    Défaut : 1
+    Description : toutes les n semaines (typePeriod 2 ; Methode 1)
+Lundi                         Boolean        1         Non
+    Description : tous les n jour de la semaine (typePeriod 2; method 2)
+Mardi                         Boolean        1         Non
+    Description : tous les n jour de la semaine (typePeriod 2; method 2)
+Mercredi                      Boolean        1         Non
+    Description : tous les n jour de la semaine (typePeriod 2; method 2)
+Jeudi                         Boolean        1         Non
+    Description : tous les n jour de la semaine (typePeriod 2; method 2)
+Vendredi                      Boolean        1         Non
+    Description : tous les n jour de la semaine (typePeriod 2; method 2)
+Samedi                        Boolean        1         Non
+    Description : tous les n jour de la semaine (typePeriod 2; method 2)
+Dimanche                      Boolean        1         Non
+    Description : tous les n jour de la semaine (typePeriod 2; method 2)
+IntervMois                    Integer        2         Non
+    Défaut : 1
+    Description : tous les n mois (typePeriod 3; method 1 et method 2)
+Nieme                         Byte           1         Non
+    Défaut : 1
+    Description : 1:Premier 2:Deuxième 3:Troisième 4:Quatrième 5:Dernier (typePeriod 3 et method 2) et (typePeriod 4 method 2)
+JourSem                       Byte           1         Non
+    Défaut : 1
+    Description : 1:Lundi 2:Mardi 3:Mercredi 4:Jeudi 5:Vendredi 6:Samedi 7:Dimanche (typePeriod 3 et method 2) et typePeriod 4 et method 2)
+JourMois                      Integer        2         Non
+    Défaut : 1
+    Description : Jours du mois entier de 1 à 29,30 ou 31 en fonction du mois (typePeriod 4 et method 1) et (typePeriod4 et method 2)
+Mois                          Integer        2         Non
+    Défaut : 1
+    Description : 1:Janvier à 12 décembre
+DateDebut                     Date/Time      8         Non
+    Défaut : Format(Now(),"dd/mm/yyyy")
+    Description : Date de début
+DateFin                       Date/Time      8         Non
+    Défaut : Format(Now(),"dd/mm/yyyy")
+    Description : Date de fin
+Occurrence                    Integer        2         Non
+    Défaut : 1
+    Description : Nombre d'occurrences
+
+INDEX :
+------------------------------------------------------------
+  IdTiers
+    -> IdTiers
+  PrimaryKey [CLÉ PRIMAIRE] [UNIQUE]
+    -> Id
+

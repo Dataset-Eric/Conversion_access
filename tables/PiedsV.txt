@@ -1,0 +1,70 @@
+==========================================
+ TABLE : PiedsV
+==========================================
+
+CHAMPS :
+------------------------------------------------------------
+Nom                           Type           Taille    Requis
+------------------------------------------------------------
+Id                            Long           4         Non
+Doc                           Long           4         Oui
+    Défaut : 0
+Jou                           Text           5         Oui
+Date                          Date/Time      8         Oui
+DateEch                       Date/Time      8         Non
+IdCli                         Long           4         Non
+    Défaut : 0
+Ref                           Text           20        Non
+rem                           Text           255       Non
+TotHtva                       Double         8         Non
+    Défaut : 0
+TotTva                        Double         8         Non
+    Défaut : 0
+TotTvac                       Double         8         Non
+    Défaut : 0
+Tva1                          Double         8         Non
+    Défaut : 0
+Tva2                          Double         8         Non
+    Défaut : 0
+Tva3                          Double         8         Non
+    Défaut : 0
+Tva4                          Double         8         Non
+    Défaut : 0
+Tva5                          Double         8         Non
+    Défaut : 0
+Htva1                         Double         8         Non
+    Défaut : 0
+Htva2                         Double         8         Non
+    Défaut : 0
+Htva3                         Double         8         Non
+    Défaut : 0
+Htva4                         Double         8         Non
+    Défaut : 0
+Htva5                         Double         8         Non
+    Défaut : 0
+TvaC1                         Double         8         Non
+    Défaut : 0
+TvaC2                         Double         8         Non
+    Défaut : 0
+TvaC3                         Double         8         Non
+    Défaut : 0
+TvaC4                         Double         8         Non
+    Défaut : 0
+TvaC5                         Double         8         Non
+    Défaut : 0
+Imprimé                       Boolean        1         Non
+Acpt                          Double         8         Non
+    Défaut : 0
+
+INDEX :
+------------------------------------------------------------
+  {6D12F464-A321-4562-BC67-DBC9C692EFD7}
+    -> Jou
+  JouDoc [UNIQUE]
+    -> Jou
+    -> Doc
+  Num
+    -> Doc
+  PrimaryKey [CLÉ PRIMAIRE] [UNIQUE]
+    -> Id
+

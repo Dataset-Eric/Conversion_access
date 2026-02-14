@@ -1,0 +1,42 @@
+==========================================
+ TABLE : ArticlesXls
+==========================================
+
+CHAMPS :
+------------------------------------------------------------
+Nom                           Type           Taille    Requis
+------------------------------------------------------------
+Dept                          Double         8         Non
+Store                         Text           255       Non
+Group                         Double         8         Non
+Description                   Text           255       Non
+PLU                           Double         8         Non
+EAN                           Text           255       Non
+Price1                        Currency       8         Non
+Price2                        Currency       8         Non
+Tar                           Double         8         Non
+Vat                           Double         8         Non
+Cost                          Currency       8         Non
+QtyPrice1                     Currency       8         Non
+QtyLimit1                     Double         8         Non
+QtyPrice2                     Currency       8         Non
+Piece                         Double         8         Non
+QtyLimit2                     Double         8         Non
+Locked                        Boolean        1         Non
+Overwrite                     Boolean        1         Non
+Reduction                     Boolean        1         Non
+Info                          Text           255       Non
+Supplier                      Text           255       Non
+Recipe                        Double         8         Non
+Ticket                        Double         8         Non
+BestBy                        Double         8         Non
+Trace                         Double         8         Non
+Fixed                         Double         8         Non
+ID                            Long           4         Non
+Ingredients                   Text           255       Non
+
+INDEX :
+------------------------------------------------------------
+  ID [CLÉ PRIMAIRE] [UNIQUE]
+    -> ID
+

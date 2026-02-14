@@ -1,0 +1,21 @@
+==========================================
+ TABLE : AboTmp
+==========================================
+
+CHAMPS :
+------------------------------------------------------------
+Nom                           Type           Taille    Requis
+------------------------------------------------------------
+ID                            Long           4         Non
+Tiers                         Long           4         Non
+    Défaut : 0
+Date                          Date/Time      8         Non
+Montant                       Autre(20)      16        Non
+    Défaut : 0
+Ignorer                       Boolean        1         Non
+
+INDEX :
+------------------------------------------------------------
+  PrimaryKey [CLÉ PRIMAIRE] [UNIQUE]
+    -> ID
+

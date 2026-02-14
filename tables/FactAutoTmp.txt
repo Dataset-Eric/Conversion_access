@@ -1,0 +1,16 @@
+==========================================
+ TABLE : FactAutoTmp
+==========================================
+
+CHAMPS :
+------------------------------------------------------------
+Nom                           Type           Taille    Requis
+------------------------------------------------------------
+annee                         Long           4         Non
+TypeTiers                     Text           1         Non
+TiersId                       Long           4         Non
+TotPay                        Double         8         Non
+TotFact                       Double         8         Non
+Solde                         Double         8         Non
+FactAuto                      Boolean        1         Non
+

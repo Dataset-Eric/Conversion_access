@@ -1,0 +1,41 @@
+==========================================
+ TABLE : Pieds
+==========================================
+
+CHAMPS :
+------------------------------------------------------------
+Nom                           Type           Taille    Requis
+------------------------------------------------------------
+id                            Long           4         Non
+Journal                       Text           50        Non
+Piece                         Long           4         Non
+    Défaut : 0
+TiersId                       Long           4         Oui
+    Défaut : 0
+Type                          Text           1         Non
+    Description : A:achats V:ventes
+Date                          Date/Time      8         Non
+Echeance                      Date/Time      8         Non
+RefDoc                        Text           50        Non
+Rem                           Text           255       Non
+DateEnc                       Date/Time      8         Non
+    Défaut : now()
+Annee                         Long           4         Non
+payé                          Boolean        1         Non
+ouv                           Boolean        1         Non
+vcs                           Text           12        Non
+
+INDEX :
+------------------------------------------------------------
+  {1393571C-C088-4504-BCDB-96676A3EB4A0}
+    -> TiersId
+  {236B8A5C-9485-4CC2-9CD6-77398D5D6537}
+    -> Journal
+  JouPiece [UNIQUE]
+    -> Journal
+    -> Piece
+  PrimaryKey [CLÉ PRIMAIRE] [UNIQUE]
+    -> id
+  TiersId
+    -> TiersId
+

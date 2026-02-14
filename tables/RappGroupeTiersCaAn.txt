@@ -1,0 +1,25 @@
+==========================================
+ TABLE : RappGroupeTiersCaAn
+==========================================
+
+CHAMPS :
+------------------------------------------------------------
+Nom                           Type           Taille    Requis
+------------------------------------------------------------
+Groupe                        Text           3         Non
+TypeTiers                     Text           1         Non
+LibTypeTiers                  Text           50        Non
+RefGroupeTiers                Text           10        Non
+GroupeTiers                   Text           50        Non
+Ref                           Text           50        Non
+Nom                           Text           50        Non
+Annee                         Long           4         Non
+debut                         Date/Time      8         Non
+fin                           Date/Time      8         Non
+Total1                        Currency       8         Non
+CA1                           Currency       8         Non
+P1                            Double         8         Non
+Total2                        Currency       8         Non
+CA2                           Currency       8         Non
+P2                            Double         8         Non
+

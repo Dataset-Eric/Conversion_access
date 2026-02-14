@@ -1,0 +1,30 @@
+==========================================
+ TABLE : Cat
+==========================================
+
+CHAMPS :
+------------------------------------------------------------
+Nom                           Type           Taille    Requis
+------------------------------------------------------------
+Id                            Long           4         Non
+Cpte                          Text           6         Non
+NomCat                        Text           20        Non
+TypeCat                       Text           1         Oui
+RD                            Text           50        Oui
+Taux                          Long           4         Non
+    Défaut : 0
+Titre                         Boolean        1         Non
+Groupe                        Long           4         Non
+    Défaut : 0
+
+INDEX :
+------------------------------------------------------------
+  {5A45C6A6-3CE9-482C-97E3-EDF05FC6856B}
+    -> TypeCat
+  {FB08EB94-072E-4EB7-B835-3E1FEC92249F}
+    -> Groupe
+  num
+    -> Cpte
+  PrimaryKey [CLÉ PRIMAIRE] [UNIQUE]
+    -> Id
+

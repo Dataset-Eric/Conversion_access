@@ -1,0 +1,19 @@
+==========================================
+ TABLE : ArticlesXls_old
+==========================================
+
+CHAMPS :
+------------------------------------------------------------
+Nom                           Type           Taille    Requis
+------------------------------------------------------------
+Groupe                        Double         8         Non
+PLU                           Double         8         Non
+Désignation article           Text           255       Non
+Prix1                         Double         8         Non
+Prix2                         Double         8         Non
+Tva                           Double         8         Non
+Tare                          Double         8         Non
+Famille                       Text           255       Non
+Sous-famille                  Text           255       Non
+F10                           Text           255       Non
+

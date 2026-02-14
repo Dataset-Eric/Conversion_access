@@ -1,0 +1,32 @@
+==========================================
+ TABLE : PaiemExt
+==========================================
+
+CHAMPS :
+------------------------------------------------------------
+Nom                           Type           Taille    Requis
+------------------------------------------------------------
+Id                            Long           4         Non
+IdJou                         Text           5         Oui
+Extrait                       Long           4         Non
+    Défaut : 0
+DateExtrait                   Date/Time      8         Non
+SI                            Double         8         Non
+    Défaut : 0
+SF                            Double         8         Non
+    Défaut : 0
+annee                         Long           4         Non
+    Défaut : Year(Now())
+
+INDEX :
+------------------------------------------------------------
+  {E122AD5B-5934-4C8E-AE60-66A1CDEA004A}
+    -> IdJou
+  IdJou
+    -> IdJou
+  PaiemExtExtrait [UNIQUE]
+    -> Extrait
+    -> IdJou
+  PrimaryKey [CLÉ PRIMAIRE] [UNIQUE]
+    -> Id
+

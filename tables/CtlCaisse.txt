@@ -1,0 +1,30 @@
+==========================================
+ TABLE : CtlCaisse
+==========================================
+
+CHAMPS :
+------------------------------------------------------------
+Nom                           Type           Taille    Requis
+------------------------------------------------------------
+ID                            Long           4         Non
+DATE                          Date/Time      8         Non
+ORDRE0                        Long           4         Non
+TITRE0                        Text           255       Non
+ORDRE1                        Long           4         Non
+TITRE1                        Text           255       Non
+ORDRE2                        Long           4         Non
+TITRE2                        Text           255       Non
+ORDRE3                        Long           4         Non
+TITRE3                        Text           255       Non
+TITRE4                        Text           255       Non
+MONTANT1                      Currency       8         Non
+MONTANT2                      Currency       8         Non
+REM                           Text           255       Non
+
+INDEX :
+------------------------------------------------------------
+  ID
+    -> ID
+  PrimaryKey [CLÉ PRIMAIRE] [UNIQUE]
+    -> ID
+

@@ -1,0 +1,21 @@
+==========================================
+ TABLE : Commentaire
+==========================================
+
+CHAMPS :
+------------------------------------------------------------
+Nom                           Type           Taille    Requis
+------------------------------------------------------------
+id                            Long           4         Non
+DateDemande                   Date/Time      8         Non
+    Défaut : now()
+Commentaire                   Text           255       Non
+Fait                          Boolean        1         Non
+Version                       Text           255       Non
+DateRealisation               Date/Time      8         Non
+
+INDEX :
+------------------------------------------------------------
+  PrimaryKey [CLÉ PRIMAIRE] [UNIQUE]
+    -> id
+

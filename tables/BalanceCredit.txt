@@ -1,0 +1,16 @@
+==========================================
+ TABLE : BalanceCredit
+==========================================
+
+CHAMPS :
+------------------------------------------------------------
+Nom                           Type           Taille    Requis
+------------------------------------------------------------
+DateTicket                    Date/Time      8         Non
+TiersId                       Long           4         Oui
+Montant                       Currency       8         Oui
+    Défaut : 0
+Rem                           Text           255       Non
+ND                            Boolean        1         Non
+    Défaut : 0
+

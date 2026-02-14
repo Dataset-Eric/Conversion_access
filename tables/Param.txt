@@ -1,0 +1,30 @@
+==========================================
+ TABLE : Param
+==========================================
+
+CHAMPS :
+------------------------------------------------------------
+Nom                           Type           Taille    Requis
+------------------------------------------------------------
+Annee                         Long           4         Non
+    Défaut : 0
+Annee2                        Long           4         Non
+TypeJou                       Text           1         Non
+JouFact                       Text           10        Non
+JouFin                        Text           20        Non
+PieceDe                       Long           4         Non
+    Défaut : 0
+PieceA                        Long           4         Non
+    Défaut : 0
+DateDe                        Date/Time      8         Non
+DateA                         Date/Time      8         Non
+TypeTiers                     Text           1         Non
+TiersDe                       Text           20        Non
+TiersA                        Text           20        Non
+CptDe                         Long           4         Non
+    Défaut : 0
+CptA                          Long           4         Non
+    Défaut : 0
+Ext1                          Text           10        Non
+Ext2                          Text           10        Non
+

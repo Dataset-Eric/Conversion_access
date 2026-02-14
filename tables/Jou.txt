@@ -1,0 +1,30 @@
+==========================================
+ TABLE : Jou
+==========================================
+
+CHAMPS :
+------------------------------------------------------------
+Nom                           Type           Taille    Requis
+------------------------------------------------------------
+CODEJ                         Text           5         Oui
+JOURNAL                       Text           50        Non
+DERNNUMJ                      Long           4         Non
+    Défaut : 0
+TYPEJ                         Text           1         Non
+TYPEPAIEM                     Long           4         Non
+    Défaut : 0
+SOLDEINI                      Double         8         Non
+    Défaut : 0
+TYPEFIN                       Text           50        Non
+
+INDEX :
+------------------------------------------------------------
+  CODE
+    -> CODEJ
+  JouJournal
+    -> JOURNAL
+  NUM
+    -> DERNNUMJ
+  PrimaryKey [CLÉ PRIMAIRE] [UNIQUE]
+    -> CODEJ
+
