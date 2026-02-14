@@ -4,60 +4,55 @@ Option Explicit
 
 Public Sub Liaison()
     On Error GoTo erreur
-    Dim nomDb As String
     Dim nomDb2 As String
-    Dim pos As Integer
-    Dim ext As String
-    Dim cnn As New ADODB.Connection
-    Dim Cat As New ADOX.Catalog
-    Dim CurCat As New ADOX.Catalog
-    Dim T1 As ADOX.Table
-    Dim T2 As ADOX.Table
-    Dim Tbls As ADOX.Tables
+    Dim db As DAO.Database
+    Dim remoteDb As DAO.Database
+    Dim tdf As DAO.TableDef
+    Dim remoteTdf As DAO.TableDef
     Dim TableLiees() As String
     Dim I As Integer
     Dim fso As New FileSystemObject
 
     nomDb2 = AjouterBE()
     If Not fso.FileExists(nomDb2) Then
-        MsgBox "Liaison échouée, " & nomDb2 & " n'existe pas"
+        MsgBox "Liaison ï¿½chouï¿½e, " & nomDb2 & " n'existe pas"
         Exit Sub
     End If
-    
-    'Liste des tables liées courante
-    CurCat.ActiveConnection = CurrentProject.Connection
-    Set Tbls = CurCat.Tables
 
+    Set db = CurrentDb
+
+    'Liste des tables liï¿½es courantes
     I = 0
     ReDim TableLiees(0)
-    For Each T1 In Tbls
-        If T1.Type = "LINK" Then
+    For Each tdf In db.TableDefs
+        If (tdf.Attributes And dbAttachedTable) <> 0 Then
             ReDim Preserve TableLiees(I)
-            TableLiees(I) = T1.Name
+            TableLiees(I) = tdf.Name
             I = I + 1
         End If
     Next
-    
-    'Suppression des tables liées
-    If TableLiees(0) <> "" Then
-        For I = 0 To UBound(TableLiees)
-            Tbls.Delete TableLiees(I)
+
+    'Suppression des tables liï¿½es
+    If I > 0 Then
+        Dim J As Integer
+        For J = 0 To UBound(TableLiees)
+            db.TableDefs.Delete TableLiees(J)
         Next
     End If
-    
-    cnn.Open "Provider=Microsoft.ACE.OLEDB.12.0;Data Source='" & nomDb2 & "';"
 
-    Set Cat.ActiveConnection = cnn
-    For Each T2 In Cat.Tables
-        If T2.Type = "TABLE" Then
-            DoCmd.TransferDatabase acLink, "Microsoft Access", nomDb2, , T2.Name, T2.Name
+    'Liaison des tables depuis la base distante
+    Set remoteDb = DBEngine.OpenDatabase(nomDb2)
+    For Each remoteTdf In remoteDb.TableDefs
+        If (remoteTdf.Attributes And dbSystemObject) = 0 Then
+            DoCmd.TransferDatabase acLink, "Microsoft Access", nomDb2, , remoteTdf.Name, remoteTdf.Name
         End If
     Next
-    
-    MsgBox "liaison réussie"
-    
-    cnn.Close
-    
+
+    remoteDb.Close
+    Set remoteDb = Nothing
+
+    MsgBox "liaison rï¿½ussie"
+
 Fin:
     Exit Sub
 erreur:
@@ -68,7 +63,7 @@ End Sub
 Function AjouterBE() As String
     Dim nomDb As String
     Dim pos As Integer
-    
+
     'Nom de la db avec les tables = nomdb + "_be"
     nomDb = Application.CurrentProject.FullName
     pos = InStrRev(nomDb, ".")

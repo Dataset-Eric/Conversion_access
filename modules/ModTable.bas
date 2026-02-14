@@ -5,9 +5,9 @@ Option Explicit
 Public Function NumSuivant(Tbl As String, champ As String, Jou As String) As Long
     On Error GoTo erreur
     Dim ssql As String
-    Dim rst As New ADODB.Recordset
+    Dim rst As DAO.Recordset
     ssql = "select max(" & champ & ")as maxnum from " & Tbl & " where journal='" & Jou & "'"
-    rst.Open ssql, CurrentProject.Connection, adOpenStatic, adLockReadOnly
+    Set rst = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
     If Not rst.EOF Then
         If IsNull(rst!maxnum) Then
             NumSuivant = 1
@@ -26,9 +26,9 @@ End Function
 Public Function Lib(nomTable As String, Id As Integer, nomChamp As String) As String
     On Error GoTo erreur
     Dim ssql As String
-    Dim rst As New ADODB.Recordset
+    Dim rst As DAO.Recordset
     ssql = "select " & nomChamp & " from " & nomTable & " where id = " & Id
-    rst.Open ssql, CurrentProject.Connection, adOpenStatic, adLockReadOnly
+    Set rst = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
     If Not rst.EOF Then
         Lib = rst(nomChamp)
     Else

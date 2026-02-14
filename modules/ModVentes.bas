@@ -4,10 +4,10 @@ Option Explicit
 
 Public Function FctTaux(Code As String) As Double
     On Error GoTo erreur
-    Dim rst As New ADODB.Recordset
+    Dim rst As DAO.Recordset
     Dim ssql As String
     ssql = "select taux from tva where code='" & Code & "'"
-    rst.Open ssql, CurrentProject.Connection, adOpenStatic, adLockReadOnly
+    Set rst = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
     If Not rst.EOF Then
         FctTaux = rst!Taux
     End If
@@ -35,9 +35,9 @@ End Sub
 Public Function NumPieds(Jou As String) As Integer
     On Error GoTo erreur
     Dim ssql As String
-    Dim rst As New ADODB.Recordset
+    Dim rst As DAO.Recordset
     ssql = "select max(DOC)as maxnum from piedsV where jou='" & Jou & "'"
-    rst.Open ssql, CurrentProject.Connection, adOpenDynamic, adLockReadOnly
+    Set rst = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
     If IsNull(rst!maxnum) Then
         NumPieds = 1
     Else

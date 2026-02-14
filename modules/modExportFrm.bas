@@ -1,5 +1,6 @@
 Attribute VB_Name = "modExportFrm"
 Option Compare Database
+Option Explicit
 
 Public Sub ExportCodeOfAllForms()
 
@@ -8,18 +9,18 @@ Public Sub ExportCodeOfAllForms()
     Dim f As Integer
     Dim log As String
     
-    ' Dossier où seront enregistrés les fichiers
+    ' Dossier oï¿½ seront enregistrï¿½s les fichiers
     exportPath = "C:\export"
     
     If Dir(exportPath, vbDirectory) = "" Then
         MkDir exportPath
     End If
     
-   ' Log pour vérifier
+   ' Log pour vï¿½rifier
     f = FreeFile
     log = exportPath & "\export_log.txt"
     Open log For Append As #f
-    Print #f, "----- Nouvelle exécution : " & Now()
+    Print #f, "----- Nouvelle exï¿½cution : " & Now()
     
     For Each obj In CurrentProject.AllForms
         Print #f, "Export du formulaire : " & obj.Name
@@ -30,7 +31,7 @@ Public Sub ExportCodeOfAllForms()
     Print #f, "Fin de l'export."
     Close #f
     
-    MsgBox "Export terminé ! Consulte le fichier " & log
+    MsgBox "Export terminï¿½ ! Consulte le fichier " & log
 
 End Sub
 
@@ -60,15 +61,15 @@ Sub ExporterCodeFormulaires()
     chemin = CurrentProject.Path & "\"
     
     For Each vbComp In Application.VBE.ActiveVBProject.VBComponents
-        If vbComp.Type = 100 Then  ' 100 = vbext_ct_Document (modules de formulaires/états)
+        If vbComp.Type = 100 Then  ' 100 = vbext_ct_Document (modules de formulaires/ï¿½tats)
             If vbComp.CodeModule.CountOfLines > 0 Then
                 vbComp.Export chemin & vbComp.Name & ".cls"
-                Debug.Print "Exporté : " & vbComp.Name
+                Debug.Print "Exportï¿½ : " & vbComp.Name
             End If
         End If
     Next vbComp
     
-    MsgBox "Export terminé dans " & chemin
+    MsgBox "Export terminï¿½ dans " & chemin
 End Sub
 Sub ImporterTousLesCLS()
     Dim chemin As String
@@ -79,11 +80,11 @@ Sub ImporterTousLesCLS()
     
     Do While fichier <> ""
         Application.VBE.ActiveVBProject.VBComponents.Import chemin & fichier
-        Debug.Print "Importé : " & fichier
+        Debug.Print "Importï¿½ : " & fichier
         fichier = Dir()
     Loop
     
-    MsgBox "Import terminé !"
+    MsgBox "Import terminï¿½ !"
 End Sub
 
 
@@ -94,10 +95,10 @@ Public Sub ExportAllModules()
     Dim sExt As String
     Dim iCount As Integer
     
-    ' Répertoire d'export = dossier de la base + \modules\
+    ' Rï¿½pertoire d'export = dossier de la base + \modules\
     sExportPath = "Z:\Documents\Conversion_access" & "\modules\"
     
-    ' Créer le répertoire s'il n'existe pas
+    ' Crï¿½er le rï¿½pertoire s'il n'existe pas
     If Dir(sExportPath, vbDirectory) = "" Then
         MkDir sExportPath
     End If
@@ -105,7 +106,7 @@ Public Sub ExportAllModules()
     Set vbProj = Application.VBE.ActiveVBProject
     
     For Each vbComp In vbProj.VBComponents
-        ' Déterminer l'extension selon le type
+        ' Dï¿½terminer l'extension selon le type
         Select Case vbComp.Type
             Case 1  ' vbext_ct_StdModule
                 sExt = ".bas"
@@ -125,8 +126,8 @@ Public Sub ExportAllModules()
         iCount = iCount + 1
     Next vbComp
     
-    MsgBox iCount & " modules exportés dans :" & vbCrLf & sExportPath, _
-           vbInformation, "Export terminé"
+    MsgBox iCount & " modules exportï¿½s dans :" & vbCrLf & sExportPath, _
+           vbInformation, "Export terminï¿½"
     
     Set vbComp = Nothing
     Set vbProj = Nothing

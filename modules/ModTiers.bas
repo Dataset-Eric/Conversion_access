@@ -4,10 +4,10 @@ Option Explicit
 
 Public Function CatDefaut(IdTiers As Integer) As Integer
     On Error GoTo erreur
-    Dim rst As New ADODB.Recordset
+    Dim rst As DAO.Recordset
     Dim ssql As String
     ssql = "select cpt from tiers where id=" & IdTiers
-    rst.Open ssql, CurrentProject.Connection, adOpenStatic, adLockReadOnly
+    Set rst = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
     
     If Not rst.EOF And Not IsNull(rst!Cpt) Then
         CatDefaut = rst!Cpt
@@ -27,10 +27,10 @@ End Function
 
 Public Function TypeTiers(ByVal IdTiers As Integer) As String
     Dim ssql As String
-    Dim rst As New ADODB.Recordset
+    Dim rst As DAO.Recordset
     
     ssql = "select typetiers from tiers where id=" & IdTiers
-    rst.Open ssql, CurrentProject.Connection, adOpenStatic, adLockReadOnly
+    Set rst = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
     
     If Not rst.EOF Then
         TypeTiers = rst!TypeTiers
@@ -44,10 +44,10 @@ End Function
 
 Public Function RechTypeJouTiers(ByVal TypeTiers As String) As String
     Dim ssql As String
-    Dim rst As New ADODB.Recordset
+    Dim rst As DAO.Recordset
     
     ssql = "select typeJou from typeTiers where typeTiers='" & TypeTiers & "'"
-    rst.Open ssql, CurrentProject.Connection, adOpenStatic, adLockReadOnly
+    Set rst = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
     
     If Not rst.EOF Then
         RechTypeJouTiers = rst!TypeJou
@@ -65,13 +65,13 @@ Public Function isValidTypeJou(ByVal IdTiers As Integer, ByVal TypeJou As String
     
     lTypeTiers = TypeTiers(IdTiers)
     If lTypeTiers = "" Then
-        MsgBox "Le type de tiers n'existe pas, veuillez le compléter"
+        MsgBox "Le type de tiers n'existe pas, veuillez le complï¿½ter"
         isValidTypeJou = False
     End If
     
     lTypeJouTiers = RechTypeJouTiers(lTypeTiers)
     If lTypeJouTiers = "" Then
-        MsgBox "Le type de journal du type de tiers n'existe pas, veuillez le compléter"
+        MsgBox "Le type de journal du type de tiers n'existe pas, veuillez le complï¿½ter"
         isValidTypeJou = False
     End If
     
@@ -86,9 +86,9 @@ End Function
 
 Public Function getRDTiers(ByVal TypeTiers) As String
     Dim ssql As String
-    Dim rst As New ADODB.Recordset
+    Dim rst As DAO.Recordset
     ssql = "select rd from TypeTiers where typeTiers='" & TypeTiers & "'"
-    rst.Open ssql, CurrentProject.Connection, adOpenStatic, adLockReadOnly
+    Set rst = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
     
     If Not rst.EOF Then
         getRDTiers = rst!RD

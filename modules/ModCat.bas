@@ -4,9 +4,9 @@ Option Explicit
 
 Public Function TypeCat(idCat As Integer) As String
     Dim ssql As String
-    Dim rst As New ADODB.Recordset
+    Dim rst As DAO.Recordset
     ssql = "select typeCat from cat where id=" & idCat
-    rst.Open ssql, CurrentProject.Connection, adOpenStatic, adLockReadOnly
+    Set rst = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
     
     If Not rst.EOF Then
         TypeCat = rst!TypeCat
@@ -20,9 +20,9 @@ End Function
 
 Public Function getRDCat(idCat As Integer) As String
     Dim ssql As String
-    Dim rst As New ADODB.Recordset
+    Dim rst As DAO.Recordset
     ssql = "select rd from cat where id=" & idCat
-    rst.Open ssql, CurrentProject.Connection, adOpenStatic, adLockReadOnly
+    Set rst = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
     
     If Not rst.EOF Then
         getRDCat = rst!RD

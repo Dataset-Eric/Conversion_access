@@ -1,17 +1,17 @@
 Attribute VB_Name = "Ribbon"
 Option Compare Database
-
+Option Explicit
 
 Public Function LoadRibbon()
     Dim strXML As String
     Dim oFso As New FileSystemObject
     Dim oFtxt As TextStream
     
-    'Charge le fichier XML en mémoire
+    'Charge le fichier XML en mï¿½moire
     Set oFtxt = oFso.OpenTextFile(CurrentProject.Path & "\menu.xml", ForReading)
-    'Récupère le contenu
+    'Rï¿½cupï¿½re le contenu
     strXML = oFtxt.ReadAll
-    'Charge le rubban personnalisé correspondant
+    'Charge le rubban personnalisï¿½ correspondant
     Application.LoadCustomUI "rubanperso", strXML
 End Function
 
@@ -117,7 +117,7 @@ Public Sub ouvrirForm_action(ByVal control As IRibbonControl)
                 DoCmd.OpenReport "grpcptRapp", acViewPreview
                 DoCmd.OpenReport "grpcptrappsynth", acViewPreview
             
-        'paramètres
+        'paramï¿½tres
         Case "grpCat"
             ouvrirForm "frmGroupeCompte"
         Case "grpTiers"

@@ -7,12 +7,12 @@ Enum ConstTypeCtrl
     OFFIC = 2
 End Enum
 
-'exemple de requête paramétrée
+'exemple de requï¿½te paramï¿½trï¿½e
 Function qrydef() As Double
     Dim qdf As QueryDef
     Dim rst As DAO.Recordset
     
-    Set qdf = CurrentDb.QueryDefs("requête12")
+    Set qdf = CurrentDb.QueryDefs("requï¿½te12")
     qdf.Parameters("[dateExt]").Value = "2014-05-08"
     qdf.Parameters("[jou]").Value = "Caiss"
     qdf.Parameters("[codeTiers]").Value = 57
@@ -25,7 +25,7 @@ End Function
 
 
 Public Function totalBal(ByVal DateTicket As Date, ByVal typeCtrl As ConstTypeCtrl) As Double
-    Dim rst As New ADODB.Recordset
+    Dim rst As DAO.Recordset
     Dim ssql As String
     Dim CodeOp As String
     Dim Total As Double
@@ -48,7 +48,7 @@ Public Function totalBal(ByVal DateTicket As Date, ByVal typeCtrl As ConstTypeCt
     ssql = ssql & " HAVING H.dateticket = #" & Format(DateTicket, "MM/dd/yyyy") & "#"
     
     Debug.Print ssql
-    rst.Open ssql, CurrentProject.Connection, adOpenForwardOnly, adLockReadOnly
+    Set rst = CurrentDb.OpenRecordset(ssql, dbOpenForwardOnly)
      
     If Not IsNull(rst!Total) And Not IsNull(rst) And Not rst.EOF Then
         totalBal = rst!Total
@@ -61,7 +61,7 @@ Public Function totalBal(ByVal DateTicket As Date, ByVal typeCtrl As ConstTypeCt
 End Function
 
 Public Function ComptageTypePaiem(ByVal DateTicket As Date, ByVal TypePaiement As Integer) As Double
-    Dim rst As New ADODB.Recordset
+    Dim rst As DAO.Recordset
     Dim ssql As String
     Dim Total As Double
     
@@ -73,7 +73,7 @@ Public Function ComptageTypePaiem(ByVal DateTicket As Date, ByVal TypePaiement A
     
     'Debug.Print ssql
     
-    rst.Open ssql, CurrentProject.Connection, adOpenForwardOnly, adLockReadOnly
+    Set rst = CurrentDb.OpenRecordset(ssql, dbOpenForwardOnly)
         
     If Not IsNull(rst!Total) And Not IsNull(rst) And Not rst.EOF Then
         ComptageTypePaiem = rst!Total
@@ -86,7 +86,7 @@ Public Function ComptageTypePaiem(ByVal DateTicket As Date, ByVal TypePaiement A
 End Function
 
 Public Function ComptageHorsChequeRepas(ByVal DateTicket As Date) As Double
-    Dim rst As New ADODB.Recordset
+    Dim rst As DAO.Recordset
     Dim ssql As String
     Dim Total As Double
     
@@ -96,7 +96,7 @@ Public Function ComptageHorsChequeRepas(ByVal DateTicket As Date) As Double
             " GROUP BY Comptage.jrnl " & _
             " HAVING Comptage.jrnl='caiss';"
 
-    rst.Open ssql, CurrentProject.Connection, adOpenForwardOnly, adLockReadOnly
+    Set rst = CurrentDb.OpenRecordset(ssql, dbOpenForwardOnly)
     'Debug.Print ssql
     
     If Not IsNull(rst!Total) And Not IsNull(rst) And Not rst.EOF Then
@@ -109,7 +109,7 @@ Public Function ComptageHorsChequeRepas(ByVal DateTicket As Date) As Double
 
 End Function
 Public Function Virement(ByVal idJrnl As String, ByVal DateTicket As Date, ByVal CodeVi As String)
-    Dim rst As New ADODB.Recordset
+    Dim rst As DAO.Recordset
     Dim ssql As String
     Dim Total As Double
     
@@ -119,7 +119,7 @@ Public Function Virement(ByVal idJrnl As String, ByVal DateTicket As Date, ByVal
             " AND T.ref='VI' and d.codeVi = '" & CodeVi & "'" & _
             " GROUP BY p.dateExtrait "
             
-    rst.Open ssql, CurrentProject.Connection, adOpenForwardOnly, adLockReadOnly
+    Set rst = CurrentDb.OpenRecordset(ssql, dbOpenForwardOnly)
     'Debug.Print ssql
     
     If Not IsNull(rst!Total) And Not IsNull(rst) And Not rst.EOF Then
@@ -133,7 +133,7 @@ Public Function Virement(ByVal idJrnl As String, ByVal DateTicket As Date, ByVal
 End Function
 
 Public Function totalTermPaiem(ByVal DateTicket As Date) As Double
-    Dim rst As New ADODB.Recordset
+    Dim rst As DAO.Recordset
     Dim ssql As String
     Dim Total As Double
     
@@ -144,7 +144,7 @@ Public Function totalTermPaiem(ByVal DateTicket As Date) As Double
     ssql = ssql & " HAVING l.nd=false and H.dateticket = #" & Format(DateTicket, "MM/dd/yyyy") & "#"
     
     'Debug.Print ssql
-    rst.Open ssql, CurrentProject.Connection, adOpenForwardOnly, adLockReadOnly
+    Set rst = CurrentDb.OpenRecordset(ssql, dbOpenForwardOnly)
     
     If Not IsNull(rst!Total) And Not IsNull(rst) And Not rst.EOF Then
         totalTermPaiem = rst!Total
@@ -157,7 +157,7 @@ Public Function totalTermPaiem(ByVal DateTicket As Date) As Double
 End Function
 
 Public Function totalFondCaisse(ByVal DateTicket As Date) As Double
-    Dim rst As New ADODB.Recordset
+    Dim rst As DAO.Recordset
     Dim ssql As String
     Dim Total As Double
     
@@ -167,7 +167,7 @@ Public Function totalFondCaisse(ByVal DateTicket As Date) As Double
              " GROUP BY jrnl, datecomptage "
     
     'Debug.Print ssql
-    rst.Open ssql, CurrentProject.Connection, adOpenForwardOnly, adLockReadOnly
+    Set rst = CurrentDb.OpenRecordset(ssql, dbOpenForwardOnly)
     
     If Not IsNull(rst!Tot) And Not IsNull(rst) And Not rst.EOF Then
         totalFondCaisse = rst!Tot
@@ -179,12 +179,12 @@ Public Function totalFondCaisse(ByVal DateTicket As Date) As Double
 
 End Function
 Public Function SOLDEINI(ByVal IdJou As String, ByVal DateExtrait As Date) As Double
-    Dim rst As New ADODB.Recordset
+    Dim rst As DAO.Recordset
     Dim ssql As String
 
     ssql = "select si from paiemExt where idJou='" & IdJou & "' and dateExtrait=#" & Format(DateExtrait, "MM/dd/yyyy") & "#;"
     
-    rst.Open ssql, CurrentProject.Connection, adOpenStatic, adLockReadOnly
+    Set rst = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
     
     If Not IsNull(rst) And Not rst.EOF Then
         If Not IsNull(rst!SI) Then
@@ -201,7 +201,7 @@ Public Function SOLDEINI(ByVal IdJou As String, ByVal DateExtrait As Date) As Do
 End Function
 
 Public Function BalanceCredit(ByVal DateTicket As Date, ByVal typeCtrl As ConstTypeCtrl) As Double
-    Dim rst As New ADODB.Recordset
+    Dim rst As DAO.Recordset
     Dim ssql As String
     
     ssql = "select sum(montant)*(-1) as total from balanceCredit "
@@ -210,7 +210,7 @@ Public Function BalanceCredit(ByVal DateTicket As Date, ByVal typeCtrl As ConstT
         ssql = ssql & " and nd=false "
     End If
     ssql = ssql & " group by dateticket;"
-    rst.Open ssql, CurrentProject.Connection, adOpenStatic, adLockReadOnly
+    Set rst = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
     
     If Not IsNull(rst!Total) And Not IsNull(rst) And Not rst.EOF Then
         BalanceCredit = rst!Total
@@ -222,7 +222,7 @@ Public Function BalanceCredit(ByVal DateTicket As Date, ByVal typeCtrl As ConstT
 End Function
 
 Public Function Mvt(ByVal idJrnl As String, ByVal DateTicket As Date, ByVal typeCtrl As ConstTypeCtrl) As Double
-    Dim rst As New ADODB.Recordset
+    Dim rst As DAO.Recordset
     Dim ssql As String
     
     ssql = "SELECT sum(d.Montant) AS total  "
@@ -234,7 +234,7 @@ Public Function Mvt(ByVal idJrnl As String, ByVal DateTicket As Date, ByVal type
     End If
     ssql = ssql & " GROUP BY p.dateExtrait; "
     Debug.Print ssql
-    rst.Open ssql, CurrentProject.Connection, adOpenStatic, adLockReadOnly
+    Set rst = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
     
     If Not IsNull(rst!Total) And Not IsNull(rst) And Not rst.EOF Then
         Mvt = rst!Total
@@ -247,12 +247,12 @@ Public Function Mvt(ByVal idJrnl As String, ByVal DateTicket As Date, ByVal type
 End Function
 
 Public Function Comptage(ByVal idJrnl As String, ByVal DateTicket As Date) As Double
-    Dim rst As New ADODB.Recordset
+    Dim rst As DAO.Recordset
     Dim ssql As String
     
     ssql = "select sum(total) as total from comptage where jrnl='" & idJrnl & "' and dateComptage=#" & Format(DateTicket, "MM/dd/yyyy") & "#;"
     
-    rst.Open ssql, CurrentProject.Connection, adOpenStatic, adLockReadOnly
+    Set rst = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
     
     If Not IsNull(rst) And Not rst.EOF Then
         If Not IsNull(rst!Total) Then
@@ -270,7 +270,7 @@ End Function
 
 
 Public Function ecart(ByVal idJrnl As String, ByVal DateTicket As Date, ByVal codeTiers As String) As Double
-    Dim rst As New ADODB.Recordset
+    Dim rst As DAO.Recordset
     Dim ssql As String
     
     ssql = "SELECT PaiemExt.IdJou, PaiemExt.DateExtrait, Tiers.Ref, Sum(PaiemDet.Montant) AS total " & _
@@ -282,7 +282,7 @@ Public Function ecart(ByVal idJrnl As String, ByVal DateTicket As Date, ByVal co
 
     'Debug.Print ssql
     
-    rst.Open ssql, CurrentProject.Connection, adOpenStatic, adLockReadOnly
+    Set rst = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
     
     If Not IsNull(rst) And Not rst.EOF Then
         If Not IsNull(rst!Total) Then
