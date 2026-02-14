@@ -23,7 +23,7 @@ Private Sub cboTypeJou_AfterUpdate()
         ssql = "SELECT [Jou].[CODEJ], [Jou].[JOURNAL], [Jou].[TYPEJ] FROM Jou where TYPEJ<>'F'"
         cboJou.RowSource = ssql
     Else
-        ssql = "SELECT [Jou].[CODEJ], [Jou].[JOURNAL], [Jou].[TYPEJ] FROM Jou where [jou].[typeJ]= '" & Me.cboTypeJou & "' and TYPEJ<>'F'"
+        ssql = "SELECT [Jou].[CODEJ], [Jou].[JOURNAL], [Jou].[TYPEJ] FROM Jou where [jou].[typeJ]= '" & EchapperSQL(Me.cboTypeJou) & "' and TYPEJ<>'F'"
         cboJou.RowSource = ssql
     End If
     Me.cboJou.Requery
@@ -46,11 +46,11 @@ On Error GoTo Err_BtnRapport_Click
     End If
     
     If Not IsNull(Me.cboTypeJou) Then
-        filtre = filtre & " TypeJ='" & Me.cboTypeJou & "' and "
+        filtre = filtre & " TypeJ='" & EchapperSQL(Me.cboTypeJou) & "' and "
     End If
     
     If Not IsNull(Me.cboJou) Then
-        filtre = filtre & "codejou='" & Me.cboJou & "' and "
+        filtre = filtre & "codejou='" & EchapperSQL(Me.cboJou) & "' and "
     End If
     
     If Not IsNull(Me.txtPiece1) Then

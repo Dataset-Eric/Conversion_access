@@ -11,8 +11,7 @@ Option Explicit
 Public Function TotalAbo(Debut As Date, Fin As Date) As Double
     Dim s As String
     Dim rst As DAO.Recordset
-    s = "select sum(montant)as total from abotmp where (date between #" & Debut & "# and #" & Fin & "#) and ignorer=false"
-    Debug.Print s
+    s = "select sum(montant)as total from abotmp where (date between " & FormatDateSQL(Debut) & " and " & FormatDateSQL(Fin) & ") and ignorer=false"
     Set rst = CurrentDb.OpenRecordset(s, dbOpenSnapshot)
     If Not rst.EOF Then
         If Not IsNull(rst!Total) Then

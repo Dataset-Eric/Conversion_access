@@ -32,8 +32,6 @@ Function qrydef() As Double
             MsgBox rst!Montant
         End If
     End If
-    Debug.Print qdf.SQL
-
 Fin:
     If Not rst Is Nothing Then rst.Close
     Set rst = Nothing
@@ -71,7 +69,6 @@ Public Function totalBal(ByVal DateTicket As Date, ByVal typeCtrl As ConstTypeCt
     ssql = ssql & " GROUP BY H.DateTicket"
     ssql = ssql & " HAVING H.dateticket = " & FormatDateSQL(DateTicket)
 
-    Debug.Print ssql
     Set rst = CurrentDb.OpenRecordset(ssql, dbOpenForwardOnly)
 
     If Not rst.EOF Then
@@ -299,7 +296,6 @@ Public Function Mvt(ByVal idJrnl As String, ByVal DateTicket As Date, ByVal type
         ssql = ssql & " and d.nd=false "
     End If
     ssql = ssql & " GROUP BY p.dateExtrait; "
-    Debug.Print ssql
     Set rst = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
 
     If Not rst.EOF Then

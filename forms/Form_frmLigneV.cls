@@ -157,7 +157,7 @@ On Error GoTo erreur
     reponse = False
 
     'Recherche d'un article sur base de la cle1
-    MonFiltre = "cle1 like '" & cle & "*'"
+    MonFiltre = "cle1 like '" & EchapperSQL(cle) & "*'"
     ssql = "select * from art where " & MonFiltre
     Set rst = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
     If Not rst.EOF Then
@@ -180,7 +180,7 @@ On Error GoTo erreur
         Else
             rst.Close
             'Recherche d'un article sur base du libell�
-            MonFiltre = "Designation like '*" & cle & "*'"
+            MonFiltre = "Designation like '*" & EchapperSQL(cle) & "*'"
             ssql = "select * from art where " & MonFiltre
             Set rst = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
             If Not rst.EOF Then

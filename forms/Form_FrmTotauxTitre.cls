@@ -38,7 +38,7 @@ Private Sub CalculTotalTitre()
     Dim Tot As DAO.Recordset
     Set rst = CurrentDb.OpenRecordset("TotalTitre", dbOpenDynaset)
     Do While Not rst.EOF
-        ssql = "SELECT Sum(Total) AS Total FROM lignes INNER JOIN Cat ON Cat.id=Lignes.Cat WHERE cat.Cpte like '" & rst!Cpte & "*'"
+        ssql = "SELECT Sum(Total) AS Total FROM lignes INNER JOIN Cat ON Cat.id=Lignes.Cat WHERE cat.Cpte like '" & EchapperSQL(Nz(rst!Cpte, "")) & "*'"
 
         Set Tot = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
         If Not Tot.EOF Then
