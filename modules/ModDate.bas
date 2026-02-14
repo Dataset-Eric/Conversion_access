@@ -105,30 +105,42 @@ erreur:
 End Function
 
 Public Sub SemProchaine(ByRef date1 As Variant, ByRef date2 As Variant)
+    On Error GoTo erreur
     Dim dte1 As Date
     Dim dte2 As Date
     Dim JourSem As Integer
-    
+
     JourSem = Weekday(Now(), vbMonday)
     dte1 = Format(DateAdd("d", 8 - JourSem, Now()), "dd/mm/yyyy")
     dte2 = Format(DateAdd("d", 6, dte1), "dd/mm/yyyy")
-    
+
     date1.Value = dte1
     date2.Value = dte2
-    
+
+Fin:
+    Exit Sub
+erreur:
+    MsgBox Err.Description
+    Resume Fin
 End Sub
 Public Sub SemCourante(ByRef date1, ByRef date2)
+    On Error GoTo erreur
     Dim dte1 As Date
     Dim dte2 As Date
     Dim JourSem As Integer
-    
+
     JourSem = Weekday(Now(), vbMonday)
     dte1 = Format(DateAdd("d", -JourSem + 1, Now()), "dd/mm/yyyy")
     dte2 = Format(DateAdd("d", 6, dte1), "dd/mm/yyyy")
-    
+
     date1.Value = dte1
     date2.Value = dte2
-    
+
+Fin:
+    Exit Sub
+erreur:
+    MsgBox Err.Description
+    Resume Fin
 End Sub
 
 Public Function DaysInMonth(ByVal nMonth As Integer, ByVal nYear As Integer) As Integer
@@ -138,21 +150,33 @@ Public Function DaysInMonth(ByVal nMonth As Integer, ByVal nYear As Integer) As 
 End Function
 
 Public Sub MoisCourant(ByRef date1, ByRef date2)
+    On Error GoTo erreur
     Dim dte1 As Date
     Dim dte2 As Date
     dte1 = DateSerial(Year(Now()), Month(Now()), 1)
     dte2 = DateSerial(Year(dte1), Month(dte1), DaysInMonth(Month(dte1), Year(dte1)))
     date1.Value = dte1
     date2.Value = dte2
+Fin:
+    Exit Sub
+erreur:
+    MsgBox Err.Description
+    Resume Fin
 End Sub
 
 Public Sub MoisProchain(ByRef date1, ByRef date2)
+    On Error GoTo erreur
     Dim dte1 As Date
     Dim dte2 As Date
     dte1 = DateSerial(Year(Now()), Month(Now()) + 1, 1)
     dte2 = DateSerial(Year(dte1), Month(dte1), DaysInMonth(Month(dte1), Year(dte1)))
     date1.Value = dte1
     date2.Value = dte2
+Fin:
+    Exit Sub
+erreur:
+    MsgBox Err.Description
+    Resume Fin
 End Sub
 Public Function DateCalc(ByVal Echeance As Date, ByVal Annee As Integer) As Date
     On Error GoTo erreur

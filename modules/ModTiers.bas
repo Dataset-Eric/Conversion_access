@@ -25,43 +25,56 @@ erreur:
 End Function
 
 Public Function TypeTiers(ByVal IdTiers As Integer) As String
+    On Error GoTo erreur
     Dim ssql As String
     Dim rst As DAO.Recordset
-    
+
     ssql = "select typetiers from tiers where id=" & IdTiers
     Set rst = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
-    
+
     If Not rst.EOF Then
         TypeTiers = Nz(rst!TypeTiers, "")
     Else
         TypeTiers = ""
     End If
-    
-    rst.Close
+
+Fin:
+    If Not rst Is Nothing Then rst.Close
     Set rst = Nothing
+    Exit Function
+erreur:
+    MsgBox Err.Description
+    Resume Fin
 End Function
 
 Public Function RechTypeJouTiers(ByVal TypeTiers As String) As String
+    On Error GoTo erreur
     Dim ssql As String
     Dim rst As DAO.Recordset
-    
+
     ssql = "select typeJou from typeTiers where typeTiers='" & TypeTiers & "'"
     Set rst = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
-    
+
     If Not rst.EOF Then
         RechTypeJouTiers = Nz(rst!TypeJou, "")
     Else
         RechTypeJouTiers = ""
     End If
-    
-    rst.Close
+
+Fin:
+    If Not rst Is Nothing Then rst.Close
     Set rst = Nothing
+    Exit Function
+erreur:
+    MsgBox Err.Description
+    Resume Fin
 End Function
 
 Public Function isValidTypeJou(ByVal IdTiers As Integer, ByVal TypeJou As String) As Boolean
+    On Error GoTo erreur
     Dim lTypeTiers As String
     Dim lTypeJouTiers As String
-    
+
     lTypeTiers = TypeTiers(IdTiers)
     If lTypeTiers = "" Then
         MsgBox "Le type de tiers n'existe pas, veuillez le compl�ter"
@@ -82,23 +95,34 @@ Public Function isValidTypeJou(ByVal IdTiers As Integer, ByVal TypeJou As String
     Else
         isValidTypeJou = True
     End If
-    
+
+Fin:
+    Exit Function
+erreur:
+    MsgBox Err.Description
+    Resume Fin
 End Function
 
 Public Function getRDTiers(ByVal TypeTiers As String) As String
+    On Error GoTo erreur
     Dim ssql As String
     Dim rst As DAO.Recordset
     ssql = "select rd from TypeTiers where typeTiers='" & TypeTiers & "'"
     Set rst = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
-    
+
     If Not rst.EOF Then
-        getRDTiers = rst!RD
+        getRDTiers = Nz(rst!RD, "")
     Else
         getRDTiers = ""
     End If
-    
-    rst.Close
+
+Fin:
+    If Not rst Is Nothing Then rst.Close
     Set rst = Nothing
+    Exit Function
+erreur:
+    MsgBox Err.Description
+    Resume Fin
 End Function
 
 

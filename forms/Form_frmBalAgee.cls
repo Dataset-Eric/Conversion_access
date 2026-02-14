@@ -10,18 +10,18 @@ Attribute VB_Exposed = False
 '=============================================================
 ' Formulaire : Form_frmBalAgee
 ' Description : Formulaire de filtrage et d'affichage de la
-'               balance agée (détail/total, avec/sans lettrage)
-' Dépendances : Rapports BalageeDet, BalageeTot,
+'               balance agï¿½e (dï¿½tail/total, avec/sans lettrage)
+' Dï¿½pendances : Rapports BalageeDet, BalageeTot,
 '               formulaire frmBalAgee2, table Tiers
 '=============================================================
 Option Compare Database
 Option Explicit
 
-' Valide la sélection des critères de la balance agée
+' Valide la sï¿½lection des critï¿½res de la balance agï¿½e
 Private Sub btnOk_Click()
 
 End Sub
-' Vérifie que tous les champs obligatoires sont renseignés
+' Vï¿½rifie que tous les champs obligatoires sont renseignï¿½s
 Private Sub Testzones()
     Dim s As String
     s = ""
@@ -31,17 +31,17 @@ Private Sub Testzones()
     End If
     
     If IsNull(Me.cboAnnee) Then
-        s = s & "Choisissez une année" & vbCrLf
+        s = s & "Choisissez une annï¿½e" & vbCrLf
         Me.cboAnnee.SetFocus
     End If
     
     If IsNull(Me.txtDateRef) Then
-        s = s & "Choisissez une date de reférence" & vbCrLf
+        s = s & "Choisissez une date de refï¿½rence" & vbCrLf
         Me.txtDateRef.SetFocus
     End If
     
     If IsNull(Me.cboTiersDe) Then
-        s = s & "Choisissez un tiers de début" & vbCrLf
+        s = s & "Choisissez un tiers de dï¿½but" & vbCrLf
         Me.cboTiersDe.SetFocus
     End If
     
@@ -60,38 +60,44 @@ Private Sub Testzones()
     End If
 End Sub
 
-' Ouvre le rapport de balance agée selon les options choisies (détail/total, lettrage)
+' Ouvre le rapport de balance agï¿½e selon les options choisies (dï¿½tail/total, lettrage)
 Private Sub btnetat_Click()
+    On Error GoTo erreur
     Call Testzones
     If Me.Dirty Then Me.Dirty = False
     'Balance Agee
     If Me.cboRapport = 1 Then
         If Me.chkLettrage = True Then
             If Me.chkDet = True Then
-                'Balance Agee Dôtaillà avec lettrage
+                'Balance Agee Dï¿½taillï¿½ avec lettrage
                 DoCmd.OpenReport "BalageeDet", acViewPreview
             Else
-                'Balance Agée Total avec lettrage
+                'Balance Agï¿½e Total avec lettrage
                 DoCmd.OpenReport "BalageeTot", acViewPreview
             End If
         Else
             If Me.chkDet = True Then
-                'Balance Agée Dôtail sans lettrage
-                DoCmd.OpenReport "BalageeDet", acViewPreview, , "payé=0"
+                'Balance Agï¿½e Dï¿½tail sans lettrage
+                DoCmd.OpenReport "BalageeDet", acViewPreview, , "payï¿½=0"
             Else
-                'Balance Agée Total sans lettrage
-                DoCmd.OpenReport "balageeTot", acViewPreview, , "payé=0"
+                'Balance Agï¿½e Total sans lettrage
+                DoCmd.OpenReport "balageeTot", acViewPreview, , "payï¿½=0"
             End If
         End If
     End If
+Fin:
+    Exit Sub
+erreur:
+    MsgBox Err.Description
+    Resume Fin
 End Sub
 
-' Traitement après sélection du tiers de début
+' Traitement aprï¿½s sï¿½lection du tiers de dï¿½but
 Private Sub cboTiersDe_AfterUpdate()
     'MsgBox Me.cboTiersDe
 End Sub
 
-' Filtre les listes de tiers selon le type sélectionné
+' Filtre les listes de tiers selon le type sï¿½lectionnï¿½
 Private Sub cboTypeTiers_AfterUpdate()
     On Error GoTo erreur
     Dim s As String
@@ -111,10 +117,10 @@ Private Sub cboTypeTiers_AfterUpdate()
     Me.cboTiersA.Requery
 
 Fin:
-    rst.Close
+    If Not rst Is Nothing Then rst.Close
     Set rst = Nothing
     Exit Sub
-    
+
 erreur:
     MsgBox Err.Number & " " & Err.Description
     Resume Fin
@@ -125,11 +131,11 @@ Private Sub Commande13_Click()
     DoCmd.Close
 End Sub
 
-' Restaure la fenêtre lors du changement d'enregistrement
+' Restaure la fenï¿½tre lors du changement d'enregistrement
 Private Sub Form_Current()
     DoCmd.Restore
 End Sub
-' Ouvre le formulaire de balance agée avec ou sans lettrage
+' Ouvre le formulaire de balance agï¿½e avec ou sans lettrage
 Private Sub btnForm_Click()
 On Error GoTo Err_btnForm_Click
 
@@ -141,7 +147,7 @@ On Error GoTo Err_btnForm_Click
     If Me.chkLettrage Then
         Me.ClauseWhere = "1=1"
     Else
-        Me.ClauseWhere = "payé=false"
+        Me.ClauseWhere = "payï¿½=false"
     End If
     
     DoCmd.OpenForm stDocName

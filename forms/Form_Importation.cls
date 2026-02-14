@@ -14,7 +14,7 @@ Private Sub btnImport_Click()
     On Error GoTo erreur
     CurrentDb.Execute "delete * from articlesXls", dbFailOnError
     DoCmd.TransferSpreadsheet acImport, acSpreadsheetTypeExcel12Xml, "ArticlesXls", Me.txtFile, True
-    MsgBox "Veuillez vérifier les données avant de les importer puis cliquer sur Mise à jour"
+    MsgBox "Veuillez vï¿½rifier les donnï¿½es avant de les importer puis cliquer sur Mise ï¿½ jour"
     DoCmd.OpenTable "articlesXls", acViewNormal, acEdit
     
 Fin:
@@ -32,14 +32,21 @@ End Sub
 
 
 Private Sub btnOuvrir_click()
+    On Error GoTo erreur
     Dim fd As Office.FileDialog
     Set fd = Application.FileDialog(msoFileDialogFilePicker)
 
     fd.Title = "Importation aricles"
     fd.Filters.Add "Excel", "*.xls", 1
-    fd.Show
-    Me.txtFile = fd.SelectedItems(1)
+    If fd.Show = -1 Then
+        Me.txtFile = fd.SelectedItems(1)
+    End If
+Fin:
     Set fd = Nothing
+    Exit Sub
+erreur:
+    MsgBox Err.Description
+    Resume Fin
 End Sub
 Private Sub MajArt()
     On Error GoTo erreur
@@ -53,7 +60,7 @@ Private Sub MajArt()
     Set art = CurrentDb.OpenRecordset(ssql, dbOpenDynaset)
 
     Do While Not ArtXls.EOF
-        'Rechercher le plu du xls dans la table art pour savoir si il existe déjé
+        'Rechercher le plu du xls dans la table art pour savoir si il existe dï¿½jï¿½
         art.FindFirst "Cle1=" & ArtXls!plu
         If art.NoMatch Then
             art.AddNew
@@ -61,7 +68,7 @@ Private Sub MajArt()
         Else
             art.Edit
         End If
-        'Existe alors mise à jour
+        'Existe alors mise ï¿½ jour
         art!Designation = ArtXls!Description
         art!Tvac = ArtXls![price1]
         'If ArtXls!Tva = 0 Then
@@ -84,18 +91,18 @@ Private Sub MajArt()
         ArtXls.MoveNext
     Loop
 
-    MsgBox "Mise à jour des articles terminée!"
+    MsgBox "Mise ï¿½ jour des articles terminï¿½e!"
     DoCmd.OpenForm "frmArtListe", acFormDS
-    ArtXls.Close
-    art.Close
+
+Fin:
+    If Not ArtXls Is Nothing Then ArtXls.Close
+    If Not art Is Nothing Then art.Close
     Set ArtXls = Nothing
     Set art = Nothing
-    
-Fin:
     Exit Sub
-    
+
 erreur:
     MsgBox Err.Number & " " & Err.Description
-    Resume Next
-    
+    Resume Fin
+
 End Sub

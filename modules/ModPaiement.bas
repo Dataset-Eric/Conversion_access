@@ -16,7 +16,7 @@ Public Function FctVCS(ByVal Code As String) As Boolean
         Exit Function
     Else
         If Not IsNumeric(VCS) Then
-            MsgBox "le code VCS n'est pas numéric"
+            MsgBox "le code VCS n'est pas numï¿½ric"
             FctVCS = False
         Else
             digit = Val(Right(VCS, 2))
@@ -36,15 +36,20 @@ erreur:
 End Function
 
 Function ResteModulo97(ByVal str As String) As Integer
- 
-Dim I As Integer
-Dim Reste As Integer
- 
-Reste = 0
-For I = 0 To Len(str) - 1
-    Reste = (Reste * 10 + CInt(Mid(str, I + 1, 1))) Mod 97
-Next I
- 
-ResteModulo97 = Reste
- 
+    On Error GoTo erreur
+    Dim I As Integer
+    Dim Reste As Integer
+
+    Reste = 0
+    For I = 0 To Len(str) - 1
+        Reste = (Reste * 10 + CInt(Mid(str, I + 1, 1))) Mod 97
+    Next I
+
+    ResteModulo97 = Reste
+
+Fin:
+    Exit Function
+erreur:
+    MsgBox Err.Description
+    Resume Fin
 End Function

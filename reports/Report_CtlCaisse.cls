@@ -17,6 +17,7 @@ Option Explicit
 
 ' Configuration de la visibilite des colonnes selon le type de controle (OpenArgs)
 Private Sub Report_Load()
+    On Error GoTo erreur
     If CInt(Nz(Me.OpenArgs, 0)) = 1 Then
         Me.Montant1.visible = True
         Me.AccessTotalsMONTANT1.visible = True
@@ -36,4 +37,9 @@ Private Sub Report_Load()
         Me.Filter = "montant2<>0"
         Me.FilterOn = True
     End If
+Fin:
+    Exit Sub
+erreur:
+    MsgBox Err.Description
+    Resume Fin
 End Sub

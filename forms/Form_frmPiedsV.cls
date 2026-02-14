@@ -9,15 +9,15 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 '=============================================================
 ' Formulaire : Form_frmPiedsV
-' Description : Gestion des en-têtes (pieds) des documents de vente
+' Description : Gestion des en-tï¿½tes (pieds) des documents de vente
 '               Calcul des totaux HTVA, TVA et TVAC par code TVA
 ' Sous-formulaire de : frmVentes
-' Dépendances : frmLigneV, frmRem, frmCli, tables PiedsV/LignesV/Tva
+' Dï¿½pendances : frmLigneV, frmRem, frmCli, tables PiedsV/LignesV/Tva
 '=============================================================
 Option Compare Database
 Option Explicit
 
-' Ouvre la fiche client sélectionné
+' Ouvre la fiche client sï¿½lectionnï¿½
 Private Sub btnCli_Click()
 On Error GoTo Err_btnCli_Click
 
@@ -73,7 +73,7 @@ On Error GoTo erreur
         Exit Sub
     End If
     If Doc = 0 Then
-        MsgBox "Veuillez indiquer un numéro de document"
+        MsgBox "Veuillez indiquer un numï¿½ro de document"
         Me.Doc.SetFocus
         Cancel = True
         Exit Sub
@@ -109,19 +109,19 @@ On Error GoTo erreur
     ssql = "select sum(Totalhtva)as THtva, sum(tva)as TTva, sum(total)as TTvac from lignesV where idVente=" & Me.Id
     Set rstSelect = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
 
-    'Selectionne la ligne piedsV à modifier
+    'Selectionne la ligne piedsV ï¿½ modifier
     ssql = "select id,TotHtva,TotTva,TotTvaC from piedsV where id=" & Me.Id
     Set rstPiedsV = CurrentDb.OpenRecordset(ssql, dbOpenDynaset)
 
     If rstSelect.EOF Then
-        MsgBox "L'article n'a pas été trouvé !"
+        MsgBox "L'article n'a pas ï¿½tï¿½ trouvï¿½ !"
         GoTo Fin
     End If
     If rstPiedsV.EOF Then
-        MsgBox "la vente n'a pas été trouvée"
+        MsgBox "la vente n'a pas ï¿½tï¿½ trouvï¿½e"
         GoTo Fin
     End If
-    'Mets à jour la ligne piedsV avec les totaux des ligneV
+    'Mets ï¿½ jour la ligne piedsV avec les totaux des ligneV
     rstPiedsV.Edit
     If Not IsNull(rstSelect!Thtva) Then
         rstPiedsV!TotHtva = rstSelect!Thtva
@@ -164,9 +164,9 @@ Err_Commande12_Click:
 End Sub
 
 
-' Mise à jour des détails TVA par code TVA (tableau croisé)
-' champSource : champ de LignesV à totaliser (TotalHtva, Tva, Total)
-' prefixeCible : préfixe des champs cibles dans PiedsV (Htva, Tva, TvaC)
+' Mise ï¿½ jour des dï¿½tails TVA par code TVA (tableau croisï¿½)
+' champSource : champ de LignesV ï¿½ totaliser (TotalHtva, Tva, Total)
+' prefixeCible : prï¿½fixe des champs cibles dans PiedsV (Htva, Tva, TvaC)
 Private Sub MajDetail(ByVal champSource As String, ByVal prefixeCible As String)
 On Error GoTo erreur
     Dim rst As DAO.Recordset
@@ -174,7 +174,7 @@ On Error GoTo erreur
     Dim ssql As String
     Dim i As Long
 
-    'Tableau croisé avec les codes TVA et le numéro de vente
+    'Tableau croisï¿½ avec les codes TVA et le numï¿½ro de vente
     ssql = "TRANSFORM Sum(LignesV." & champSource & ") AS SommeDe " & _
            "SELECT LignesV.IdVente " & _
            "FROM lignesv INNER JOIN Tva ON lignesv.TauxTva = Tva.Taux " & _
@@ -189,7 +189,7 @@ On Error GoTo erreur
     Set rstPieds = CurrentDb.OpenRecordset(ssql, dbOpenDynaset)
 
     If rstPieds.EOF Then
-        MsgBox "La vente " & Me.Id & " n'a pas été trouvée! "
+        MsgBox "La vente " & Me.Id & " n'a pas ï¿½tï¿½ trouvï¿½e! "
         GoTo Fin
     End If
 
@@ -197,7 +197,7 @@ On Error GoTo erreur
         GoTo Fin
     End If
 
-    'Mise à jour des champs par code TVA (1 à 5)
+    'Mise ï¿½ jour des champs par code TVA (1 ï¿½ 5)
     rstPieds.Edit
     For i = 1 To 5
         If Not IsNull(rst(CStr(i))) Then
@@ -233,7 +233,7 @@ erreur:
     Resume Fin
 End Sub
 
-' Remet à zéro tous les totaux TVA du document avant recalcul
+' Remet ï¿½ zï¿½ro tous les totaux TVA du document avant recalcul
 Private Sub RemiseZeroPieds()
 On Error GoTo erreur
     Dim ssql As String
@@ -277,11 +277,11 @@ On Error GoTo Err_BtnSupp_Click
     Dim rep As Long
     Dim ssql As String
     num = Me.Doc
-    rep = MsgBox("Voulez-vous supprimer le document numéro '" & num & "' ? ", vbYesNo, "SUPPRESSION !")
+    rep = MsgBox("Voulez-vous supprimer le document numï¿½ro '" & num & "' ? ", vbYesNo, "SUPPRESSION !")
     If rep = vbYes Then
         ssql = "delete * from piedsV where id=" & Me.Id
         CurrentDb.Execute ssql, dbFailOnError
-        MsgBox "La vente numéro '" & num & "' a été supprimée !"
+        MsgBox "La vente numï¿½ro '" & num & "' a ï¿½tï¿½ supprimï¿½e !"
         Me.Requery
         DoCmd.GoToRecord , , acLast
     End If
@@ -296,6 +296,7 @@ Err_BtnSupp_Click:
     
 End Sub
 Private Function NouvNum(Jou As String) As Long
+    On Error GoTo erreur
     Dim rst As Object
     Dim NumDoc As Long
     Me.Jou.SetFocus
@@ -308,4 +309,9 @@ Private Function NouvNum(Jou As String) As Long
         NumDoc = 0
     End If
     NouvNum = NumDoc + 1
+Fin:
+    Exit Function
+erreur:
+    MsgBox Err.Description
+    Resume Fin
 End Function

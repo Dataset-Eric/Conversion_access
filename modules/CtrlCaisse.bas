@@ -9,6 +9,7 @@ End Enum
 
 'exemple de requ�te param�tr�e
 Function qrydef() As Double
+    On Error GoTo erreur
     Dim qdf As QueryDef
     Dim rst As DAO.Recordset
 
@@ -24,9 +25,14 @@ Function qrydef() As Double
     End If
     Debug.Print qdf.SQL
 
-    rst.Close
+Fin:
+    If Not rst Is Nothing Then rst.Close
     Set rst = Nothing
     Set qdf = Nothing
+    Exit Function
+erreur:
+    MsgBox Err.Description
+    Resume Fin
 End Function
 
 

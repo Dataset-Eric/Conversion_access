@@ -49,10 +49,9 @@ Private Sub Piece_DblClick(Cancel As Integer)
         MsgBox "Type du journal manquant ou inconnu !"
     End If
     
-    rst.Close
-    Set rst = Nothing
-    
 Fin:
+    If Not rst Is Nothing Then rst.Close
+    Set rst = Nothing
     Exit Sub
 erreur:
     MsgBox Err.Description

@@ -9,18 +9,18 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 '=============================================================
 ' Formulaire : Form_frmPiece
-' Description : En-tôte des pièces comptables (achats/ventes)
-'               Sélection du tiers, gestion de la date, du compte
+' Description : En-tï¿½te des piï¿½ces comptables (achats/ventes)
+'               Sï¿½lection du tiers, gestion de la date, du compte
 ' Sous-formulaire de : AchatsVentes
-' Dépendances : frmPiece2, frmAVDetail, ModTiers, tables Pieds/Tiers/Cat
+' Dï¿½pendances : frmPiece2, frmAVDetail, ModTiers, tables Pieds/Tiers/Cat
 '=============================================================
 Option Compare Database
 Option Explicit
 
-' Après sélection du tiers, affecte le compte par défaut
+' Aprï¿½s sï¿½lection du tiers, affecte le compte par dï¿½faut
 Private Sub cboTiers_AfterUpdate()
     On Error GoTo erreur
-    'recheche du compte par défaut du tiers
+    'recheche du compte par dï¿½faut du tiers
     Dim rst As DAO.Recordset
     Dim ssql As String
     If Forms("achatsVentes").Form("frmAvDetail")!cboCat.Value = 0 Then
@@ -75,7 +75,7 @@ End Sub
 
 Private Sub Form_BeforeUpdate(Cancel As Integer)
     If IsNull(Me.Date) Then
-        MsgBox "La date ne peut être nulle"
+        MsgBox "La date ne peut ï¿½tre nulle"
         Cancel = True
     Else
         If DateLimite(Me.Date, NbrAnnee) = True Then
@@ -124,10 +124,10 @@ Public Sub majTaux()
            sfCboCat!Taux = rst!Taux
         End If
     End If
-    rst.Close
-    Set rst = Nothing
 
 Fin:
+    If Not rst Is Nothing Then rst.Close
+    Set rst = Nothing
     Exit Sub
 erreur:
     MsgBox Err.Description
@@ -156,7 +156,7 @@ On Error GoTo Err_btnSup_Click
     If MsgBox("Voulez-vous effacer cette facture !", vbYesNo, "SuppressiOn") = vbYes Then
         ssql = "delete * from pieds where id=" & Me.Id
         CurrentDb.Execute ssql, dbFailOnError
-        MsgBox "Facture effacée !"
+        MsgBox "Facture effacï¿½e !"
         Me.Requery
     End If
 Exit_btnSup_Click:

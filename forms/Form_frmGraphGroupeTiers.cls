@@ -11,11 +11,17 @@ Option Compare Database
 Option Explicit
 
 Private Sub cboTypeTiers_AfterUpdate()
+    On Error GoTo erreur
     Dim rs As Object
 
     Set rs = Me.Recordset.Clone
     rs.FindFirst "[GrTypeTiers] = '" & Me![cboTypeTiers] & "'"
-    Me.Bookmark = rs.Bookmark
+    If Not rs.NoMatch Then Me.Bookmark = rs.Bookmark
+Fin:
+    Exit Sub
+erreur:
+    MsgBox Err.Description
+    Resume Fin
 End Sub
 
 Private Sub cboTypeTiers_Change()

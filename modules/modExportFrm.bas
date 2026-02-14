@@ -56,11 +56,12 @@ Private Function ModuleExists(modName As String) As Boolean
 End Function
 
 Sub ExporterCodeFormulaires()
+    On Error GoTo erreur
     Dim vbComp As Object
     Dim chemin As String
-    
+
     chemin = CurrentProject.Path & "\"
-    
+
     For Each vbComp In Application.VBE.ActiveVBProject.VBComponents
         If vbComp.Type = 100 Then  ' 100 = vbext_ct_Document (modules de formulaires/�tats)
             If vbComp.CodeModule.CountOfLines > 0 Then
@@ -69,43 +70,55 @@ Sub ExporterCodeFormulaires()
             End If
         End If
     Next vbComp
-    
+
     MsgBox "Export termin� dans " & chemin
+Fin:
+    Exit Sub
+erreur:
+    MsgBox Err.Description
+    Resume Fin
 End Sub
 Sub ImporterTousLesCLS()
+    On Error GoTo erreur
     Dim chemin As String
     Dim fichier As String
-    
+
     chemin = "Z:\Documents\Conversion_access\" ' adapter le chemin
     fichier = Dir(chemin & "*.cls")
-    
+
     Do While fichier <> ""
         Application.VBE.ActiveVBProject.VBComponents.Import chemin & fichier
         Debug.Print "Import� : " & fichier
         fichier = Dir()
     Loop
-    
+
     MsgBox "Import termin� !"
+Fin:
+    Exit Sub
+erreur:
+    MsgBox Err.Description
+    Resume Fin
 End Sub
 
 
 Public Sub ExportAllModules()
+    On Error GoTo erreur
     Dim vbProj As Object
     Dim vbComp As Object
     Dim sExportPath As String
     Dim sExt As String
     Dim iCount As Integer
-    
+
     ' R�pertoire d'export = dossier de la base + \modules\
     sExportPath = "Z:\Documents\Conversion_access" & "\modules\"
-    
+
     ' Cr�er le r�pertoire s'il n'existe pas
     If Dir(sExportPath, vbDirectory) = "" Then
         MkDir sExportPath
     End If
-    
+
     Set vbProj = Application.VBE.ActiveVBProject
-    
+
     For Each vbComp In vbProj.VBComponents
         ' D�terminer l'extension selon le type
         Select Case vbComp.Type
@@ -122,15 +135,20 @@ Public Sub ExportAllModules()
             Case Else
                 sExt = ".cls"
         End Select
-        
+
         vbComp.Export sExportPath & vbComp.Name & sExt
         iCount = iCount + 1
     Next vbComp
-    
+
     MsgBox iCount & " modules export�s dans :" & vbCrLf & sExportPath, _
            vbInformation, "Export termin�"
-    
+
+Fin:
     Set vbComp = Nothing
     Set vbProj = Nothing
+    Exit Sub
+erreur:
+    MsgBox Err.Description
+    Resume Fin
 End Sub
 

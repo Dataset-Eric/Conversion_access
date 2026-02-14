@@ -23,6 +23,7 @@ End Sub
 
 ' Configuration de la source du type de controle a l'ouverture du rapport
 Private Sub Report_Open(Cancel As Integer)
+    On Error GoTo erreur
     If IsNull(Me.OpenArgs) Then
         Cancel = True
         Exit Sub
@@ -30,4 +31,9 @@ Private Sub Report_Open(Cancel As Integer)
     Dim s As String
     s = "=" & Me.OpenArgs
     Me.typeCtrl.ControlSource = s
+Fin:
+    Exit Sub
+erreur:
+    MsgBox Err.Description
+    Resume Fin
 End Sub

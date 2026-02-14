@@ -39,30 +39,36 @@ Err_btnActualiser_Click:
 End Sub
 
 Private Function SauverExt(ByVal Jou As String, ByVal datecaisse As Date) As Double
+    On Error GoTo erreur
     Dim rst As DAO.Recordset
     Dim ssql As String
 
     ssql = "select * from paiemExt where idjou='" & Jou & "' and dateExtrait =#" & Format(datecaisse, "yyyy/MM/dd") & "#"
 
     Set rst = CurrentDb.OpenRecordset(ssql, dbOpenDynaset)
-    
+
     If rst.EOF Then
         rst.AddNew
         rst!Extrait = NouvelExt(Jou)
         rst!IdJou = Jou
-        rst!Extrait = NouvelExt(Jou)
         rst!DateExtrait = datecaisse
         rst!Annee = Year(datecaisse)
         rst.Update
     End If
-    
+
     SauverExt = rst!Id
-    
-    rst.Close
+
+Fin:
+    If Not rst Is Nothing Then rst.Close
     Set rst = Nothing
+    Exit Function
+erreur:
+    MsgBox Err.Description
+    Resume Fin
 End Function
 
 Private Function NouvelExt(ByVal Jou As String) As Long
+    On Error GoTo erreur
     Dim rst As DAO.Recordset
     Dim ssql As String
 
@@ -71,14 +77,18 @@ Private Function NouvelExt(ByVal Jou As String) As Long
 
     If Not rst.EOF Then
         rst.MoveFirst
-        NouvelExt = rst!Extrait + 1
+        NouvelExt = Nz(rst!Extrait, 0) + 1
     Else
         NouvelExt = 1
     End If
-    
-    rst.Close
+
+Fin:
+    If Not rst Is Nothing Then rst.Close
     Set rst = Nothing
-    
+    Exit Function
+erreur:
+    MsgBox Err.Description
+    Resume Fin
 End Function
 
 Private Sub btnGenVenteComptoir_Click()

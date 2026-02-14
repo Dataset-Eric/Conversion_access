@@ -54,9 +54,15 @@ End Sub
 
 
 Private Sub Report_Open(Cancel As Integer)
-    'MsgBox "Report_Open"
+    On Error GoTo erreur
     Me.Filter = "id=" & Forms!frmventes.Form!frmPiedsV!Id
     Me.FilterOn = True
+Fin:
+    Exit Sub
+erreur:
+    MsgBox Err.Description
+    Cancel = True
+    Resume Fin
 End Sub
 
 Private Sub Report_Page()
@@ -64,8 +70,8 @@ Private Sub Report_Page()
 End Sub
 
 Private Sub Cacher()
+    On Error GoTo erreur
     Dim obj As Object
-    'MsgBox Page & " " & Pages
     If Page < Pages Then
         For Each obj In Me
             If obj.Tag = "FINPAGE" Then
@@ -81,6 +87,11 @@ Private Sub Cacher()
             End If
         Next
     End If
+Fin:
+    Exit Sub
+erreur:
+    MsgBox Err.Description
+    Resume Fin
 End Sub
 
 Private Sub ZoneEnt�tePage_Print(Cancel As Integer, PrintCount As Integer)
