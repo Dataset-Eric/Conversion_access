@@ -23,6 +23,10 @@ End Sub
 
 ' Configuration de la source du type de controle a l'ouverture du rapport
 Private Sub Report_Open(Cancel As Integer)
+    If IsNull(Me.OpenArgs) Then
+        Cancel = True
+        Exit Sub
+    End If
     Dim s As String
     s = "=" & Me.OpenArgs
     Me.typeCtrl.ControlSource = s

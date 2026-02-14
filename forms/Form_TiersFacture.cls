@@ -10,8 +10,8 @@ Attribute VB_Exposed = False
 '=============================================================
 ' Formulaire : Form_TiersFacture
 ' Description : Consultation et lettrage des factures par tiers
-'               Filtrage par montant, par statut payé/non payé
-' Dépendances : TiersFactDet, FinDet, table Pieds
+'               Filtrage par montant, par statut payï¿½/non payï¿½
+' Dï¿½pendances : TiersFactDet, FinDet, table Pieds
 '=============================================================
 Option Compare Database
 Option Explicit
@@ -23,12 +23,12 @@ End Sub
 
 Private Sub cboTiersRech_AfterUpdate()
     On Error GoTo erreur
-    ' Rechercher l'enregistrement correspondant au contrôle.
+    ' Rechercher l'enregistrement correspondant au contrï¿½le.
     Dim rs As Object
 
     Set rs = Me.Recordset.Clone
     rs.FindFirst "[id] = " & str(Nz(Me![cboTiersRech], 0))
-    If Not rs.EOF Then Me.Bookmark = rs.Bookmark
+    If Not rs.NoMatch Then Me.Bookmark = rs.Bookmark
 Fin:
     Exit Sub
 erreur:
@@ -84,7 +84,7 @@ Private Sub FiltreNonPaye()
     Set fact = TiersFact
     
     If chkPaye.Value = True Then
-        fact.Form.Filter = "Payé=0"
+        fact.Form.Filter = "Payï¿½=0"
         fact.Form.FilterOn = True
     Else
         fact.Form.FilterOn = False

@@ -9,16 +9,21 @@ Public Function TotalFact(IdPieds As Long) As Double
     ssql = "select sum(total)as tot from lignes inner join pieds "
     ssql = ssql & " on pieds.id=lignes.idpieds where lignes.idPieds=" & IdPieds
     Set rst = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
-    If Not IsNumeric(rst!Tot) Then
-        TotalFact = 0
+    If Not rst.EOF Then
+        If Not IsNull(rst!Tot) Then
+            TotalFact = Round(rst!Tot, 2)
+        Else
+            TotalFact = 0
+        End If
     Else
-        TotalFact = Round(rst!Tot, 2)
-        
+        TotalFact = 0
     End If
-    
+
 Fin:
+    If Not rst Is Nothing Then rst.Close
+    Set rst = Nothing
     Exit Function
-    
+
 erreur:
     MsgBox Err.Description
     Resume Fin
@@ -33,13 +38,19 @@ Public Function TotTitre(Compte As String) As Double
     "WHERE Cat.Cpte like '" & Compte & "%' AND (pieds.Date>=[date].[Debut] and pieds.date<=[date].[fin])"
 
     Set rst = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
-    
-    If rst!Tot <> "" And Not IsNull(rst!Tot) Then
-        TotTitre = rst!Tot
+
+    If Not rst.EOF Then
+        If Not IsNull(rst!Tot) Then
+            TotTitre = rst!Tot
+        Else
+            TotTitre = 0
+        End If
     Else
         TotTitre = 0
     End If
 Fin:
+    If Not rst Is Nothing Then rst.Close
+    Set rst = Nothing
     Exit Function
 erreur:
     MsgBox Err.Description

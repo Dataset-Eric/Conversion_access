@@ -15,9 +15,11 @@ Public Function NumSuivant(Tbl As String, champ As String, Jou As String) As Lon
             NumSuivant = rst!maxnum + 1
         End If
     Else
-        NumSuivant = 0
+        NumSuivant = 1
     End If
 Fin:
+    If Not rst Is Nothing Then rst.Close
+    Set rst = Nothing
     Exit Function
 erreur:
     MsgBox Err.Number & " " & Err.Description
@@ -30,12 +32,14 @@ Public Function Lib(nomTable As String, Id As Integer, nomChamp As String) As St
     ssql = "select " & nomChamp & " from " & nomTable & " where id = " & Id
     Set rst = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
     If Not rst.EOF Then
-        Lib = rst(nomChamp)
+        Lib = Nz(rst(nomChamp), "inconnu")
     Else
         Lib = "inconnu"
     End If
-    
+
 Fin:
+    If Not rst Is Nothing Then rst.Close
+    Set rst = Nothing
     Exit Function
 erreur:
     MsgBox Err.Number & " " & Err.Description

@@ -9,10 +9,10 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 '=============================================================
 ' Formulaire : Form_frmControlCaisseSynth
-' Description : Synthèse et contrôle de caisse
-'               Gére les ventes comptoir, les écarts de caisse,
-'               les virements internes (caisse/réserve)
-' Dépendances : FrmLiqBalJour, frmFinPrinc, tables PaiemExt/PaiemDet/Tiers
+' Description : Synthï¿½se et contrï¿½le de caisse
+'               Gï¿½re les ventes comptoir, les ï¿½carts de caisse,
+'               les virements internes (caisse/rï¿½serve)
+' Dï¿½pendances : FrmLiqBalJour, frmFinPrinc, tables PaiemExt/PaiemDet/Tiers
 '=============================================================
 Option Compare Database
 Option Explicit
@@ -90,7 +90,7 @@ Private Sub btnGenVenteComptoir_Click()
         If MsgBox("Voulez-vous comptabiliser une vente comptoir de " & Me.T1 & " ?", vbYesNo) = vbYes Then
             IdExt = SauverExt("CAISS", Me.DateSynth)
             EcrCaisse IdExt, Me.DateSynth, "COMPTOIR", Me.T1, ""
-            MsgBox "Le montant total des ventes comptoir a été ajouté à la caisse "
+            MsgBox "Le montant total des ventes comptoir a ï¿½tï¿½ ajoutï¿½ ï¿½ la caisse "
             
             If IsObjectLoaded("frmFin", acForm) Then
                 Forms!finprinc!FinDet.Requery
@@ -124,7 +124,7 @@ Private Sub AjoutEcart(ByVal Jou As String, ByVal ctrlEcart As control)
     If Not IsNull(ctrlEcart.Value) And ctrlEcart.Value <> "0" Then
         ecart = CDbl(ctrlEcart.Value)
         
-        If MsgBox("Voulez-vous comptabiliser l'écart de " & ecart & " ?", vbYesNo) = vbYes Then
+        If MsgBox("Voulez-vous comptabiliser l'ï¿½cart de " & ecart & " ?", vbYesNo) = vbYes Then
             IdExt = SauverExt(Jou, Me.DateSynth)
             
             If ecart > 0 Then
@@ -142,7 +142,7 @@ Private Sub AjoutEcart(ByVal Jou As String, ByVal ctrlEcart As control)
             Form_FrmLiqBalJour.requeryFrm
         End If
     Else
-        MsgBox "Il n'y a pas d'écart à comptabiliser"
+        MsgBox "Il n'y a pas d'ï¿½cart ï¿½ comptabiliser"
     End If
     
     
@@ -160,12 +160,12 @@ On Error GoTo Err_btnVI_Click
     Dim IdExt As Long
    
    If IsNull(Me.txtReserve) Or Me.txtReserve = 0 Then
-        MsgBox "Le montant du transfert en réserve est nul"
+        MsgBox "Le montant du transfert en rï¿½serve est nul"
         Exit Sub
    End If
    
    
-    If MsgBox("Voulez-vous comptabiliser un mouvement en réserve de " & Me.txtReserve & " ?", vbYesNo) = vbYes Then
+    If MsgBox("Voulez-vous comptabiliser un mouvement en rï¿½serve de " & Me.txtReserve & " ?", vbYesNo) = vbYes Then
         
         If Me.txtReserve > 0 Then
             lReserve = CDbl(Me.txtReserve) * -1
@@ -177,7 +177,7 @@ On Error GoTo Err_btnVI_Click
         EcrCaisse IdExt, Me.DateSynth, "VI", lReserve, "CR"
         IdExt = SauverExt("RES", Me.DateSynth)
         EcrCaisse IdExt, Me.DateSynth, "VI", lReserve * -1, "CR"
-        MsgBox "Le transfert vers la réserve a été enregistré en caisse et en reserve"
+        MsgBox "Le transfert vers la rï¿½serve a ï¿½tï¿½ enregistrï¿½ en caisse et en reserve"
         'Me.txtReserve = 0
         Form_FrmLiqBalJour.requeryFrm
     End If
@@ -193,6 +193,7 @@ Err_btnVI_Click:
 End Sub
 
 Private Sub EcrCaisse(ByVal IdExt As Long, ByVal DateTicket As Date, ByVal CompteTiers As String, ByVal Montant As Double, ByVal CodeVi As String)
+    On Error GoTo erreur
     Dim ssql As String
     Dim rstPaiemDet As DAO.Recordset
     Dim rstTiers As DAO.Recordset
@@ -201,53 +202,59 @@ Private Sub EcrCaisse(ByVal IdExt As Long, ByVal DateTicket As Date, ByVal Compt
     'Teste l'existance du tiers
     ssql = "select id from Tiers where ref='" & CompteTiers & "'"
     Set rstTiers = CurrentDb.OpenRecordset(ssql, dbOpenDynaset)
-    
-    'Tester l'existence du compte tiers et récupérer son id
+
+    'Tester l'existence du compte tiers et rï¿½cupï¿½rer son id
     If rstTiers.EOF Then
         MsgBox "Le compte tiers " & CompteTiers & " n'existe pas veuillez l'ajouter"
-        End
+        GoTo Fin
     Else
         IdTiers = rstTiers!Id
     End If
-    
+
     'Tester si compte tiers est un VI et que le code VI est rempli
     If CompteTiers = "VI" Then
         If CodeVi = "" Or IsNull(CodeVi) Then
-            MsgBox "Veuillez définir un code VI"
-            End
+            MsgBox "Veuillez dï¿½finir un code VI"
+            GoTo Fin
         End If
     End If
-    
+
     ssql = "select paiemDet.id, idExt, paiemDet.[date], paiemDet.fact, paiemDet.tiers, paiemDet.typepaiem, paiemDet.montant, paiemDet.codeVi " & _
             " from paiemDet " & _
             " where idext=" & IdExt & " and [date]=#" & Format(DateTicket, "yyyy/MM/dd") & "# and paiemDet.tiers=" & IdTiers
-    
+
     Set rstPaiemDet = CurrentDb.OpenRecordset(ssql, dbOpenDynaset)
-   
+
     'Tester l'existence de mouvement de caisse
     If rstPaiemDet.EOF Then
         rstPaiemDet.AddNew
     Else
         rstPaiemDet.Edit
     End If
-        
+
     rstPaiemDet!IdExt = IdExt
     rstPaiemDet!Date = DateTicket
     rstPaiemDet!Tiers = IdTiers
     rstPaiemDet!TypePaiem = 4
-    
+
     If CodeVi = "" Then
         rstPaiemDet!CodeVi = Null
     Else
         rstPaiemDet!CodeVi = CodeVi
     End If
-    
+
     rstPaiemDet!Montant = Montant
     rstPaiemDet.Update
-   
-    rstTiers.Close
-    rstPaiemDet.Close
 
+Fin:
+    If Not rstTiers Is Nothing Then rstTiers.Close
+    If Not rstPaiemDet Is Nothing Then rstPaiemDet.Close
+    Set rstTiers = Nothing
+    Set rstPaiemDet = Nothing
+    Exit Sub
+erreur:
+    MsgBox Err.Description
+    Resume Fin
 End Sub
 
 

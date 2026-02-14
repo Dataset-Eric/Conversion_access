@@ -48,12 +48,15 @@ Public Sub Liaison()
         End If
     Next
 
-    remoteDb.Close
-    Set remoteDb = Nothing
-
     MsgBox "liaison r�ussie"
 
 Fin:
+    If Not remoteDb Is Nothing Then
+        remoteDb.Close
+        Set remoteDb = Nothing
+    End If
+    Set db = Nothing
+    Set fso = Nothing
     Exit Sub
 erreur:
     MsgBox Err.Description

@@ -16,7 +16,7 @@ Option Compare Database
 Option Explicit
 
 ' Gestion de la visibilite des champs selon la presence d'un article
-Private Sub Dôtail_Print(Cancel As Integer, PrintCount As Integer)
+Private Sub Dï¿½tail_Print(Cancel As Integer, PrintCount As Integer)
     If IsNull(Me.art) Then
         DateLiv.visible = False
         Q.visible = False
@@ -42,16 +42,21 @@ End Sub
 
 ' Verification de l'impression et mise a jour du statut imprime
 Private Sub Report_Close()
+    On Error GoTo erreur
     Dim rep As Long
     Dim ssql As String
-    If Me.Imprimé = False Then
-        rep = MsgBox("As-tu imprimé ce document ? ", vbYesNo, "Impression ?")
+    If Nz(Me.Imprimï¿½, False) = False Then
+        rep = MsgBox("As-tu imprimï¿½ ce document ? ", vbYesNo, "Impression ?")
         If rep = vbYes Then
-            ssql = "update piedsV set imprimé=true where id=" & Form_frmPiedsV.Id
+            ssql = "update piedsV set imprimï¿½=true where id=" & Form_frmPiedsV.Id
             CurrentDb.Execute ssql, dbFailOnError
         End If
     End If
-    'MsgBox "report_close"
+Fin:
+    Exit Sub
+erreur:
+    MsgBox Err.Description
+    Resume Fin
 End Sub
 
 
@@ -88,8 +93,8 @@ Private Sub Cacher()
 End Sub
 
 ' Masquage du champ Imprime dans l'en-tete de page
-Private Sub ZoneEntôtePage_Print(Cancel As Integer, PrintCount As Integer)
-    Me.Imprimé.visible = False
+Private Sub ZoneEntï¿½tePage_Print(Cancel As Integer, PrintCount As Integer)
+    Me.Imprimï¿½.visible = False
     'If IsNull(Me.Fax) Then
     '    Me.Fax.Visible = False
     'Else

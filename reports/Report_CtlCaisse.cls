@@ -17,7 +17,7 @@ Option Explicit
 
 ' Configuration de la visibilite des colonnes selon le type de controle (OpenArgs)
 Private Sub Report_Load()
-    If Me.OpenArgs = 1 Then
+    If CInt(Nz(Me.OpenArgs, 0)) = 1 Then
         Me.Montant1.visible = True
         Me.AccessTotalsMONTANT1.visible = True
         Me.AccessTotalsMONTANT11.visible = True

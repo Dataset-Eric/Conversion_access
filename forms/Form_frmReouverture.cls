@@ -9,15 +9,15 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 '=============================================================
 ' Formulaire : Form_frmReouverture
-' Description : Réouverture des soldes tiers en début d'exercice
-'               Génére les pièces d'ouverture (achats/ventes)
-'               à partir des soldes de l'année clôturée
-' Dépendances : tables Pieds/Lignes/Cat, requête Reouv06_solde1
+' Description : Rï¿½ouverture des soldes tiers en dï¿½but d'exercice
+'               Gï¿½nï¿½re les piï¿½ces d'ouverture (achats/ventes)
+'               ï¿½ partir des soldes de l'annï¿½e clï¿½turï¿½e
+' Dï¿½pendances : tables Pieds/Lignes/Cat, requï¿½te Reouv06_solde1
 '=============================================================
 Option Compare Database
 Option Explicit
 
-' Après modification de l'année, recalcule les zones du formulaire
+' Aprï¿½s modification de l'annï¿½e, recalcule les zones du formulaire
 Private Sub AnneeClot_AfterUpdate()
     Call MajZones
 End Sub
@@ -56,13 +56,18 @@ End Sub
 Private Function idCat(Cat As String) As Long
     Dim rst As DAO.Recordset
     Set rst = CurrentDb.OpenRecordset("select id from cat where cpte= '" & Cat & "'", dbOpenSnapshot)
-    idCat = rst!Id
+    If Not rst.EOF Then
+        idCat = Nz(rst!Id, 0)
+    Else
+        idCat = 0
+        MsgBox "Le compte '" & Cat & "' n'existe pas"
+    End If
     rst.Close
     Set rst = Nothing
 End Function
 
 Private Function fctDateReouv(ByVal anneecloture As Long) As Date
-    fctDateReouv = CDate("01/01/" & anneecloture + 1)
+    fctDateReouv = DateSerial(anneecloture + 1, 1, 1)
 End Function
 
 Private Function fctPieceReouv(ByVal anneecloture As Long) As Long
@@ -76,56 +81,56 @@ Private Function TestZone() As Boolean
     test = True
     
     'Demande de confirmation
-    r = MsgBox("Confirmer-vous le lancement de la réouverture ?", vbYesNo, "Réouverture")
+    r = MsgBox("Confirmer-vous le lancement de la rï¿½ouverture ?", vbYesNo, "Rï¿½ouverture")
     If r = vbNo Then
         test = False
     End If
     
-    'Tester Zone du formuaire de réouverture
-    'Année
+    'Tester Zone du formuaire de rï¿½ouverture
+    'Annï¿½e
     If Me.AnneeClot = "" Or IsNull(Me.AnneeClot) Then
-        MsgBox "L'année ne peut être vide"
+        MsgBox "L'annï¿½e ne peut ï¿½tre vide"
         Me.AnneeClot.SetFocus
         test = False
     Else
         If Not IsNumeric(Me.AnneeClot) Then
-            MsgBox "L'année doit être un chiffre"
+            MsgBox "L'annï¿½e doit ï¿½tre un chiffre"
             Me.AnneeClot.SetFocus
             test = False
         Else
             If Me.AnneeClot <= 2000 Or Me.AnneeClot >= 2999 Then
-                MsgBox "L'année doit être comprise entre 2000 et 2999"
+                MsgBox "L'annï¿½e doit ï¿½tre comprise entre 2000 et 2999"
                 Me.AnneeClot.SetFocus
                 test = False
             End If
         End If
     End If
     
-    'Tester les dates de réouverture
+    'Tester les dates de rï¿½ouverture
     If Not IsDate(Me.DateAch) Or Not IsDate(Me.DateVen) Or Not IsDate(Me.DateFin) Then
-        MsgBox "Erreur dans les dates de réouverture"
+        MsgBox "Erreur dans les dates de rï¿½ouverture"
         test = False
     End If
     
     'Tester si les journaux ne sont pas vide
     If IsNull(Me.JrnlOuvAch) Or IsNull(Me.JrnlOuvVen) Or IsNull(Me.JrnlOuvFin) Then
-        MsgBox "Veuillez indiquer les journaux de réouverture"
+        MsgBox "Veuillez indiquer les journaux de rï¿½ouverture"
         test = False
     End If
     
-    'Tester si les pièces ne sont pas nulles
+    'Tester si les piï¿½ces ne sont pas nulles
     If IsNull(Me.PieceAch) Or IsNull(Me.PieceVen) Or IsNull(Me.PieceFin) Then
-        MsgBox "Veuillez indiquer le numéro de piece"
+        MsgBox "Veuillez indiquer le numï¿½ro de piece"
         test = False
     End If
     
-    'Tester si les numéros de piece sont des chiffres
+    'Tester si les numï¿½ros de piece sont des chiffres
     If Not IsNumeric(Me.PieceAch) Or Not IsNumeric(Me.PieceVen) Or Not IsNumeric(Me.PieceFin) Then
-        MsgBox "Veuillez entrer des chiffres comme numéro de piece"
+        MsgBox "Veuillez entrer des chiffres comme numï¿½ro de piece"
         test = False
     End If
     
-    'Tester les numéros de comptes
+    'Tester les numï¿½ros de comptes
     If IsNull(Me.cptAch) Or IsNull(Me.cptVen) Then
         MsgBox "Veuillez indiquer un compte pour les achats ou les ventes"
         test = False
@@ -135,6 +140,7 @@ Private Function TestZone() As Boolean
 End Function
 
 Private Sub ReouvSolde()
+    On Error GoTo erreur
     Dim rsReouv As DAO.Recordset
     Dim rsPieds As DAO.Recordset
     Dim rsLignes As DAO.Recordset
@@ -143,7 +149,7 @@ Private Sub ReouvSolde()
     Dim numAch As Double
     Dim numVen As Double
 
-    'Suppression des soldes reportés
+    'Suppression des soldes reportï¿½s
     ssql = "delete * from pieds where ouv=true and annee=" & CInt(Me.AnneeClot) + 1
     CurrentDb.Execute ssql, dbFailOnError
 
@@ -180,7 +186,7 @@ Private Sub ReouvSolde()
         rsPieds!Annee = CInt(Me.AnneeClot) + 1
         rsPieds!ouv = True
         rsPieds.Update
-        'Ajout du détail de la facture
+        'Ajout du dï¿½tail de la facture
         rsLignes.AddNew
         rsLignes!IdPieds = rsPieds!Id
         
@@ -200,14 +206,20 @@ Private Sub ReouvSolde()
         rsReouv.MoveNext
     Loop
       
-    MsgBox "Les soldes des tiers ont été reportés"
+    MsgBox "Les soldes des tiers ont ï¿½tï¿½ reportï¿½s"
 
-    rsReouv.Close
-    rsPieds.Close
-    rsLignes.Close
+Fin:
+    If Not rsReouv Is Nothing Then rsReouv.Close
+    If Not rsPieds Is Nothing Then rsPieds.Close
+    If Not rsLignes Is Nothing Then rsLignes.Close
     Set rsReouv = Nothing
     Set rsPieds = Nothing
     Set rsLignes = Nothing
+    Set qdf = Nothing
+    Exit Sub
+erreur:
+    MsgBox Err.Description
+    Resume Fin
 
 End Sub
 

@@ -3,23 +3,32 @@ Option Compare Database
 Option Explicit
 
 Public Function LoadRibbon()
+    On Error GoTo erreur
     Dim strXML As String
     Dim oFso As New FileSystemObject
     Dim oFtxt As TextStream
-    
+
     'Charge le fichier XML en m�moire
     Set oFtxt = oFso.OpenTextFile(CurrentProject.Path & "\menu.xml", ForReading)
     'R�cup�re le contenu
     strXML = oFtxt.ReadAll
+    oFtxt.Close
     'Charge le rubban personnalis� correspondant
     Application.LoadCustomUI "rubanperso", strXML
+
+Fin:
+    Set oFtxt = Nothing
+    Set oFso = Nothing
+    Exit Function
+erreur:
+    MsgBox Err.Description
+    Resume Fin
 End Function
 
 
 Public Sub ouvrirForm(ByVal nomForm As String)
 
 On Error GoTo erreur
-    Dim stDocName As String
     DoCmd.OpenForm nomForm
 
 Fin:
@@ -138,8 +147,6 @@ Public Sub ouvrirForm_action(ByVal control As IRibbonControl)
             ouvrirForm "frmReouverture"
         Case "factAuto"
             ouvrirForm "frmParamFactAuto"
-        Case "grpCat"
-            ouvrirForm "frmGroupeCompte"
         Case "lettrageVCS"
             ouvrirForm "frmLettrageVcs"
         Case "liaisonAuto"

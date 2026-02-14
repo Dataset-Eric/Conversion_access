@@ -10,13 +10,13 @@ Attribute VB_Exposed = False
 '=============================================================
 ' Formulaire : Form_frmComptageFondCaisse
 ' Description : Formulaire de comptage du fond de caisse
-'               (espèces et moyens de paiement)
-' Dépendances : Requête ComptageAjoutFc, formulaire TypeArgent
+'               (espï¿½ces et moyens de paiement)
+' Dï¿½pendances : Requï¿½te ComptageAjoutFc, formulaire TypeArgent
 '=============================================================
 Option Compare Database
 Option Explicit
 
-' Met à jour l'unité monétaire après sélection du type de paiement
+' Met ï¿½ jour l'unitï¿½ monï¿½taire aprï¿½s sï¿½lection du type de paiement
 Private Sub CodeTypePaiem_AfterUpdate()
     If (Not IsNull(Me.CodeTypePaiem)) Then
         Me.Unite = Me.CodeTypePaiem.Column(2)
@@ -24,113 +24,11 @@ Private Sub CodeTypePaiem_AfterUpdate()
     End If
 End Sub
 
-' Calcule le total en fonction de la quantité et de l'unité
+' Calcule le total en fonction de la quantitï¿½ et de l'unitï¿½
 Private Sub Qte_AfterUpdate()
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-6
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-66
-
-
-Me.Total = Me.Qte * Unite
+    Me.Total = Me.Qte * Unite
 End Sub
-' Exécute la requête d'ajout du fond de caisse et actualise le formulaire
+' Exï¿½cute la requï¿½te d'ajout du fond de caisse et actualise le formulaire
 Private Sub btnComptageAjout_Click()
 On Error GoTo Err_btnComptageAjout_Click
 
@@ -138,14 +36,14 @@ On Error GoTo Err_btnComptageAjout_Click
     stDocName = "ComptageAjoutFc"
     CurrentDb.Execute stDocName, dbFailOnError
     Me.Requery
-    
+
 Exit_btnComptageAjout_Click:
     Exit Sub
 
 Err_btnComptageAjout_Click:
     MsgBox Err.Description
     Resume Exit_btnComptageAjout_Click
-    
+
 End Sub
 ' Ouvre le formulaire de gestion des types de monnaie
 Private Sub btnTypeArgent_Click()
@@ -163,5 +61,5 @@ Exit_btnTypeArgent_Click:
 Err_btnTypeArgent_Click:
     MsgBox Err.Description
     Resume Exit_btnTypeArgent_Click
-    
+
 End Sub

@@ -15,10 +15,9 @@ Public Function CatDefaut(IdTiers As Integer) As Integer
         CatDefaut = 0
     End If
     
-    rst.Close
-    Set rst = Nothing
-    
 Fin:
+    If Not rst Is Nothing Then rst.Close
+    Set rst = Nothing
     Exit Function
 erreur:
     MsgBox Err.Description
@@ -33,7 +32,7 @@ Public Function TypeTiers(ByVal IdTiers As Integer) As String
     Set rst = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
     
     If Not rst.EOF Then
-        TypeTiers = rst!TypeTiers
+        TypeTiers = Nz(rst!TypeTiers, "")
     Else
         TypeTiers = ""
     End If
@@ -50,7 +49,7 @@ Public Function RechTypeJouTiers(ByVal TypeTiers As String) As String
     Set rst = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
     
     If Not rst.EOF Then
-        RechTypeJouTiers = rst!TypeJou
+        RechTypeJouTiers = Nz(rst!TypeJou, "")
     Else
         RechTypeJouTiers = ""
     End If
@@ -67,12 +66,14 @@ Public Function isValidTypeJou(ByVal IdTiers As Integer, ByVal TypeJou As String
     If lTypeTiers = "" Then
         MsgBox "Le type de tiers n'existe pas, veuillez le compl�ter"
         isValidTypeJou = False
+        Exit Function
     End If
-    
+
     lTypeJouTiers = RechTypeJouTiers(lTypeTiers)
     If lTypeJouTiers = "" Then
         MsgBox "Le type de journal du type de tiers n'existe pas, veuillez le compl�ter"
         isValidTypeJou = False
+        Exit Function
     End If
     
     If lTypeJouTiers <> TypeJou Then
@@ -84,7 +85,7 @@ Public Function isValidTypeJou(ByVal IdTiers As Integer, ByVal TypeJou As String
     
 End Function
 
-Public Function getRDTiers(ByVal TypeTiers) As String
+Public Function getRDTiers(ByVal TypeTiers As String) As String
     Dim ssql As String
     Dim rst As DAO.Recordset
     ssql = "select rd from TypeTiers where typeTiers='" & TypeTiers & "'"

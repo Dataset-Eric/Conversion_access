@@ -2,14 +2,14 @@ Attribute VB_Name = "ModDate"
 Option Compare Database
 Option Explicit
 
-Public Const NbrAnnee = 5 'Permet de vérifier la incohérence d'une date trop ancienne
+Public Const NbrAnnee = 5 'Permet de vï¿½rifier la incohï¿½rence d'une date trop ancienne
 Public Function fctMois(I As Integer) As String
 On Error GoTo erreur
     Select Case I
     Case 1
         fctMois = "Janvier"
     Case 2
-        fctMois = "Février"
+        fctMois = "Fï¿½vrier"
     Case 3
         fctMois = "Mars"
     Case 4
@@ -21,7 +21,7 @@ On Error GoTo erreur
     Case 7
         fctMois = "Juillet"
     Case 8
-        fctMois = "Août"
+        fctMois = "Aoï¿½t"
     Case 9
         fctMois = "Septembre"
     Case 10
@@ -29,7 +29,7 @@ On Error GoTo erreur
     Case 11
         fctMois = "Novembre"
     Case 12
-        fctMois = "Décembre"
+        fctMois = "Dï¿½cembre"
     End Select
 Fin:
     Exit Function
@@ -42,7 +42,7 @@ Public Function Tranche(DateRef As Date, Echeance As Date) As String
     On Error GoTo erreur
     Dim T(9) As String
     Dim NbrJours As Long
-    'Attention ne pas oublier de modifier les entetes de la requete croisée balAgee_5 si modification des Tranches
+    'Attention ne pas oublier de modifier les entetes de la requete croisï¿½e balAgee_5 si modification des Tranches
     T(0) = "T0"
     T(1) = "T1"
     T(2) = "T2"
@@ -85,11 +85,11 @@ End Function
 
 Public Function DateLimite(maDate As Date, NbrAnnee As Integer) As Boolean
     On Error GoTo erreur
-    'modif du 8/12/2018 à la demande de fabrice
-    'première fature est en 2011
+    'modif du 8/12/2018 ï¿½ la demande de fabrice
+    'premiï¿½re fature est en 2011
     If maDate <> "00:00:00" Then
         If Year(maDate) < 2011 Then
-            MsgBox "date trop loin dans le passé"
+            MsgBox "date trop loin dans le passï¿½"
             DateLimite = True
         Else
             DateLimite = False
@@ -158,11 +158,11 @@ Public Function DateCalc(ByVal Echeance As Date, ByVal Annee As Integer) As Date
     On Error GoTo erreur
     
     If Year(Echeance) < Annee Then
-        DateCalc = CDate("01/01/" & Annee)
+        DateCalc = DateSerial(Annee, 1, 1)
     ElseIf Year(Echeance) = Annee Then
         DateCalc = Echeance
     Else
-        DateCalc = CDate("31/12/" & Annee)
+        DateCalc = DateSerial(Annee, 12, 31)
     End If
     
 Fin:

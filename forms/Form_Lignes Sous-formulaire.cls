@@ -9,10 +9,10 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 '=============================================================
 ' Formulaire : Form_Lignes Sous-formulaire
-' Description : Dôtail des lignes comptables (achats/ventes)
-'               Gestion des catégories, calcul TVA par ligne
+' Description : Dï¿½tail des lignes comptables (achats/ventes)
+'               Gestion des catï¿½gories, calcul TVA par ligne
 ' Sous-formulaire de : frmPieds (achats/ventes)
-' Dépendances : frmPieds, tables Lignes/Cat
+' Dï¿½pendances : frmPieds, tables Lignes/Cat
 '=============================================================
 Option Compare Database
 Option Explicit
@@ -51,7 +51,6 @@ Private Function PremLigne() As Boolean
     Else
         PremLigne = False
     End If
-    Set rst = Nothing
 Fin:
     Exit Function
 erreur:

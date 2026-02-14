@@ -9,15 +9,15 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 '=============================================================
 ' Formulaire : Form_Abonnement
-' Description : Gestion des abonnements et paiements récurrents
+' Description : Gestion des abonnements et paiements rï¿½currents
 '               Calcul des dates d'occurrence (quotidien, hebdomadaire,
-'               mensuel, annuel) avec différentes méthodes
-' Dépendances : AboTmp, AboListe, modDatePicker, tables Abonnement/AboTmp
+'               mensuel, annuel) avec diffï¿½rentes mï¿½thodes
+' Dï¿½pendances : AboTmp, AboListe, modDatePicker, tables Abonnement/AboTmp
 '=============================================================
 Option Compare Database
 Option Explicit
 
-' Constantes pour les types de périodeicité
+' Constantes pour les types de pï¿½riodeicitï¿½
 Private Const PERIOD_QUOT As Long = 1
 Private Const PERIOD_HEBDO As Long = 2
 Private Const PERIOD_MENS As Long = 3
@@ -173,7 +173,7 @@ erreur:
 End Sub
 
 Private Sub DateDebut_Click()
-    InputDateField Me.DateDebut, "Sélectionner une date"
+    InputDateField Me.DateDebut, "Sï¿½lectionner une date"
 End Sub
 
 Private Sub datedebut_Exit(Cancel As Integer)
@@ -208,7 +208,7 @@ erreur:
 End Sub
 
 Private Sub DateFin_Click()
-    modDatePicker.InputDateField Me.DateFin, "Sélectionner une date"
+    modDatePicker.InputDateField Me.DateFin, "Sï¿½lectionner une date"
 End Sub
 
 Private Sub Form_BeforeUpdate(Cancel As Integer)
@@ -248,9 +248,9 @@ On Error GoTo erreur
         msg = msg & "Veuillez entrer un montant" & vbCrLf
     End If
     
-    'Date début
+    'Date dï¿½but
     If IsNull(Me.DateDebut) Or Not IsDate(Me.DateDebut) Then
-        msg = msg & "La date de début est incorrect" & vbCrLf
+        msg = msg & "La date de dï¿½but est incorrect" & vbCrLf
     End If
     
     'Date de fin
@@ -258,9 +258,9 @@ On Error GoTo erreur
         msg = msg & "La date de fin est incorrect" & vbCrLf
     End If
     
-    'Date de début postérieur à la date de fin
+    'Date de dï¿½but postï¿½rieur ï¿½ la date de fin
     If Me.DateDebut > Me.DateFin Then
-        msg = msg & "La date de début est postérieur à la date de fin" & vbCrLf
+        msg = msg & "La date de dï¿½but est postï¿½rieur ï¿½ la date de fin" & vbCrLf
     End If
     
     'Nombre Occurrence
@@ -494,7 +494,7 @@ End Sub
 Private Sub Occurrence_AfterUpdate()
 On Error GoTo erreur
     If IsNull(Me.DateDebut) Or Not IsDate(Me.DateDebut) Then
-        MsgBox "La date de début est incorrect"
+        MsgBox "La date de dï¿½but est incorrect"
         Me.DateDebut.SetFocus
         Exit Sub
     End If
@@ -566,7 +566,7 @@ On Error GoTo erreur
     Dim dte As Date
     Dim I As Long
 
-    'Première occurrence
+    'Premiï¿½re occurrence
     dte = DateDebut
 
     For I = 1 To nbrOccurrence - 1
@@ -618,7 +618,7 @@ On Error GoTo erreur
     
     If premiere = True Then
     
-        'Si ce n'est pas la première fois on ajoute l'intervale à la date calculée
+        'Si ce n'est pas la premiï¿½re fois on ajoute l'intervale ï¿½ la date calculï¿½e
         If JourMois < Day(DateDebut) Then
             dte = DateAdd("m", Interv, dte)
         ElseIf JourMois > Day(DateDebut) Then
@@ -709,7 +709,7 @@ On Error GoTo erreur
     j = 1
     
     If premiere = True Then
-        'Si c'est le premier jour on prend le jour de la semaine de la date de début
+        'Si c'est le premier jour on prend le jour de la semaine de la date de dï¿½but
         I = Weekday(DateDebut, vbMonday) - 1
     Else
         'Si c'est pas le premier on prend le jour de semaine suivant
@@ -717,7 +717,7 @@ On Error GoTo erreur
         j = 2
     End If
     
-    'tant que le jour de la semaine n'est pas coché et tant qu'on dépasse pas 7 jours on compte le nombre de jour à ajouter
+    'tant que le jour de la semaine n'est pas cochï¿½ et tant qu'on dï¿½passe pas 7 jours on compte le nombre de jour ï¿½ ajouter
     Do While (sem(I) = False) And (j <= 7)
         I = I + 1
         I = I Mod 7
@@ -760,20 +760,20 @@ Private Function DateNiemeJour(DateDebut As Date, Nieme As Long, JourSem As Long
 On Error GoTo erreur
     Dim dte As Date
     
-    'On commence le premier jour du mois et de l'année de la date de début
+    'On commence le premier jour du mois et de l'annï¿½e de la date de dï¿½but
     dte = CDate(Year(DateDebut) & "/" & Month(DateDebut) & "/01")
     
-    'Determiner la première date qui correspond au jour de la semaine qui a été  choisi (ex : premier jeudi de septembre)
+    'Determiner la premiï¿½re date qui correspond au jour de la semaine qui a ï¿½tï¿½  choisi (ex : premier jeudi de septembre)
     Do While Weekday(dte, vbMonday) <> JourSem
         dte = DateAdd("d", 1, dte)
     Loop
         
-    'On ajoute n semaine à la date pour obtenir le premier, deuxième, troisième, quatrième ou le dernier jeudi du mois
+    'On ajoute n semaine ï¿½ la date pour obtenir le premier, deuxiï¿½me, troisiï¿½me, quatriï¿½me ou le dernier jeudi du mois
     'Si derniere semaine du mois
     If Nieme = 5 Then
         'On compare les mois de la 4e ou de la 5e semaine
         If Month(DateAdd("ww", 4, dte)) = Month(DateAdd("ww", 3, dte)) Then
-            'Si les mois sont les mêmes on prend la dernière semaine
+            'Si les mois sont les mï¿½mes on prend la derniï¿½re semaine
             dte = DateAdd("ww", 4, dte)
         Else
             'sinon on prend la 4e semaine
@@ -795,10 +795,10 @@ Private Function Mens2(DateDebut As Date, NbrMois As Long, Nieme As Long, JourSe
 On Error GoTo erreur
     Dim dte As Date
     
-    'Calcule la date du nième jour de la semaine du mois courrant (ex: deuxième lundi de septembre)
+    'Calcule la date du niï¿½me jour de la semaine du mois courrant (ex: deuxiï¿½me lundi de septembre)
     dte = DateNiemeJour(DateDebut, Nieme, JourSem)
     
-    'Si la date obtenue est inférieure à la date de début on ajoute un mois à la date de début et on recalcule
+    'Si la date obtenue est infï¿½rieure ï¿½ la date de dï¿½but on ajoute un mois ï¿½ la date de dï¿½but et on recalcule
     If premiere = True Then
         If dte < DateDebut Then
             dte = DateNiemeJour(DateAdd("m", NbrMois, dte), Nieme, JourSem)
@@ -851,12 +851,12 @@ End Sub
 
 Private Sub cboRechTiers_AfterUpdate()
 On Error GoTo erreur
-    ' Rechercher l'enregistrement correspondant au contrôle.
+    ' Rechercher l'enregistrement correspondant au contrï¿½le.
     Dim rs As Object
 
     Set rs = Me.Recordset.Clone
     rs.FindFirst "[Id] = " & str(Nz(Me![cboRechTiers], 0))
-    If Not rs.EOF Then Me.Bookmark = rs.Bookmark
+    If Not rs.NoMatch Then Me.Bookmark = rs.Bookmark
     
 Fin:
     Exit Sub
@@ -929,12 +929,12 @@ End Function
 
 Private Sub cboRech_AfterUpdate()
 On Error GoTo erreur
-    ' Rechercher l'enregistrement correspondant au contrôle.
+    ' Rechercher l'enregistrement correspondant au contrï¿½le.
     Dim rs As Object
 
     Set rs = Me.Recordset.Clone
     rs.FindFirst "[Id] = " & Me.cboRech
-    If Not rs.EOF Then
+    If Not rs.NoMatch Then
         Me.Bookmark = rs.Bookmark
     End If
 Fin:
@@ -974,20 +974,20 @@ End Sub
 
 Private Function NiemeAn2(DateDebut As Date, Nieme As Long, JourSem As Long, Mois As Long) As Date
 On Error GoTo erreur
-    'Dôtermine le bon jour du mois et de l'année
+    'Dï¿½termine le bon jour du mois et de l'annï¿½e
     Dim dte As Date
     
-    'Prendre le premier jour du mois choisi de l'année de date de début
+    'Prendre le premier jour du mois choisi de l'annï¿½e de date de dï¿½but
     dte = CDate(Year(DateDebut) & "/" & Mois & "/" & "01")
     
-    'Trouver le premier jour de la première semaine qui correspondant à la date de debut
+    'Trouver le premier jour de la premiï¿½re semaine qui correspondant ï¿½ la date de debut
     Do While JourSem <> Weekday(dte, vbMonday)
         dte = DateAdd("d", 1, dte)
     Loop
     
-    'Tester si dernière semaine : on ajoute 3 ou 4 semaine à la date précédente
+    'Tester si derniï¿½re semaine : on ajoute 3 ou 4 semaine ï¿½ la date prï¿½cï¿½dente
     If Nieme = 5 Then
-        'si le mois de la 4e sem correspond au mois de la 5e sem on ajoute 4 semaine à la date sinon on en ajoute 3
+        'si le mois de la 4e sem correspond au mois de la 5e sem on ajoute 4 semaine ï¿½ la date sinon on en ajoute 3
         If Month(DateAdd("ww", 3, dte)) = Month(DateAdd("ww", 4, dte)) Then
             dte = DateAdd("ww", 4, dte)
         Else
@@ -1007,19 +1007,19 @@ erreur:
 End Function
 Private Function An2(DateDebut As Date, Nieme As Long, JourSem As Long, Mois As Long, statut As Long) As Date
 On Error GoTo erreur
-    'Dôtermine la bonne année en testant si la date calculée est antérieur à la date passée en paramètre
+    'Dï¿½termine la bonne annï¿½e en testant si la date calculï¿½e est antï¿½rieur ï¿½ la date passï¿½e en paramï¿½tre
     Dim dte As Date
     
     'Determine la bonne semaine du mois
     dte = NiemeAn2(CDate(Year(DateDebut) & "/" & Mois & "/01"), Nieme, JourSem, Mois)
     
-    'Ajoute un an si la date est inférieur à la date de début
+    'Ajoute un an si la date est infï¿½rieur ï¿½ la date de dï¿½but
     Do While dte < Me.DateDebut And statut = 1
         dte = NiemeAn2(CDate(Year(dte) + 1 & "/" & Mois & "/01"), Nieme, JourSem, Mois)
     Loop
     
-    'Si ce n'est pas la première date on ajoute un an à la dernière date sinon on revient tjs sur la date de début
-    'Statut = 2 est utilisé pour calculer les dates intermédiaires
+    'Si ce n'est pas la premiï¿½re date on ajoute un an ï¿½ la derniï¿½re date sinon on revient tjs sur la date de dï¿½but
+    'Statut = 2 est utilisï¿½ pour calculer les dates intermï¿½diaires
     If statut = 2 Then
         dte = NiemeAn2(DateAdd("yyyy", 1, dte), Nieme, JourSem, Mois)
     End If
@@ -1032,14 +1032,14 @@ erreur:
     Resume Fin
 End Function
 Private Function DateFinAn2(DateDebut As Date, Nieme As Long, JourSem As Long, Mois As Long, occ As Long) As Date
-    'Boucle sur le nombre d'occurrence pour déterminer la date de fin
+    'Boucle sur le nombre d'occurrence pour dï¿½terminer la date de fin
     Dim dte As Date
     Dim I As Long
 
-    'Calcule la première date
+    'Calcule la premiï¿½re date
     dte = An2(DateDebut, Nieme, JourSem, Mois, 1)
     
-    'Boucle pour calculer la dernière date
+    'Boucle pour calculer la derniï¿½re date
     'statut=0 pour date fin
     For I = 1 To occ - 1
         dte = An2(DateAdd("yyyy", 1, dte), Nieme, JourSem, Mois, 0)
@@ -1077,12 +1077,12 @@ On Error GoTo erreur
         dte = rsAbo!DateDebut
         choix = rsAbo!TypePeriod & rsAbo!Methode
         tableauSem sem
-        'On vérifie que la date de début est bien inférieur à la date de fin
+        'On vï¿½rifie que la date de dï¿½but est bien infï¿½rieur ï¿½ la date de fin
         If (dte < rsAbo!DateFin) Then
-            'si Quotidien ou hebdo1 alors on tient compte de la date de début
+            'si Quotidien ou hebdo1 alors on tient compte de la date de dï¿½but
             If choix = 11 Or choix = 21 Then
                 If EcrireTbl(rsTmp, rsAbo!IdTiers, dte, rsAbo!Montant) = -1 Then Exit Sub
-            'si hebdo2 : par jour de semaine on vérifie que la première date calculée = date de début
+            'si hebdo2 : par jour de semaine on vï¿½rifie que la premiï¿½re date calculï¿½e = date de dï¿½but
             ElseIf choix = 22 Then
                 If PremJourSemHebdo2(sem, dte) = True Then
                     If EcrireTbl(rsTmp, rsAbo!IdTiers, dte, rsAbo!Montant) = -1 Then Exit Sub
@@ -1110,7 +1110,7 @@ On Error GoTo erreur
         'Boucle jusque la date de fin
         Do While dte < rsAbo!DateFin
         
-            'Calcule la prochaine date selon le type de périodeicité
+            'Calcule la prochaine date selon le type de pï¿½riodeicitï¿½
             Select Case rsAbo!TypePeriod
                 Case PERIOD_QUOT
                     dte = Quot1(dte, rsAbo!IntervJour)
@@ -1134,7 +1134,7 @@ On Error GoTo erreur
                     End If
             End Select
             
-            'Ecrit la date calculée dans la table temporaire
+            'Ecrit la date calculï¿½e dans la table temporaire
             If EcrireTbl(rsTmp, rsAbo!IdTiers, dte, rsAbo!Montant) = -1 Then Exit Sub
         Loop
         
@@ -1154,7 +1154,7 @@ erreur:
     Resume Fin
 End Sub
 
-' Vérifie si la date de début correspond au nième jour de la semaine du mois/année
+' Vï¿½rifie si la date de dï¿½but correspond au niï¿½me jour de la semaine du mois/annï¿½e
 Private Function PremierJourAn2(DateDebut As Date, Nieme As Long, JourSem As Long, Mois As Long) As Boolean
 On Error GoTo erreur
     Dim dte As Date

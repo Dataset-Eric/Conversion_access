@@ -9,10 +9,12 @@ Public Function FctTaux(Code As String) As Double
     ssql = "select taux from tva where code='" & Code & "'"
     Set rst = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
     If Not rst.EOF Then
-        FctTaux = rst!Taux
+        FctTaux = Nz(rst!Taux, 0)
     End If
-    
+
 Fin:
+    If Not rst Is Nothing Then rst.Close
+    Set rst = Nothing
     Exit Function
 erreur:
     MsgBox Err.Number & " " & Err.Description
@@ -38,12 +40,18 @@ Public Function NumPieds(Jou As String) As Integer
     Dim rst As DAO.Recordset
     ssql = "select max(DOC)as maxnum from piedsV where jou='" & Jou & "'"
     Set rst = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
-    If IsNull(rst!maxnum) Then
-        NumPieds = 1
+    If Not rst.EOF Then
+        If IsNull(rst!maxnum) Then
+            NumPieds = 1
+        Else
+            NumPieds = rst!maxnum + 1
+        End If
     Else
-        NumPieds = rst!maxnum + 1
+        NumPieds = 1
     End If
 Fin:
+    If Not rst Is Nothing Then rst.Close
+    Set rst = Nothing
     Exit Function
 erreur:
     MsgBox Err.Number & " " & Err.Description

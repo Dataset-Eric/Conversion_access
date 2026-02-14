@@ -24,7 +24,7 @@ Public Sub ExportCodeOfAllForms()
     
     For Each obj In CurrentProject.AllForms
         Print #f, "Export du formulaire : " & obj.Name
-        Application.SaveAsText acForm, obj.Name, exportPath & obj.Name & ".txt"
+        Application.SaveAsText acForm, obj.Name, exportPath & "\" & obj.Name & ".txt"
         Print #f, " -> OK"
     Next obj
     
@@ -36,15 +36,16 @@ Public Sub ExportCodeOfAllForms()
 End Sub
 
 Public Sub exp()
+    Dim exportPath As String
+    Dim FormName As String
+    Dim obj As AccessObject
     exportPath = "C:\export"
     FormName = "Cat"
     For Each obj In CurrentProject.AllForms
         If obj.Name = FormName Then
             Debug.Print "hello"
-            
         End If
     Next
-    'Application.SaveAsText acForm, FormName, exportPath & FormName & ".txt"
 End Sub
 
 Private Function ModuleExists(modName As String) As Boolean

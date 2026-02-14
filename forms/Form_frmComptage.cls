@@ -9,14 +9,14 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 '=============================================================
 ' Formulaire : Form_frmComptage
-' Description : Formulaire de comptage des espèces et moyens
+' Description : Formulaire de comptage des espï¿½ces et moyens
 '               de paiement en caisse
-' Dépendances : Requête ComptageAjout, formulaire TypeArgent
+' Dï¿½pendances : Requï¿½te ComptageAjout, formulaire TypeArgent
 '=============================================================
 Option Compare Database
 Option Explicit
 
-' Met à jour l'unité monétaire après sélection du type de paiement
+' Met ï¿½ jour l'unitï¿½ monï¿½taire aprï¿½s sï¿½lection du type de paiement
 Private Sub CodeTypePaiem_AfterUpdate()
     If (Not IsNull(Me.CodeTypePaiem)) Then
         Me.Unite = Me.CodeTypePaiem.Column(2)
@@ -24,11 +24,11 @@ Private Sub CodeTypePaiem_AfterUpdate()
     End If
 End Sub
 
-' Calcule le total en fonction de la quantité et de l'unité
+' Calcule le total en fonction de la quantitï¿½ et de l'unitï¿½
 Private Sub Qte_AfterUpdate()
-13622    Me.Total = Me.Qte * Unite
+    Me.Total = Me.Qte * Unite
 End Sub
-' Exécute la requête d'ajout de comptage et actualise le formulaire
+' Exï¿½cute la requï¿½te d'ajout de comptage et actualise le formulaire
 Private Sub btnComptageAjout_Click()
 On Error GoTo Err_btnComptageAjout_Click
 

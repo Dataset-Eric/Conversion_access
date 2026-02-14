@@ -3,15 +3,13 @@ Option Compare Database
 Option Explicit
 
 Function IsObjectLoaded(ByVal strObjectName As String, ByVal strObjectType As AcObjectType) As Boolean
-    
-    If SysCmd(acSysCmdGetObjectState, strObjectType, strObjectName) = 0 Then
-        
-       ' The object is open.
+
+    If SysCmd(acSysCmdGetObjectState, strObjectType, strObjectName) <> 0 Then
+        ' L'objet est ouvert
         IsObjectLoaded = True
     Else
-
-       ' The object is not open.
+        ' L'objet n'est pas ouvert
         IsObjectLoaded = False
     End If
-    
+
 End Function

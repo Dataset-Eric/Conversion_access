@@ -26,11 +26,14 @@ Private Sub LstPer_DblClick(Cancel As Integer)
     Dim hier As Date
     Dim lundiSem As Date
     Dim lundiSemPassee As Date
+    Dim dimSemPassee As Date
     Dim debutMois As Date
     Dim debutMoisPasse As Date
     Dim finMois As Date
     Dim dateMoisPasse As Date
     Dim finMoisPasse As Date
+    Dim nbrJour As Long
+    Dim nbrjourmoispasse As Long
     
     auj = Format(Now(), "short date")
     hier = Format(DateAdd("d", -1, Now()), "short date")
@@ -40,7 +43,7 @@ Private Sub LstPer_DblClick(Cancel As Integer)
     debutMois = DateSerial(Year(auj), Month(auj), 1)
     nbrJour = JoursDansLeMois(auj)
     finMois = DateSerial(Year(auj), Month(auj), JoursDansLeMois(auj))
-    'Mois passé
+    'Mois passï¿½
     debutMoisPasse = DateAdd("m", -1, debutMois)
     dateMoisPasse = DateAdd("m", -1, auj)
     nbrjourmoispasse = JoursDansLeMois(dateMoisPasse)
@@ -60,7 +63,7 @@ Private Sub LstPer_DblClick(Cancel As Integer)
             Me.txtdebut = lundiSem
             Me.txtfin = auj
         Case 4
-            'Semaine passée
+            'Semaine passï¿½e
             Me.txtdebut = lundiSemPassee
             Me.txtfin = dimSemPassee
         Case 5
@@ -68,7 +71,7 @@ Private Sub LstPer_DblClick(Cancel As Integer)
             Me.txtdebut = debutMois
             Me.txtfin = finMois
         Case 6
-            'mois passé
+            'mois passï¿½
             Me.txtdebut = debutMoisPasse
             Me.txtfin = finMoisPasse
         End Select
@@ -81,7 +84,7 @@ End Sub
 Function JoursDansLeMois(dteDateArgument As Date) As Long
     On Error GoTo erreur
     Dim entJours As Long
-    ' Ajoute un mois, soustrait les dates pour trouver la différence.
+    ' Ajoute un mois, soustrait les dates pour trouver la diffï¿½rence.
     Dim date2 As Date
     Dim date1 As Date
     date2 = DateSerial(Year(dteDateArgument), Month(dteDateArgument) + 1, Day(dteDateArgument))

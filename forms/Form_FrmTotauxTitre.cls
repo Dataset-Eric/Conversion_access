@@ -10,41 +10,47 @@ Attribute VB_Exposed = False
 Option Compare Database
 Option Explicit
 
-Private Sub Dôtail_DblClick(Cancel As Integer)
-    Dim ssql As String
-    ssql = "select cpte, nomCat, TotTitre(cpte) from TotalTitre"
-    CurrentDb.Execute ssql, dbFailOnError
+Private Sub Dï¿½tail_DblClick(Cancel As Integer)
+    Call CreaTableTotaux
+    Call CalculTotalTitre
+    Me.Requery
 End Sub
 
 Private Sub CreaTableTotaux()
-    CurrentDb.Execute " select cpte, nomcat, typecat, RD, 0/100 as Montant into TotalTitre from cat where titre=true order by cpte", dbFailOnError
+    On Error Resume Next
+    CurrentDb.Execute "DROP TABLE TotalTitre", dbFailOnError
+    On Error GoTo 0
+    CurrentDb.Execute "select cpte, nomcat, typecat, RD, 0/100 as Montant into TotalTitre from cat where titre=true order by cpte", dbFailOnError
 End Sub
 
 Private Sub CalculTotalTitre()
+    On Error GoTo erreur
     Dim ssql As String
-    Dim ssql1 As String
     Dim rst As DAO.Recordset
     Dim Tot As DAO.Recordset
     Set rst = CurrentDb.OpenRecordset("TotalTitre", dbOpenDynaset)
     Do While Not rst.EOF
-        'ssql = "Select sum(Lignes.total) as T FROM [date], Pieds INNER JOIN Lignes INNER JOIN Cat "
-        'ssql = ssql & "on Pieds.id=Lignes.idPieds ON Cat.id=Lignes.cat "
-        'ssql = ssql & "WHERE (Pieds.date>=[Date].debut AND Pieds.[date]<=[Date].fin) AND Cat.cpt like '" & Trim(rst!Cpte) & "*'"
-        'MsgBox ssql
         ssql = "SELECT Sum(Total) AS Total FROM lignes INNER JOIN Cat ON Cat.id=Lignes.Cat WHERE cat.Cpte like '" & rst!Cpte & "*'"
-        
+
         Set Tot = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
-        'MsgBox ssql
-        If Tot!Total <> "" And Not IsNull(Tot!Total) Then
-            rst!Montant = Tot!Total
-            rst.Update
+        If Not Tot.EOF Then
+            If Not IsNull(Tot!Total) Then
+                rst.Edit
+                rst!Montant = Tot!Total
+                rst.Update
+            End If
         End If
         rst.MoveNext
         Tot.Close
     Loop
-    rst.Close
+Fin:
+    If Not rst Is Nothing Then rst.Close
     Set rst = Nothing
     Set Tot = Nothing
+    Exit Sub
+erreur:
+    MsgBox Err.Description
+    Resume Fin
 End Sub
 
 
