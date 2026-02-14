@@ -1,0 +1,50 @@
+Attribute VB_Name = "ModPaiement"
+Option Compare Database
+Option Explicit
+
+Public Function FctVCS(ByVal Code As String) As Boolean
+    On Error GoTo erreur
+    Dim VCS As String
+    Dim digit As Integer
+    
+    'on efface les / si il y en a
+    VCS = Trim(Replace(Code, "/", ""))
+    
+    If Len(VCS) <> 12 Then
+        MsgBox "la longueur du VCS est incorrect"
+        FctVCS = False
+        Exit Function
+    Else
+        If Not IsNumeric(VCS) Then
+            MsgBox "le code VCS n'est pas numéric"
+            FctVCS = False
+        Else
+            digit = Val(Right(VCS, 2))
+            If ResteModulo97(Left(VCS, 10)) = digit Then
+                FctVCS = True
+            Else
+                FctVCS = False
+            End If
+        End If
+    End If
+    
+Fin:
+    Exit Function
+erreur:
+    MsgBox Err.Number & " " & Err.Description
+    Resume Fin
+End Function
+
+Function ResteModulo97(ByVal str As String) As Integer
+ 
+Dim I As Integer
+Dim Reste As Integer
+ 
+Reste = 0
+For I = 0 To Len(str) - 1
+    Reste = (Reste * 10 + CInt(Mid(str, I + 1, 1))) Mod 97
+Next I
+ 
+ResteModulo97 = Reste
+ 
+End Function

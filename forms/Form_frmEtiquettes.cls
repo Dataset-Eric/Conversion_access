@@ -1,0 +1,49 @@
+VERSION 1.0 CLASS
+BEGIN
+  MultiUse = -1  'True
+END
+Attribute VB_Name = "Form_frmEtiquettes"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = True
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = False
+Option Compare Database
+Option Explicit
+
+Private Sub BtnEtiquette_Click()
+On Error GoTo Err_BtnEtiquette_Click
+
+    Dim stDocName As String
+        
+    Call Copie
+    stDocName = "étiquettes"
+    DoCmd.OpenReport stDocName, acPreview
+    
+
+Exit_BtnEtiquette_Click:
+    Exit Sub
+
+Err_BtnEtiquette_Click:
+    MsgBox Err.Description
+    Resume Exit_BtnEtiquette_Click
+    
+End Sub
+
+Private Sub Copie()
+    Dim I As Long
+    Dim ssql As String
+    'Ajout d'un enregistrement de etiquettes vers etiquettes2
+    ssql = "INSERT INTO Etiquettes2 ( Nom1, Prenom, Adresse, Cp, Ville, Cpte )"
+    ssql = ssql & "SELECT Etiquettes.Nom1, Etiquettes.Prenom, Etiquettes.Adresse, Etiquettes.Cp, Etiquettes.Ville, Etiquettes.Cpte "
+    ssql = ssql & "FROM Etiquettes where id=" & Me.Id
+    'Suppression des enregistrements de étiquettes2
+    CurrentDb.Execute "Delete * from etiquettes2", dbFailOnError
+    'Ajout du nombre d'étiquettes du formulaire
+    For I = 0 To Me.nbr - 1
+        CurrentDb.Execute ssql, dbFailOnError
+    Next I
+End Sub
+
+Private Sub marges()
+    
+End Sub

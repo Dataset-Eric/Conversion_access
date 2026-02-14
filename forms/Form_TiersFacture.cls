@@ -1,0 +1,122 @@
+VERSION 1.0 CLASS
+BEGIN
+  MultiUse = -1  'True
+END
+Attribute VB_Name = "Form_TiersFacture"
+Attribute VB_GlobalNameSpace = False
+Attribute VB_Creatable = True
+Attribute VB_PredeclaredId = True
+Attribute VB_Exposed = False
+'=============================================================
+' Formulaire : Form_TiersFacture
+' Description : Consultation et lettrage des factures par tiers
+'               Filtrage par montant, par statut payé/non payé
+' Dépendances : TiersFactDet, FinDet, table Pieds
+'=============================================================
+Option Compare Database
+Option Explicit
+
+' Bascule l'activation du filtre
+Private Sub BascFiltre_Click()
+    Me.FilterOn = Not BascFiltre.Value
+End Sub
+
+Private Sub cboTiersRech_AfterUpdate()
+    On Error GoTo erreur
+    ' Rechercher l'enregistrement correspondant au contrôle.
+    Dim rs As Object
+
+    Set rs = Me.Recordset.Clone
+    rs.FindFirst "[id] = " & str(Nz(Me![cboTiersRech], 0))
+    If Not rs.EOF Then Me.Bookmark = rs.Bookmark
+Fin:
+    Exit Sub
+erreur:
+    MsgBox Err.Description
+    Resume Fin
+End Sub
+
+
+Private Sub chkNom_AfterUpdate()
+    On Error GoTo erreur
+    If chkNom.Value = True Then
+        Me.FilterOn = True
+    Else
+        Me.FilterOn = False
+    End If
+Fin:
+    Exit Sub
+erreur:
+    MsgBox Err.Description
+    Resume Fin
+End Sub
+
+Private Sub btnFiltreM_Click()
+   
+    If Me.btnFiltreM.Value = True Then
+        
+        TiersFact.Form.Filter = "Total=" & Me.Montant
+        TiersFact.Form.FilterOn = True
+    Else
+        TiersFact.Form.Filter = ""
+        TiersFact.Form.FilterOn = False
+        Me.FilterOn = True
+    End If
+End Sub
+
+Private Sub btnFiltreM2_Click()
+    If Me.btnFiltreM2.Value = True Then
+        TiersFact.Form.Filter = "Total>=" & Me.Montant1 & " and Total<=" & Me.Montant2
+        TiersFact.Form.FilterOn = True
+    Else
+        TiersFact.Form.Filter = ""
+        TiersFact.Form.FilterOn = False
+        Me.FilterOn = True
+    End If
+End Sub
+
+Private Sub chkPaye_AfterUpdate()
+    Call FiltreNonPaye
+End Sub
+Private Sub FiltreNonPaye()
+    On Error GoTo erreur
+    Dim fact As Object
+    Set fact = TiersFact
+    
+    If chkPaye.Value = True Then
+        fact.Form.Filter = "Payé=0"
+        fact.Form.FilterOn = True
+    Else
+        fact.Form.FilterOn = False
+        Me.FilterOn = True
+    End If
+Fin:
+    Exit Sub
+erreur:
+    MsgBox Err.Description
+    Resume Fin
+End Sub
+
+
+Private Sub Form_Load()
+    Dim rs As DAO.Recordset
+    Me.chkPaye = True
+    Me.btnFiltreM.Value = True
+    Call FiltreNonPaye
+    Call btnFiltreM_Click
+End Sub
+Private Sub btnFermer_Click()
+On Error GoTo Err_btnFermer_Click
+
+
+    If Me.Dirty Then Me.Dirty = False
+    DoCmd.Close
+
+Exit_btnFermer_Click:
+    Exit Sub
+
+Err_btnFermer_Click:
+    MsgBox Err.Description
+    Resume Exit_btnFermer_Click
+    
+End Sub

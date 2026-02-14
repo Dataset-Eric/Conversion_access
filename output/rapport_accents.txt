@@ -1,0 +1,480 @@
+======================================================================
+RAPPORT DE RÉPARATION DES ACCENTS
+======================================================================
+MODE: Réparation effective
+
+--- Form_AboTmp2.cls (2 corrections) ---
+  2x  S[?]lect  →  Sélect
+
+--- Form_Abonnement.cls (91 corrections) ---
+  1x  m[?]me  →  même
+  2x  contr[?]le  →  contrôle
+  2x  D[?]t  →  Dôt
+  2x  ni[?]me  →  nième
+  14x   [?]   →   à 
+  4x  derni[?]r  →  dernièr
+  6x  premi[?]r  →  premièr
+  1x  Premi[?]r  →  Premièr
+  1x  troisi[?]me  →  troisième
+  2x  deuxi[?]me  →  deuxième
+  1x  quatri[?]me  →  quatrième
+  1x  r[?]cur  →  récur
+  2x  S[?]lect  →  Sélect
+  1x  D[?]pend  →  Dépend
+  16x  d[?]but  →  début
+  1x  d[?]termin  →  détermin
+  1x  d[?]pass  →  dépass
+  1x  m[?]thod  →  méthod
+  2x  p[?]riod  →  période
+  2x  v[?]rif  →  vérif
+  1x  V[?]rif  →  Vérif
+  1x  pr[?]c[?]d  →  précéd
+  1x  ant[?]rieu  →  antérieu
+  3x  inf[?]rieu  →  inférieu
+  2x  post[?]rieu  →  postérieu
+  1x  diff[?]ren  →  différen
+  5x  ann[?]e  →  année
+  1x  coch[?]  →  coché
+  1x  utilis[?]  →  utilisé
+  4x  calcul[?]  →  calculé
+  1x  pass[?]e  →  passée
+  1x  interm[?]diair  →  intermédiair
+  1x  intervale  →  intervale
+  1x  [?]t[?]   →  été 
+  1x  param[?]t  →  paramèt
+  1x  ...ériodeicit[?]
+Private C...  →  ...ériodeicité
+Private C...
+  1x  ...ériodeicit[?]
+         ...  →  ...ériodeicité
+         ...
+
+--- Form_AchatsVentes.cls (12 corrections) ---
+  1x  contr[?]le  →  contrôle
+  2x  pi[?]ce  →  pièce
+  1x  s[?]lect  →  sélect
+  1x  D[?]pend  →  Dépend
+  1x  Cr[?]e  →  Crée
+  2x  num[?]ro  →  numéro
+  1x  incr[?]ment  →  incrément
+  1x  pr[?]c[?]d  →  précéd
+  1x  ...-incrément[?]
+Private S...  →  ...-incrémenté
+Private S...
+
+--- Form_Cat.cls (2 corrections) ---
+  2x  contr[?]le  →  contrôle
+
+--- Form_CompteMois.cls (1 corrections) ---
+  1x  contr[?]le  →  contrôle
+
+--- Form_FiltreRapp03.cls (1 corrections) ---
+  1x  ...inal si pr[?]sent
+    I...  →  ...inal si présent
+    I...
+
+--- Form_FiltreRapp05.cls (2 corrections) ---
+  1x   [?]   →   à 
+  1x  enl[?]ve  →  enlève
+
+--- Form_FinDet.cls (17 corrections) ---
+  1x  [?]tre   →  être 
+  1x  D[?]t  →  Dôt
+  1x   [?]   →   à 
+  2x  compl[?]t  →  complèt
+  1x  D[?]pend  →  Dépend
+  1x  d[?]faut  →  défaut
+  1x  d[?]pens  →  dépens
+  1x  num[?]ro  →  numéro
+  3x  Pay[?]  →  Payé
+  1x  report[?]  →  reporté
+  1x  lettr[?]e  →  lettrée
+  1x  [?]cran  →  écran
+  1x  ...ture est d[?]j� lettrée...  →  ...ture est déj� lettrée...
+  1x  ...re est d�j[?] lettrée"
+...  →  ...re est d�jé lettrée"
+...
+
+--- Form_FinExt.cls (14 corrections) ---
+  2x  [?]tre   →  être 
+  1x  Contr[?]le  →  Contrôle
+  2x  apr[?]s  →  après
+  1x  D[?]pend  →  Dépend
+  2x  d[?]tail  →  détail
+  1x  V[?]rif  →  Vérif
+  1x  num[?]ro  →  numéro
+  1x  diff[?]ren  →  différen
+  1x  autoris[?]e  →  autorisée
+  1x  validit[?]  →  validité
+  1x  ...it supprim[?] !"
+    Me...  →  ...it supprimé !"
+    Me...
+
+--- Form_FinPrinc.cls (27 corrections) ---
+  1x  fen[?]tre  →  fenêtre
+  2x  contr[?]le  →  contrôle
+  1x  mosa[?]que  →  mosaïque
+  1x  Derni[?]r  →  Dernièr
+  5x  R[?]serv  →  Réserv
+  1x  r[?]a  →  réa
+  1x  s[?]lect  →  sélect
+  1x  D[?]pend  →  Dépend
+  1x  G[?]r  →  Gér
+  1x  Cr[?]e  →  Crée
+  3x  num[?]ro  →  numéro
+  1x  incr[?]ment  →  incrément
+  1x  pr[?]c[?]d  →  précéd
+  2x  donn[?]e  →  donnée
+  1x  filtr[?]  →  filtré
+  1x  liquid  →  liquid
+  1x  liquidit[?]  →  liquidité
+  1x  ... incrément[?] et report...  →  ... incrémenté et report...
+  1x  ...sélectionn[?]
+Private S...  →  ...sélectionné
+Private S...
+
+--- Form_FrmLiqBalJour.cls (8 corrections) ---
+  1x  [?]tre   →  être 
+  1x  contr[?]le  →  contrôle
+  1x  D[?]pend  →  Dépend
+  1x  g[?]r  →  gér
+  1x  V[?]rif  →  Vérif
+  1x  renseign[?]  →  renseigné
+  2x  liquid  →  liquid
+  2x  liquidit[?]  →  liquidité
+
+--- Form_FrmTotauxTitre.cls (1 corrections) ---
+  1x  D[?]t  →  Dôt
+
+--- Form_Graph_pourc.cls (5 corrections) ---
+  5x  P[?]riod  →  Période
+
+--- Form_Importation.cls (8 corrections) ---
+  3x   [?]   →   à 
+  1x  v[?]rif  →  vérif
+  1x  donn[?]e  →  donnée
+  1x  termin[?]e  →  terminée
+  1x  ...l existe d[?]j�
+       ...  →  ...l existe déj�
+       ...
+  1x  ...existe d�j[?]
+        a...  →  ...existe d�jé
+        a...
+
+--- Form_Lignes Sous-formulaire.cls (3 corrections) ---
+  1x  D[?]t  →  Dôt
+  1x  D[?]pend  →  Dépend
+  1x  cat[?]gor  →  catégor
+
+--- Form_TiersFacture.cls (5 corrections) ---
+  1x  contr[?]le  →  contrôle
+  1x  D[?]pend  →  Dépend
+  2x  pay[?]  →  payé
+  1x  Pay[?]  →  Payé
+
+--- Form_frmAVDetail.cls (25 corrections) ---
+  1x  D[?]t  →  Dôt
+  2x  Rafra[?]ch  →  Rafraîch
+  3x   [?]   →   à 
+  3x  apr[?]s  →  après
+  1x  R[?]cup  →  Récup
+  1x  s[?]lect  →  sélect
+  1x  D[?]pend  →  Dépend
+  1x  V[?]rif  →  Vérif
+  8x  cat[?]gor  →  catégor
+  1x  diff[?]ren  →  différen
+  1x  coh[?]ren  →  cohéren
+  1x  ...e à l'entr[?]e du formu...  →  ...e à l'entrée du formu...
+  1x  ...b
+
+' Récup[?]rer et app...  →  ...b
+
+' Récupérer et app...
+
+--- Form_frmBalAgee.cls (29 corrections) ---
+  1x  fen[?]tre  →  fenêtre
+  2x  D[?]t  →  Dôt
+  1x  l[?]   →  là 
+  1x  crit[?]r  →  critèr
+  1x  apr[?]s  →  après
+  3x  s[?]lect  →  sélect
+  1x  D[?]pend  →  Dépend
+  2x  d[?]but  →  début
+  2x  d[?]tail  →  détail
+  1x  V[?]rif  →  Vérif
+  1x  ann[?]e  →  année
+  3x  pay[?]  →  payé
+  1x  renseign[?]  →  renseigné
+  1x  ...balance ag[?]e (détail/...  →  ...balance agée (détail/...
+  1x  ...balance ag[?]e
+Private ...  →  ...balance agée
+Private ...
+  1x  ...ate de ref[?]rence" & v...  →  ...ate de reférence" & v...
+  1x  ...balance ag[?]e selon le...  →  ...balance agée selon le...
+  1x  ...Balance Ag[?]e Total av...  →  ...Balance Agée Total av...
+  1x  ...Balance Ag[?]e Dôtail s...  →  ...Balance Agée Dôtail s...
+  1x  ...Balance Ag[?]e Total sa...  →  ...Balance Agée Total sa...
+  1x  ...sélectionn[?]
+Private S...  →  ...sélectionné
+Private S...
+  1x  ...balance ag[?]e avec ou ...  →  ...balance agée avec ou ...
+
+--- Form_frmBalAgeeTot.cls (4 corrections) ---
+  1x  D[?]pend  →  Dépend
+  2x  d[?]tail  →  détail
+  1x  ...balance ag[?]e et actua...  →  ...balance agée et actua...
+
+--- Form_frmBalanceCredit.cls (3 corrections) ---
+  1x  d[?]pend  →  dépend
+  1x  D[?]pend  →  Dépend
+  1x  ...        cr[?]dits
+' Dép...  →  ...        crédits
+' Dép...
+
+--- Form_frmCat.cls (1 corrections) ---
+  1x  Cat[?]gor  →  Catégor
+
+--- Form_frmComptage.cls (12 corrections) ---
+  1x   [?]   →   à 
+  1x  apr[?]s  →  après
+  1x  s[?]lect  →  sélect
+  1x  D[?]pend  →  Dépend
+  1x  mon[?]t  →  monét
+  1x  quantit[?]  →  quantité
+  2x  unit[?]  →  unité
+  1x  requ[?]te  →  requête
+  1x  Requ[?]te  →  Requête
+  1x  esp[?]ce  →  espèce
+  1x  Ex[?]cut  →  Exécut
+
+--- Form_frmComptageFondCaisse.cls (12 corrections) ---
+  1x   [?]   →   à 
+  1x  apr[?]s  →  après
+  1x  s[?]lect  →  sélect
+  1x  D[?]pend  →  Dépend
+  1x  mon[?]t  →  monét
+  1x  quantit[?]  →  quantité
+  2x  unit[?]  →  unité
+  1x  requ[?]te  →  requête
+  1x  Requ[?]te  →  Requête
+  1x  esp[?]ce  →  espèce
+  1x  Ex[?]cut  →  Exécut
+
+--- Form_frmComptageReserve.cls (14 corrections) ---
+  1x   [?]   →   à 
+  1x  apr[?]s  →  après
+  2x  r[?]serv  →  réserv
+  1x  s[?]lect  →  sélect
+  1x  D[?]pend  →  Dépend
+  1x  mon[?]t  →  monét
+  1x  quantit[?]  →  quantité
+  2x  unit[?]  →  unité
+  1x  requ[?]te  →  requête
+  1x  Requ[?]te  →  Requête
+  1x  esp[?]ce  →  espèce
+  1x  Ex[?]cut  →  Exécut
+
+--- Form_frmControlCaiss.cls (3 corrections) ---
+  1x  contr[?]le  →  contrôle
+  1x  acc[?]s  →  accès
+  1x  D[?]pend  →  Dépend
+
+--- Form_frmControlCaisseSynth.cls (22 corrections) ---
+  1x  contr[?]le  →  contrôle
+  2x   [?]   →   à 
+  4x  r[?]serv  →  réserv
+  1x  r[?]cup  →  récup
+  1x  D[?]pend  →  Dépend
+  1x  d[?]fin  →  défin
+  1x  G[?]r  →  Gér
+  1x  registr[?]  →  registré
+  1x  Synth[?]s  →  Synthès
+  3x  [?]cart  →  écart
+  2x  [?]t[?]   →  été 
+  1x  ... été ajout[?] à la cais...  →  ... été ajouté à la cais...
+  1x  ...s et récup[?]rer son id...  →  ...s et récupérer son id...
+
+--- Form_frmControlReserve.cls (4 corrections) ---
+  1x  contr[?]le  →  contrôle
+  1x  r[?]serv  →  réserv
+  1x  d[?]pend  →  dépend
+  1x  D[?]pend  →  Dépend
+
+--- Form_frmDateCaisse.cls (4 corrections) ---
+  1x  diff[?]ren  →  différen
+  1x  pass[?]e  →  passée
+  2x  pass[?]  →  passé
+
+--- Form_frmEtiquettes.cls (3 corrections) ---
+  3x  [?]tiquet  →  étiquet
+
+--- Form_frmFactAuto.cls (9 corrections) ---
+  1x  r[?]a  →  réa
+  1x  d[?]tail  →  détail
+  1x  g[?]n[?]r  →  génér
+  1x  [?]t[?]   →  été 
+  1x  ...matiques c[?]ch�es
+    ...  →  ...matiques céch�es
+    ...
+  1x  ...iques c�ch[?]es
+    Do ...  →  ...iques c�chées
+    Do ...
+  1x  ... été génér[?]es dans le...  →  ... été générées dans le...
+
+--- Form_frmFactAuto1.cls (21 corrections) ---
+  2x  en-t[?]te  →  en-tête
+  1x  t[?]t  →  tôt
+  1x  D[?]t  →  Dôt
+  1x   [?]   →   à 
+  1x  compl[?]t  →  complèt
+  1x  r[?]a  →  réa
+  1x  D[?]pend  →  Dépend
+  2x  d[?]tail  →  détail
+  1x  G[?]n[?]r  →  Génér
+  1x  Cr[?]e  →  Crée
+  1x  ann[?]e  →  année
+  4x  Pay[?]  →  Payé
+  1x  registr[?]  →  registré
+  1x  [?]t[?]   →  été 
+
+--- Form_frmHistoTiers.cls (2 corrections) ---
+  1x  contr[?]le  →  contrôle
+  1x  pay[?]  →  payé
+
+--- Form_frmLettrageVcs.cls (3 corrections) ---
+  2x  pay[?]  →  payé
+  1x  effectu[?]  →  effectué
+
+--- Form_frmLigneV.cls (21 corrections) ---
+  2x   [?]   →   à 
+  1x  derni[?]r  →  dernièr
+  1x  Derni[?]r  →  Dernièr
+  4x  apr[?]s  →  après
+  1x  D[?]pend  →  Dépend
+  1x  d[?]faut  →  défaut
+  1x  d[?]tail  →  détail
+  1x  num[?]ro  →  numéro
+  1x  report[?]  →  reporté
+  4x  chang[?]  →  changé
+  1x  libell[?]  →  libellé
+  1x  quantit[?]  →  quantité
+  1x  ... non trouv[?] !"
+      ...  →  ... non trouvé !"
+      ...
+  1x  ...icle trouv[?]s
+    Dim ...  →  ...icle trouvés
+    Dim ...
+
+--- Form_frmLiqBal.cls (4 corrections) ---
+  1x  contr[?]le  →  contrôle
+  1x  D[?]pend  →  Dépend
+  1x  liquid  →  liquid
+  1x  liquidit[?]  →  liquidité
+  1x  requ[?]te  →  requête
+
+--- Form_frmParamFactAuto.cls (19 corrections) ---
+  7x  [?]tre   →  être 
+  1x  mani[?]r  →  manièr
+  2x  d[?]but  →  début
+  3x  ann[?]e  →  année
+  5x  Coch[?]  →  Coché
+  1x  ...        'C[?]cher autom...  →  ...        'Cécher autom...
+
+--- Form_frmPiece.cls (10 corrections) ---
+  1x  [?]tre   →  être 
+  1x  t[?]t  →  tôt
+  1x  pi[?]ce  →  pièce
+  1x  Apr[?]s  →  Après
+  1x  s[?]lect  →  sélect
+  1x  S[?]lect  →  Sélect
+  1x  D[?]pend  →  Dépend
+  2x  d[?]faut  →  défaut
+  1x  effac[?]e  →  effacée
+
+--- Form_frmPiece2.cls (12 corrections) ---
+  2x  [?]tre   →  être 
+  1x  pi[?]ce  →  pièce
+  1x  D[?]pend  →  Dépend
+  2x  ann[?]e  →  année
+  3x  [?]ch[?]ance  →  échéance
+
+--- Form_frmPiedsV.cls (32 corrections) ---
+  1x  en-t[?]te  →  en-tête
+  7x   [?]   →   à 
+  1x  s[?]lect  →  sélect
+  1x  D[?]pend  →  Dépend
+  1x  d[?]tail  →  détail
+  4x  num[?]ro  →  numéro
+  1x  z[?]ro  →  zéro
+  2x  trouv[?]e  →  trouvée
+  1x  supprim[?]e  →  supprimée
+  2x  crois[?]  →  croisé
+  1x  pr[?]fixe  →  préfixe
+  4x  [?]t[?]   →  été 
+  1x  ...sélectionn[?]
+Private S...  →  ...sélectionné
+Private S...
+  1x  ... été trouv[?] !"
+      ...  →  ... été trouvé !"
+      ...
+
+--- Form_frmReouverture.cls (36 corrections) ---
+  3x  [?]tre   →  être 
+  1x  cl[?]tur  →  clôtur
+  1x   [?]   →   à 
+  2x  pi[?]ce  →  pièce
+  1x  Apr[?]s  →  Après
+  5x  r[?]ouv  →  réouv
+  2x  R[?]ouv  →  Réouv
+  1x  D[?]pend  →  Dépend
+  1x  d[?]but  →  début
+  1x  d[?]tail  →  détail
+  1x  G[?]n[?]r  →  Génér
+  4x  num[?]ro  →  numéro
+  5x  ann[?]e  →  année
+  1x  Ann[?]e  →  Année
+  2x  report[?]  →  reporté
+  1x  requ[?]te  →  requête
+  1x  [?]t[?]   →  été 
+  1x  ...née clôtur[?]e
+' Dépend...  →  ...née clôturée
+' Dépend...
+
+--- Form_frmVentes.cls (12 corrections) ---
+  1x  contr[?]le  →  contrôle
+  1x  Rafra[?]ch  →  Rafraîch
+  1x  aper[?]u  →  aperçu
+  1x   [?]   →   à 
+  2x  apr[?]s  →  après
+  1x  s[?]lect  →  sélect
+  1x  D[?]pend  →  Dépend
+  1x  Imprim[?]  →  Imprimé
+  1x  Requ[?]te  →  Requête
+  1x  Ex[?]cut  →  Exécut
+  1x  ...sélectionn[?]
+Private S...  →  ...sélectionné
+Private S...
+
+--- Report_BalCat.cls (2 corrections) ---
+  1x  donn[?]e  →  donnée
+  1x  trouv[?]e  →  trouvée
+
+--- Report_BalTiers.cls (2 corrections) ---
+  1x  donn[?]e  →  donnée
+  1x  trouv[?]e  →  trouvée
+
+--- Report_Vente.cls (6 corrections) ---
+  1x  t[?]t  →  tôt
+  1x  D[?]t  →  Dôt
+  2x  imprim[?]  →  imprimé
+  2x  Imprim[?]  →  Imprimé
+
+--- Report_facture 17049.cls (6 corrections) ---
+  1x  t[?]t  →  tôt
+  1x  D[?]t  →  Dôt
+  2x  imprim[?]  →  imprimé
+  2x  Imprim[?]  →  Imprimé
+
+======================================================================
+TOTAL: 532 accents réparés dans 45 fichiers
+======================================================================
