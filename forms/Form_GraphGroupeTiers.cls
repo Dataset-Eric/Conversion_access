@@ -7,9 +7,16 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = True
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
+'=============================================================
+' Formulaire : GraphGroupeTiers
+' Description : Graphique par groupe de tiers avec apercu
+'               et impression du rapport
+' Dependances : Report EtatGraphGroupeTiers
+'=============================================================
 Option Compare Database
 Option Explicit
 
+' Ouvre l'apercu du rapport graphique par groupe de tiers
 Private Sub Commande1_Click()
 On Error GoTo Err_Commande1_Click
     Dim stDocName As String
@@ -26,6 +33,7 @@ Err_Commande1_Click:
     Resume Exit_Commande1_Click
     
 End Sub
+' Imprime le rapport graphique par groupe de tiers
 Private Sub Commande2_Click()
 On Error GoTo Err_Commande2_Click
 

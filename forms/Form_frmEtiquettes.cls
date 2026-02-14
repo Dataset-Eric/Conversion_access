@@ -7,9 +7,15 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = True
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
+'=============================================================
+' Formulaire : frmEtiquettes
+' Description : Generation et impression d'etiquettes pour les tiers
+' Dependances : Tables Etiquettes, Etiquettes2, Rapport etiquettes
+'=============================================================
 Option Compare Database
 Option Explicit
 
+' Genere les etiquettes et ouvre le rapport en apercu
 Private Sub BtnEtiquette_Click()
 On Error GoTo Err_BtnEtiquette_Click
 
@@ -29,6 +35,7 @@ Err_BtnEtiquette_Click:
     
 End Sub
 
+' Copie les donnees de l'etiquette selectionnee dans la table temporaire
 Private Sub Copie()
     On Error GoTo erreur
     Dim I As Long
@@ -50,6 +57,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Gestion des marges (non implemente)
 Private Sub marges()
     
 End Sub

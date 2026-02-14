@@ -7,9 +7,16 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = True
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
+'=============================================================
+' Formulaire : frmTotalParCompte
+' Description : Affichage des totaux par compte comptable
+'               avec acces au formulaire des categories
+' Dependances : Form frmCat, Table Cat
+'=============================================================
 Option Compare Database
 Option Explicit
 
+' Ouvre le formulaire des categories
 Private Sub btnCat_Click()
 On Error GoTo Err_btnCat_Click
 
@@ -28,6 +35,7 @@ Err_btnCat_Click:
     
 End Sub
 
+' Ouvre le formulaire Cat filtre sur le compte selectionne
 Private Sub Cpte_Click()
     DoCmd.OpenForm "Cat", , , "cpte='" & Me.Cpte & "'"
 End Sub

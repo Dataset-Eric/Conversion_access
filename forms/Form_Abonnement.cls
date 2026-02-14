@@ -23,6 +23,7 @@ Private Const PERIOD_HEBDO As Long = 2
 Private Const PERIOD_MENS As Long = 3
 Private Const PERIOD_ANNUEL As Long = 4
 
+' Met a jour les occurrences apres modification du jour du mois annuel
 Private Sub AnJourMois_AfterUpdate()
     On Error GoTo erreur
     Occurrence_AfterUpdate
@@ -33,6 +34,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Met a jour les occurrences apres modification du jour de semaine annuel
 Private Sub AnJourSem_AfterUpdate()
 On Error GoTo erreur
     Occurrence_AfterUpdate
@@ -43,6 +45,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Met a jour les occurrences apres modification du mois annuel
 Private Sub AnMois_AfterUpdate()
 On Error GoTo erreur
     Occurrence_AfterUpdate
@@ -53,6 +56,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Met a jour les occurrences apres modification du nieme annuel
 Private Sub AnNieme_AfterUpdate()
 On Error GoTo erreur
     Occurrence_AfterUpdate
@@ -63,6 +67,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Ferme le formulaire sans sauvegarder
 Private Sub btnAnnuler_Click()
 On Error GoTo erreur
     DoCmd.Close
@@ -73,6 +78,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Valide l'abonnement et passe a un nouvel enregistrement
 Private Sub btnOk_Click()
     On Error GoTo erreur
     Occurrence_AfterUpdate
@@ -89,6 +95,7 @@ erreur:
 End Sub
 
 
+' Met a jour l'affichage et les occurrences selon la periode choisie
 Private Sub CadrePeriode_AfterUpdate()
 On Error GoTo erreur
     Affichage
@@ -100,6 +107,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Rend visible ou invisible les controles selon leur tag
 Private Sub fctVisible(ByVal Remarque As String, ByVal vis As Boolean)
 On Error GoTo erreur
     Dim obj As Object
@@ -115,6 +123,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Gere l'affichage des sections selon le type de periodicite
 Private Sub Affichage()
 On Error GoTo erreur
     Dim obj As Object
@@ -152,6 +161,7 @@ erreur:
 
 End Sub
 
+' Recalcule les occurrences apres modification de la date de debut
 Private Sub DateDebut_AfterUpdate()
 On Error GoTo erreur
     Occurrence_AfterUpdate
@@ -162,6 +172,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Recalcule les occurrences apres modification du mois
 Private Sub cboMois_AfterUpdate()
 On Error GoTo erreur
     Occurrence_AfterUpdate
@@ -172,10 +183,12 @@ erreur:
     Resume Fin
 End Sub
 
+' Ouvre le selecteur de date pour la date de debut
 Private Sub DateDebut_Click()
     InputDateField Me.DateDebut, "S�lectionner une date"
 End Sub
 
+' Recalcule les occurrences en quittant le champ date de debut
 Private Sub datedebut_Exit(Cancel As Integer)
 On Error GoTo erreur
     Occurrence_AfterUpdate
@@ -186,6 +199,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Recalcule les occurrences apres mise a jour de la date de debut
 Private Sub datedebut_Updated(Code As Integer)
 On Error GoTo erreur
     Occurrence_AfterUpdate
@@ -197,6 +211,7 @@ erreur:
    
 End Sub
 
+' Recalcule les occurrences apres mise a jour de la date de fin
 Private Sub DateFin_Updated(Code As Integer)
 On Error GoTo erreur
     Occurrence_AfterUpdate
@@ -207,10 +222,12 @@ erreur:
     Resume Fin
 End Sub
 
+' Ouvre le selecteur de date pour la date de fin
 Private Sub DateFin_Click()
     modDatePicker.InputDateField Me.DateFin, "S�lectionner une date"
 End Sub
 
+' Valide le formulaire avant la mise a jour
 Private Sub Form_BeforeUpdate(Cancel As Integer)
 On Error GoTo erreur
         Cancel = TestForm
@@ -221,6 +238,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Met a jour l'affichage a chaque changement d'enregistrement
 Private Sub Form_Current()
 On Error GoTo erreur
     Affichage
@@ -231,6 +249,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Valide tous les champs obligatoires du formulaire d'abonnement
 Function TestForm() As Boolean
 On Error GoTo erreur
     Dim annuler As Boolean
@@ -333,6 +352,7 @@ erreur:
     MsgBox Err.Number & " " & Err.Description
     Resume Fin
 End Function
+' Verifie si une date jour/mois est valide
 Private Function TestDate(jour As Long, Mois As Long) As Boolean
 On Error GoTo erreur
     TestDate = IsDate(DateSerial(Year(Now()), Mois, jour))
@@ -343,6 +363,7 @@ erreur:
     Resume Fin
 End Function
 
+' Recalcule les occurrences apres modification de l'intervalle hebdomadaire
 Private Sub hebdoIntervJour_AfterUpdate()
 On Error GoTo erreur
     Call Occurrence_AfterUpdate
@@ -355,6 +376,7 @@ End Sub
 
 
 
+' Gere le clic sur la case Lundi
 Private Sub Lundi_Click()
 On Error GoTo erreur
     MajFlagSem
@@ -366,6 +388,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Gere le clic sur la case Mardi
 Private Sub Mardi_Click()
 On Error GoTo erreur
     MajFlagSem
@@ -377,6 +400,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Gere le clic sur la case Mercredi
 Private Sub Mercredi_Click()
 On Error GoTo erreur
     MajFlagSem
@@ -388,6 +412,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Gere le clic sur la case Jeudi
 Private Sub Jeudi_Click()
 On Error GoTo erreur
     MajFlagSem
@@ -398,6 +423,7 @@ erreur:
     MsgBox Err.Number & " " & Err.Description
     Resume Fin
 End Sub
+' Gere le clic sur la case Vendredi
 Private Sub Vendredi_Click()
 On Error GoTo erreur
     MajFlagSem
@@ -408,6 +434,7 @@ erreur:
     MsgBox Err.Number & " " & Err.Description
     Resume Fin
 End Sub
+' Gere le clic sur la case Samedi
 Private Sub Samedi_Click()
 On Error GoTo erreur
     MajFlagSem
@@ -419,6 +446,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Gere le clic sur la case Dimanche
 Private Sub Dimanche_Click()
 On Error GoTo erreur
     MajFlagSem
@@ -430,6 +458,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Recalcule apres modification de l'intervalle mensuel (methode 1)
 Private Sub MensIntervMois1_AfterUpdate()
 On Error GoTo erreur
     Occurrence_AfterUpdate
@@ -440,6 +469,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Recalcule apres modification de l'intervalle mensuel (methode 2)
 Private Sub MensIntervMois2_AfterUpdate()
 On Error GoTo erreur
     Occurrence_AfterUpdate
@@ -450,6 +480,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Recalcule apres modification du jour du mois
 Private Sub MensJourMois_AfterUpdate()
 On Error GoTo erreur
     Occurrence_AfterUpdate
@@ -460,6 +491,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Recalcule apres modification du jour de semaine mensuel
 Private Sub MensJourSem_AfterUpdate()
 On Error GoTo erreur
     Occurrence_AfterUpdate
@@ -470,6 +502,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Recalcule apres modification du nieme mensuel
 Private Sub MensNieme_AfterUpdate()
 On Error GoTo erreur
     Occurrence_AfterUpdate
@@ -482,6 +515,7 @@ End Sub
 
 
 
+' Bascule le cadre hebdomadaire vers la methode par jour de semaine
 Private Sub MajFlagSem()
 On Error GoTo erreur
     Me.cadreHebdo.Value = 2
@@ -491,6 +525,7 @@ erreur:
     MsgBox Err.Number & " " & Err.Description
     Resume Fin
 End Sub
+' Calcule la date de fin selon la periodicite et les occurrences
 Private Sub Occurrence_AfterUpdate()
 On Error GoTo erreur
     If IsNull(Me.DateDebut) Or Not IsDate(Me.DateDebut) Then
@@ -540,6 +575,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Supprime tous les enregistrements de la table temporaire abotmp
 Public Sub SuppAbo()
 On Error GoTo erreur
     CurrentDb.Execute "delete * from abotmp", dbFailOnError
@@ -550,6 +586,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Calcule la prochaine date quotidienne en ajoutant l'intervalle en jours
 Private Function Quot1(DateDebut As Date, Interv As Long) As Date
 On Error GoTo erreur
     Quot1 = DateAdd("d", Interv, DateDebut)
@@ -561,6 +598,7 @@ erreur:
 End Function
 
 
+' Calcule la date de fin pour une periodicite quotidienne
 Private Function DateFinQuot1(ByVal DateDebut As Date, ByVal Interv As Long, ByVal nbrOccurrence As Long) As Date
 On Error GoTo erreur
     Dim dte As Date
@@ -581,6 +619,7 @@ erreur:
     Resume Fin
 End Function
 
+' Calcule la prochaine date hebdomadaire en ajoutant l'intervalle en semaines
 Private Function Hebdo1(DateDebut As Date, Interv As Long) As Date
 On Error GoTo erreur
     Hebdo1 = DateAdd("ww", Interv, DateDebut)
@@ -591,6 +630,7 @@ erreur:
     Resume Fin
 End Function
 
+' Calcule la date de fin pour une periodicite hebdomadaire (methode 1)
 Private Function DateFinHebdo1(DateDebut As Date, Interv As Long, nbrOccurrence As Long) As Date
 On Error GoTo erreur
     Dim dte As Date
@@ -610,6 +650,7 @@ erreur:
     Resume Fin
 End Function
 
+' Calcule la prochaine date mensuelle (methode 1 : jour fixe du mois)
 Private Function Mens1(DateDebut As Date, Interv As Long, JourMois As Long, premiere As Boolean) As Date
 On Error GoTo erreur
     Dim dte As Date
@@ -636,6 +677,7 @@ erreur:
     Resume Fin
 End Function
 
+' Calcule la date de fin pour une periodicite mensuelle (methode 1)
 Private Function DateFinMens1(DateDebut As Date, Interv As Long, nbrOccurrence As Long, JourMois As Long) As Date
 On Error GoTo erreur
     Dim I As Long
@@ -655,6 +697,7 @@ erreur:
     Resume Fin
 End Function
 
+' Calcule la prochaine date annuelle (methode 1 : jour et mois fixes)
 Private Function An1(DateDebut As Date, JourAn As Long, Mois As Long, premiere As Boolean) As Date
 On Error GoTo erreur
     Dim dte As Date
@@ -680,6 +723,7 @@ erreur:
     MsgBox Err.Number & " " & Err.Description
     Resume Fin
 End Function
+' Calcule la date de fin pour une periodicite annuelle (methode 1)
 Private Function DateFinAn1(DateDebut As Date, JourAn As Long, Mois As Long, nbrOccurrence As Long) As Date
 On Error GoTo erreur
     Dim I As Long
@@ -699,6 +743,7 @@ erreur:
     Resume Fin
 End Function
 
+' Calcule la prochaine date hebdomadaire (methode 2 : par jours de semaine coches)
 Private Function Hebdo2(DateDebut As Date, sem() As Boolean, premiere As Boolean) As Date
 On Error GoTo erreur
     Dim dte As Date
@@ -733,6 +778,7 @@ erreur:
     MsgBox Err.Number & " " & Err.Description
     Resume Fin
 End Function
+' Calcule la date de fin pour une periodicite hebdomadaire (methode 2)
 Private Function DateFinHebdo2(DateDebut As Date, occ As Long, Lundi As Boolean, Mardi As Boolean, Mercredi As Boolean, Jeudi As Boolean, Vendredi As Boolean, Samedi As Boolean, Dimanche As Boolean) As Date
     On Error GoTo erreur
     Dim sem(7) As Boolean
@@ -756,6 +802,7 @@ erreur:
     Resume Fin
 End Function
 
+' Calcule la date du nieme jour de semaine du mois
 Private Function DateNiemeJour(DateDebut As Date, Nieme As Long, JourSem As Long) As Date
 On Error GoTo erreur
     Dim dte As Date
@@ -791,6 +838,7 @@ erreur:
     MsgBox Err.Number & " " & Err.Description
     Resume Fin
 End Function
+' Calcule la prochaine date mensuelle (methode 2 : nieme jour de semaine)
 Private Function Mens2(DateDebut As Date, NbrMois As Long, Nieme As Long, JourSem As Long, premiere As Boolean)
 On Error GoTo erreur
     Dim dte As Date
@@ -819,6 +867,7 @@ erreur:
     MsgBox Err.Number & " " & Err.Description
     Resume Fin
 End Function
+' Calcule la date de fin pour une periodicite mensuelle (methode 2)
 Private Function DateFinMens2(DateDebut As Date, NbrMois As Long, NbrOcc As Long, Nieme As Long, JourSem As Long) As Date
     On Error GoTo erreur
     Dim dte As Date
@@ -838,6 +887,7 @@ erreur:
     Resume Fin
 End Function
 
+' Recalcule apres modification de l'intervalle quotidien en jours
 Private Sub QuotIntervJour_AfterUpdate()
 On Error GoTo erreur
     Occurrence_AfterUpdate
@@ -849,6 +899,7 @@ erreur:
 End Sub
 
 
+' Recherche et affiche l'enregistrement du tiers selectionne
 Private Sub cboRechTiers_AfterUpdate()
 On Error GoTo erreur
     ' Rechercher l'enregistrement correspondant au contr�le.
@@ -867,6 +918,7 @@ End Sub
 
 
 
+' Ouvre la liste des abonnements
 Private Sub btnListe_Click()
 On Error GoTo Err_btnListe_Click
 
@@ -885,6 +937,7 @@ Err_btnListe_Click:
     
 End Sub
 
+' Verifie si la date correspond a un jour de semaine coche
 Private Function PremJourSemHebdo2(sem() As Boolean, ByVal maDate As Date) As Boolean
     Dim JourSemDate As Long
     Dim I As Long
@@ -908,6 +961,7 @@ End Function
 
 
 
+' Ecrit un enregistrement dans la table temporaire des abonnements
 Private Function EcrireTbl(ByRef rst As DAO.Recordset, ByVal Tiers As Long, ByVal maDate As Date, ByVal Montant As Double) As Long
     On Error GoTo erreur
     
@@ -927,6 +981,7 @@ erreur:
     
 End Function
 
+' Recherche et affiche l'enregistrement correspondant a la selection
 Private Sub cboRech_AfterUpdate()
 On Error GoTo erreur
     ' Rechercher l'enregistrement correspondant au contr�le.
@@ -944,6 +999,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Lance le traitement des abonnements et ouvre la table temporaire
 Private Sub btnTrait_Click()
 On Error GoTo erreur
     If Me.Dirty Then Me.Dirty = False
@@ -956,6 +1012,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Remplit le tableau des jours de semaine a partir des cases cochees
 Private Sub tableauSem(ByRef sem() As Boolean)
 On Error GoTo erreur
     sem(0) = Me.Lundi
@@ -972,6 +1029,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Calcule le nieme jour de semaine d'un mois et d'une annee donnes
 Private Function NiemeAn2(DateDebut As Date, Nieme As Long, JourSem As Long, Mois As Long) As Date
 On Error GoTo erreur
     'D�termine le bon jour du mois et de l'ann�e
@@ -1005,6 +1063,7 @@ erreur:
     MsgBox Err.Number & " " & Err.Description
     Resume Fin
 End Function
+' Calcule la prochaine date annuelle (methode 2 : nieme jour de semaine d'un mois)
 Private Function An2(DateDebut As Date, Nieme As Long, JourSem As Long, Mois As Long, statut As Long) As Date
 On Error GoTo erreur
     'D�termine la bonne ann�e en testant si la date calcul�e est ant�rieur � la date pass�e en param�tre
@@ -1031,6 +1090,7 @@ erreur:
     MsgBox Err.Number & " " & Err.Description
     Resume Fin
 End Function
+' Calcule la date de fin pour une periodicite annuelle (methode 2)
 Private Function DateFinAn2(DateDebut As Date, Nieme As Long, JourSem As Long, Mois As Long, occ As Long) As Date
     'Boucle sur le nombre d'occurrence pour d�terminer la date de fin
     Dim dte As Date
@@ -1053,6 +1113,7 @@ erreur:
     MsgBox Err.Number & " " & Err.Description
     Resume Fin
 End Function
+' Genere toutes les dates de paiement pour chaque abonnement dans la table temporaire
 Private Sub Traitement()
 On Error GoTo erreur
     Dim rsAbo As DAO.Recordset
@@ -1166,6 +1227,7 @@ erreur:
     MsgBox Err.Number & " " & Err.Description
     Resume Fin
 End Function
+' Ouvre le formulaire de la liste des paiements temporaires
 Private Sub btnListePaiem_Click()
 On Error GoTo Err_btnListePaiem_Click
 
@@ -1183,6 +1245,7 @@ Err_btnListePaiem_Click:
     Resume Exit_btnListePaiem_Click
     
 End Sub
+' Ouvre le formulaire de la liste des paiements temporaires (doublon)
 Private Sub btnListepaiement_Click()
 On Error GoTo Err_btnListepaiement_Click
 

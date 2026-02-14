@@ -7,9 +7,16 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = True
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
+'=============================================================
+' Formulaire : frmCli
+' Description : Gestion des fiches clients (ajout, copie,
+'               annulation, sauvegarde, recherche, liste)
+' Dependances : frmCliListe, table Tiers
+'=============================================================
 Option Compare Database
 Option Explicit
 
+' Rechercher un enregistrement client
 Private Sub btnRech_Click()
 On Error GoTo Err_btnRech_Click
 
@@ -25,6 +32,7 @@ Err_btnRech_Click:
     Resume Exit_btnRech_Click
     
 End Sub
+' Fermer le formulaire client
 Private Sub btnClose_Click()
 On Error GoTo Err_btnClose_Click
 
@@ -39,6 +47,7 @@ Err_btnClose_Click:
     Resume Exit_btnClose_Click
     
 End Sub
+' Ajouter un nouveau client
 Private Sub btnAjout_Click()
 On Error GoTo Err_btnAjout_Click
 
@@ -53,6 +62,7 @@ Err_btnAjout_Click:
     Resume Exit_btnAjout_Click
     
 End Sub
+' Copier l'enregistrement courant
 Private Sub BtnSupp_Click()
 On Error GoTo Err_BtnSupp_Click
 
@@ -68,6 +78,7 @@ Err_BtnSupp_Click:
     Resume Exit_BtnSupp_Click
     
 End Sub
+' Annuler les modifications (ancien bouton)
 Private Sub btnZnnulrt_Click()
 On Error GoTo Err_btnZnnulrt_Click
 
@@ -83,6 +94,7 @@ Err_btnZnnulrt_Click:
     
 End Sub
 
+' Annuler les modifications en cours
 Private Sub btnAnnuler_Click()
 On Error GoTo Err_btnAnnuler_Click
 
@@ -97,6 +109,7 @@ Err_btnAnnuler_Click:
     Resume Exit_btnAnnuler_Click
     
 End Sub
+' Sauvegarder l'enregistrement en cours
 Private Sub btnSauver_Click()
 On Error GoTo Err_btnSauver_Click
 
@@ -111,6 +124,7 @@ Err_btnSauver_Click:
     Resume Exit_btnSauver_Click
     
 End Sub
+' Ouvrir la liste des clients en mode feuille de donnees
 Private Sub btnListe_Click()
 On Error GoTo Err_btnListe_Click
 

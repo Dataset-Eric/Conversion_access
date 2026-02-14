@@ -70,6 +70,7 @@ Private Sub Form_Load()
     
 End Sub
 
+' Navigue vers le dernier enregistrement du sous-formulaire
 Public Sub Dernier()
     On Error GoTo erreur
     Me.FrmLiqBalJour.SetFocus
@@ -85,6 +86,7 @@ erreur:
 
 End Sub
 
+' Ouvre le rapport de synthese du controle de caisse (complet)
 Private Sub btnOpenRepSynth_Click()
 On Error GoTo Err_btnOpenRepSynth_Click
         
@@ -100,6 +102,7 @@ Err_btnOpenRepSynth_Click:
     Resume Exit_btnOpenRepSynth_Click
     
 End Sub
+' Execute les requetes de preparation du rapport de controle de caisse
 Private Sub runReqCtrlCaisse()
     CurrentDb.Execute "Ctl00_supp", dbFailOnError
     CurrentDb.Execute "Ctl02_TermPaiem", dbFailOnError
@@ -107,6 +110,7 @@ Private Sub runReqCtrlCaisse()
     CurrentDb.Execute "Ctl05_mvtCaisse", dbFailOnError
 End Sub
 
+' Ouvre le rapport de controle de caisse officiel
 Private Sub btnRepCtrlCaisse2_Click()
 On Error GoTo Err_btnRepCtrlCaisse2_Click
 
@@ -121,6 +125,7 @@ Err_btnRepCtrlCaisse2_Click:
     Resume Exit_btnRepCtrlCaisse2_Click
     
 End Sub
+' Ouvre le rapport de comptage de caisse
 Private Sub btnComptage_Click()
 On Error GoTo Err_btnComptage_Click
     Dim stDocName As String

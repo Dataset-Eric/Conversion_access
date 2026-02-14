@@ -1,7 +1,13 @@
 Attribute VB_Name = "ModPaiement"
+'=============================================================
+' Module : ModPaiement
+' Description : Validation des codes de paiement (VCS = Virement Communication Structuree)
+' Notes : Le VCS belge est un code a 12 chiffres dont les 2 derniers sont le reste modulo 97
+'=============================================================
 Option Compare Database
 Option Explicit
 
+' Valide un code VCS (12 chiffres, modulo 97). Retourne True si le code est valide
 Public Function FctVCS(ByVal Code As String) As Boolean
     On Error GoTo erreur
     Dim VCS As String
@@ -35,6 +41,7 @@ erreur:
     Resume Fin
 End Function
 
+' Calcule le reste de la division modulo 97 d'une chaine numerique (algorithme digit par digit)
 Function ResteModulo97(ByVal str As String) As Integer
     On Error GoTo erreur
     Dim I As Integer

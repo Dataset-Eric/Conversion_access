@@ -18,10 +18,12 @@ Option Compare Database
 Option Explicit
 Dim premiereLigne As Boolean
 
+' Met a jour le taux de TVA apres changement de categorie
 Private Sub cbocat_AfterUpdate()
     Call majTvaFlag
 End Sub
 
+' Recupere le taux de TVA depuis la table Cat pour la categorie selectionnee
 Private Sub majTvaFlag()
     On Error GoTo erreur
     Dim rst As DAO.Recordset
@@ -44,6 +46,7 @@ erreur:
     MsgBox Err.Description
     Resume Fin
 End Sub
+' Verifie s'il s'agit de la premiere ligne du sous-formulaire
 Private Function PremLigne() As Boolean
     On Error GoTo erreur
     If Me.RecordsetClone.RecordCount = 0 Then
@@ -58,6 +61,7 @@ erreur:
     Resume Fin
 End Function
 
+' Actualise la liste des categories a l'entree dans le controle
 Private Sub cboCat_Enter()
     On Error GoTo erreur
     Me.cboCat.Requery
@@ -68,6 +72,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Applique la categorie par defaut du tiers si premiere ligne vide
 Private Sub cboCat_GotFocus()
     On Error GoTo erreur
     If IsNull(Me.cboCat.Value) Then
@@ -85,6 +90,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Recalcule la TVA et le total apres modification du montant HTVA
 Private Sub Htva_AfterUpdate()
     On Error GoTo erreur
     Me.Tva = Me.Htva * (Me.Taux / 100)
@@ -96,6 +102,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Recalcule la TVA et le total apres modification du taux
 Private Sub Taux_AfterUpdate()
     On Error GoTo erreur
     Me.Tva = Me.Htva * (Me.Taux / 100)
@@ -106,6 +113,7 @@ erreur:
     MsgBox Err.Description
     Resume Fin
 End Sub
+' Ouvre le formulaire de gestion des categories sur un nouvel enregistrement
 Private Sub btnCat_Click()
 On Error GoTo Err_btnCat_Click
 

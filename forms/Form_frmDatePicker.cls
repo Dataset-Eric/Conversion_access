@@ -7,11 +7,12 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = True
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
-
-' Form_frmDatePicker
-'
-' This modal dialog box prompts for a date. See documentation in modDatePicker.
-
+'=============================================================
+' Formulaire : Form_frmDatePicker
+' Description : Boite de dialogue modale de selection de date
+'               Affiche un calendrier mensuel interactif
+' Dependances : Module modDatePicker
+'=============================================================
 Option Compare Database
 Option Explicit
 
@@ -27,6 +28,7 @@ Private SelectedDay As Long ' selected day
 
 Private cmdCurrentDay As CommandButton ' day button corresponding to myDay
 
+' Initialise le calendrier avec la date courante ou la date transmise
 Private Sub Form_Load()
 
 On Error GoTo Err_Handler
@@ -242,6 +244,7 @@ Err_Handler:
     
 End Sub
 
+' Repositionne le calendrier sur la date du jour
 Private Sub Today_Click()
 
 On Error GoTo Err_Handler
@@ -261,6 +264,7 @@ Err_Handler:
 
 End Sub
 
+' Met a jour le calendrier apres modification manuelle de l'annee
 Private Sub txtYear_AfterUpdate()
 
 On Error GoTo Err_Handler
@@ -274,6 +278,7 @@ Err_Handler:
     MsgBox "Error " & Err.Number & " in txtYear_AfterUpdate procedure : " & Err.Description
     Resume Exit_Handler
 End Sub
+' Avance le calendrier d'une annee
 Private Sub cmdNextYear_Click()
 
 On Error GoTo Err_Handler
@@ -304,6 +309,7 @@ Err_Handler:
     MsgBox "Error " & Err.Number & " in cmdPrevMonth_Click procedure : " & Err.Description
     Resume Exit_Handler
 End Sub
+' Met a jour le calendrier apres selection d'un mois dans la liste
 Private Sub cboMonth_AfterUpdate()
 
 On Error GoTo Err_Handler
@@ -318,6 +324,7 @@ Err_Handler:
     Resume Exit_Handler
 
 End Sub
+' Avance le calendrier d'un mois
 Private Sub cmdNextMonth_Click()
 
 On Error GoTo Err_Handler

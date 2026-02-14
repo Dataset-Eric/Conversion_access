@@ -7,17 +7,23 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = True
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
+'=============================================================
+' Formulaire : frmLettrageVcs
+' Description : Lettrage automatique des paiements sur base des VCS
+' Dependances : Tables Pieds, PaiemDet, Requete Vcs_Lettrage
+'=============================================================
 Option Compare Database
 Option Explicit
 
+' Effectue le lettrage en marquant comme paye les pieds et paiements correspondants
 Private Sub btnLettrage_Click()
     On Error GoTo erreur
     Dim ssql
-    ssql = "update pieds set payé = true where vcs in (SELECT Vcs FROM Vcs_lettrage)"
+    ssql = "update pieds set payï¿½ = true where vcs in (SELECT Vcs FROM Vcs_lettrage)"
     CurrentDb.Execute ssql, dbFailOnError
-    ssql = "update paiemDet set payé = true where vcs in (SELECT Vcs FROM Vcs_Lettrage)"
+    ssql = "update paiemDet set payï¿½ = true where vcs in (SELECT Vcs FROM Vcs_Lettrage)"
     CurrentDb.Execute ssql, dbFailOnError
-    MsgBox "lettrage effectué sur base des VCS"
+    MsgBox "lettrage effectuï¿½ sur base des VCS"
 Fin:
     Exit Sub
 

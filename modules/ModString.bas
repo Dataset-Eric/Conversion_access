@@ -1,7 +1,12 @@
 Attribute VB_Name = "ModString"
+'=============================================================
+' Module : ModString
+' Description : Utilitaires de manipulation de chaines de caracteres
+'=============================================================
 Option Compare Database
 Option Explicit
 
+' Retourne les elements selectionnes d'une ListBox sous forme de chaine separee par des virgules
 Public Function LireListe(ByVal MaListe As ListBox) As String
     Dim Element As Variant
     Dim Lst As control

@@ -1,7 +1,16 @@
 Attribute VB_Name = "modExportFrm"
+'=============================================================
+' Module : modExportFrm
+' Description : Utilitaires d'export/import du code VBA depuis/vers Access
+'   - Export de tous les formulaires en fichiers texte
+'   - Export/import via l'editeur VBE (fichiers .cls, .bas)
+' Notes : Ces fonctions necessitent l'acces a l'editeur VBE
+'         (Outils > Options > Onglet Editeur > "Acceder au projet VBA")
+'=============================================================
 Option Compare Database
 Option Explicit
 
+' Exporte le code source de tous les formulaires en fichiers texte (SaveAsText)
 Public Sub ExportCodeOfAllForms()
 
     Dim obj As AccessObject
@@ -35,6 +44,7 @@ Public Sub ExportCodeOfAllForms()
 
 End Sub
 
+' Fonction de test : recherche un formulaire par nom (debug)
 Public Sub exp()
     Dim exportPath As String
     Dim FormName As String
@@ -48,6 +58,7 @@ Public Sub exp()
     Next
 End Sub
 
+' Verifie si un composant VBE existe par son nom
 Private Function ModuleExists(modName As String) As Boolean
     Dim vbComp As Object
     On Error Resume Next
@@ -55,6 +66,7 @@ Private Function ModuleExists(modName As String) As Boolean
     ModuleExists = Not vbComp Is Nothing
 End Function
 
+' Exporte les modules de type Document (formulaires/rapports, type=100) en fichiers .cls
 Sub ExporterCodeFormulaires()
     On Error GoTo erreur
     Dim vbComp As Object
@@ -78,6 +90,7 @@ erreur:
     MsgBox Err.Description
     Resume Fin
 End Sub
+' Importe tous les fichiers .cls d'un repertoire dans le projet VBA
 Sub ImporterTousLesCLS()
     On Error GoTo erreur
     Dim chemin As String
@@ -101,6 +114,8 @@ erreur:
 End Sub
 
 
+' Exporte tous les composants VBE (modules .bas, classes .cls, formulaires .frm)
+' Types : 1=StdModule, 2=ClassModule, 3=MSForm, 11=ActiveXDesigner, 100=Document
 Public Sub ExportAllModules()
     On Error GoTo erreur
     Dim vbProj As Object

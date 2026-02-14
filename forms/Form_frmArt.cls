@@ -7,9 +7,16 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = True
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
+'=============================================================
+' Formulaire : frmArt
+' Description : Gestion des fiches articles (ajout, copie,
+'               annulation, recherche, calcul TVA, liste)
+' Dependances : frmArtListe2, table Art
+'=============================================================
 Option Compare Database
 Option Explicit
 
+' Ajouter un nouvel enregistrement article
 Private Sub Ajout_Click()
 On Error GoTo Err_Ajout_Click
 
@@ -24,6 +31,7 @@ Err_Ajout_Click:
     Resume Exit_Ajout_Click
     
 End Sub
+' Copier l'enregistrement courant
 Private Sub BtnSupp_Click()
 On Error GoTo Err_BtnSupp_Click
 
@@ -39,6 +47,7 @@ Err_BtnSupp_Click:
     Resume Exit_BtnSupp_Click
     
 End Sub
+' Annuler les modifications en cours
 Private Sub btnAnnuler_Click()
 On Error GoTo Err_btnAnnuler_Click
 
@@ -53,6 +62,7 @@ Err_btnAnnuler_Click:
     Resume Exit_btnAnnuler_Click
     
 End Sub
+' Selectionner l'enregistrement courant pour la recherche
 Private Sub btnRech_Click()
 On Error GoTo Err_btnRech_Click
 
@@ -69,6 +79,7 @@ Err_btnRech_Click:
     
 End Sub
 
+' Recalculer la TVA apres modification du prix unitaire
 Private Sub Pu_AfterUpdate()
     On Error GoTo erreur
     CalculTva
@@ -81,6 +92,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Recalculer la TVA apres modification du taux
 Private Sub TauxTva_AfterUpdate()
  On Error GoTo erreur
     Call CalculTva
@@ -92,6 +104,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Calculer le montant TVA et le prix TVAC
 Private Sub CalculTva()
  On Error GoTo erreur
     Tva = Pu * (TauxTva / 100)
@@ -103,6 +116,7 @@ erreur:
     MsgBox Err.Number & " " & Err.Description
     Resume Fin
 End Sub
+' Ouvrir la liste des articles en mode feuille de donnees
 Private Sub btnListe_Click()
 On Error GoTo Err_btnListe_Click
 
@@ -120,6 +134,7 @@ Err_btnListe_Click:
     Resume Exit_btnListe_Click
     
 End Sub
+' Fermer le formulaire
 Private Sub btnFermer_Click()
 On Error GoTo Err_btnFermer_Click
 

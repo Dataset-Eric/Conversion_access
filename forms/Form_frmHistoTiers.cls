@@ -7,9 +7,17 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = True
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
+'=============================================================
+' Formulaire : Form_frmHistoTiers
+' Description : Historique des factures par tiers avec filtre
+'               paye/non paye et recherche par tiers
+' Dependances : Sous-formulaire HistoTiers2, formulaire frmTiers,
+'               formulaire filtreRapp08
+'=============================================================
 Option Compare Database
 Option Explicit
 
+' Filtre le sous-formulaire selon le statut paye/non paye
 Private Sub chkPaye_AfterUpdate()
     On Error GoTo erreur
     Dim SF As Object
@@ -17,7 +25,7 @@ Private Sub chkPaye_AfterUpdate()
     If Me.chkPaye = True Then
         SF.Form.FilterOn = False
     Else
-        SF.Form.Filter = "payé=" & chkPaye
+        SF.Form.Filter = "payï¿½=" & chkPaye
         SF.Form.FilterOn = True
     End If
     SF.Requery
@@ -28,11 +36,13 @@ erreur:
     Resume Fin
 End Sub
 
+' Initialise le filtre paye au chargement du formulaire
 Private Sub Form_Load()
     Call chkPaye_AfterUpdate
     Me.Modifiable8.SetFocus
 End Sub
 
+' Lance la recherche de tiers apres modification du champ de recherche
 Private Sub Modifiable8_AfterUpdate()
     On Error GoTo erreur
     Call RechTiers
@@ -42,9 +52,10 @@ erreur:
     MsgBox Err.Description
     Resume Fin
 End Sub
+' Recherche et positionne sur le tiers correspondant a l'identifiant saisi
 Private Sub RechTiers()
     On Error GoTo erreur
-    ' Rechercher l'enregistrement correspondant au contrôle.
+    ' Rechercher l'enregistrement correspondant au contrï¿½le.
     Dim rs As Object
     Me.FilterOn = False
     Set rs = Me.Recordset.Clone
@@ -59,6 +70,7 @@ erreur:
     MsgBox Err.Description
     Resume Fin
 End Sub
+' Ouvre le formulaire de filtre par date (filtreRapp08)
 Private Sub btndate_Click()
 On Error GoTo Err_btndate_Click
 
@@ -76,6 +88,7 @@ Err_btndate_Click:
     Resume Exit_btndate_Click
     
 End Sub
+' Ouvre la fiche tiers et positionne sur la reference courante
 Private Sub btnTiers_Click()
 On Error GoTo Err_btnTiers_Click
 
@@ -96,6 +109,7 @@ Err_btnTiers_Click:
     Resume Exit_btnTiers_Click
     
 End Sub
+' Actualise les donnees du formulaire et repositionne sur le tiers courant
 Private Sub btnActualiser_Click()
 On Error GoTo Err_btnActualiser_Click
 

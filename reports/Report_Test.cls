@@ -7,6 +7,10 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = True
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
+'=============================================================
+' Rapport : Test
+' Description : Rapport de test (vide)
+'=============================================================
 Option Compare Database
 Option Explicit
 

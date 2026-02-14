@@ -1,13 +1,22 @@
 Attribute VB_Name = "CtrlCaisse"
+'=============================================================
+' Module : CtrlCaisse
+' Description : Fonctions de controle de caisse
+'   - Calcul des totaux balance liquide, comptages, virements, ecarts
+'   - Deux modes : TOUT (complet) ou OFFIC (officiel, hors non-declares)
+' Dependances : Tables LiquideBalance, LiquideBalanceHisto, Comptage,
+'               TypeArgent, PaiemExt, PaiemDet, Tiers, balanceCredit
+'=============================================================
 Option Compare Database
 Option Explicit
 
+' Type de controle : TOUT = controle complet, OFFIC = controle officiel (hors non-declares)
 Enum ConstTypeCtrl
     TOUT = 1
     OFFIC = 2
 End Enum
 
-'exemple de requ�te param�tr�e
+' Exemple de requete parametree (fonction de test/demonstration)
 Function qrydef() As Double
     On Error GoTo erreur
     Dim qdf As QueryDef
@@ -37,6 +46,9 @@ End Function
 
 
 
+' Calcule le total de la balance liquide pour une date
+' En mode OFFIC, filtre sur REC_BAL (officiel) et exclut les non-declares (nd=false)
+' En mode TOUT, utilise REC_BAL_ND (tout compris)
 Public Function totalBal(ByVal DateTicket As Date, ByVal typeCtrl As ConstTypeCtrl) As Double
     Dim rst As DAO.Recordset
     Dim ssql As String
@@ -77,6 +89,7 @@ Public Function totalBal(ByVal DateTicket As Date, ByVal typeCtrl As ConstTypeCt
 
 End Function
 
+' Retourne le total du comptage pour un type de paiement donne (especes, cheques, etc.) a une date
 Public Function ComptageTypePaiem(ByVal DateTicket As Date, ByVal TypePaiement As Integer) As Double
     Dim rst As DAO.Recordset
     Dim ssql As String
@@ -106,6 +119,7 @@ Public Function ComptageTypePaiem(ByVal DateTicket As Date, ByVal TypePaiement A
 
 End Function
 
+' Retourne le total du comptage caisse hors cheques-repas pour une date
 Public Function ComptageHorsChequeRepas(ByVal DateTicket As Date) As Double
     Dim rst As DAO.Recordset
     Dim ssql As String
@@ -133,6 +147,7 @@ Public Function ComptageHorsChequeRepas(ByVal DateTicket As Date) As Double
     Set rst = Nothing
 
 End Function
+' Calcule le total des virements (tiers ref='VI') pour un journal, une date et un code virement
 Public Function Virement(ByVal idJrnl As String, ByVal DateTicket As Date, ByVal CodeVi As String) As Double
     Dim rst As DAO.Recordset
     Dim ssql As String
@@ -161,6 +176,7 @@ Public Function Virement(ByVal idJrnl As String, ByVal DateTicket As Date, ByVal
 
 End Function
 
+' Calcule le total des paiements par terminal (BANC + VISA) pour une date
 Public Function totalTermPaiem(ByVal DateTicket As Date) As Double
     Dim rst As DAO.Recordset
     Dim ssql As String
@@ -189,6 +205,7 @@ Public Function totalTermPaiem(ByVal DateTicket As Date) As Double
 
 End Function
 
+' Calcule le total du fond de caisse (journal 'FC') pour une date
 Public Function totalFondCaisse(ByVal DateTicket As Date) As Double
     Dim rst As DAO.Recordset
     Dim ssql As String
@@ -215,6 +232,7 @@ Public Function totalFondCaisse(ByVal DateTicket As Date) As Double
     Set rst = Nothing
 
 End Function
+' Retourne le solde initial (SI) d'un extrait pour un journal et une date
 Public Function SOLDEINI(ByVal IdJou As String, ByVal DateExtrait As Date) As Double
     Dim rst As DAO.Recordset
     Dim ssql As String
@@ -238,6 +256,8 @@ Public Function SOLDEINI(ByVal IdJou As String, ByVal DateExtrait As Date) As Do
 
 End Function
 
+' Calcule le total de la balance credit (montant inverse) pour une date
+' En mode OFFIC, exclut les non-declares
 Public Function BalanceCredit(ByVal DateTicket As Date, ByVal typeCtrl As ConstTypeCtrl) As Double
     Dim rst As DAO.Recordset
     Dim ssql As String
@@ -264,6 +284,9 @@ Public Function BalanceCredit(ByVal DateTicket As Date, ByVal typeCtrl As ConstT
     Set rst = Nothing
 End Function
 
+' Calcule le total des mouvements de paiement pour un journal et une date
+' Exclut : COMPTOIR, VI (virements), -ECART et +ECART
+' En mode OFFIC, exclut les non-declares
 Public Function Mvt(ByVal idJrnl As String, ByVal DateTicket As Date, ByVal typeCtrl As ConstTypeCtrl) As Double
     Dim rst As DAO.Recordset
     Dim ssql As String
@@ -294,6 +317,7 @@ Public Function Mvt(ByVal idJrnl As String, ByVal DateTicket As Date, ByVal type
 
 End Function
 
+' Retourne le total du comptage physique pour un journal et une date (arrondi a 2 decimales)
 Public Function Comptage(ByVal idJrnl As String, ByVal DateTicket As Date) As Double
     Dim rst As DAO.Recordset
     Dim ssql As String
@@ -318,6 +342,7 @@ Public Function Comptage(ByVal idJrnl As String, ByVal DateTicket As Date) As Do
 End Function
 
 
+' Calcule l'ecart de caisse pour un tiers specifique (ex: +ECART, -ECART) sur un journal et une date
 Public Function ecart(ByVal idJrnl As String, ByVal DateTicket As Date, ByVal codeTiers As String) As Double
     Dim rst As DAO.Recordset
     Dim ssql As String

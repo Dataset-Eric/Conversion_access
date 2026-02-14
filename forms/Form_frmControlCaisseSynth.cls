@@ -23,6 +23,7 @@ Option Explicit
 
 
 
+' Actualise les donnees du formulaire de liquidites
 Private Sub btnActualiser_Click()
 On Error GoTo Err_btnActualiser_Click
 
@@ -38,6 +39,7 @@ Err_btnActualiser_Click:
     
 End Sub
 
+' Cree ou recupere l'extrait de paiement pour un journal et une date donnes
 Private Function SauverExt(ByVal Jou As String, ByVal datecaisse As Date) As Double
     On Error GoTo erreur
     Dim rst As DAO.Recordset
@@ -67,6 +69,7 @@ erreur:
     Resume Fin
 End Function
 
+' Calcule le prochain numero d'extrait pour un journal donne
 Private Function NouvelExt(ByVal Jou As String) As Long
     On Error GoTo erreur
     Dim rst As DAO.Recordset
@@ -91,6 +94,7 @@ erreur:
     Resume Fin
 End Function
 
+' Comptabilise le total des ventes comptoir dans la caisse
 Private Sub btnGenVenteComptoir_Click()
     On Error GoTo erreur
     Dim IdExt As Long
@@ -117,14 +121,17 @@ erreur:
     Resume Fin
 End Sub
 
+' Comptabilise l'ecart de caisse
 Private Sub btnGenEcartCaisse_click()
     AjoutEcart "CAISS", Me.T3
 End Sub
 
+' Comptabilise l'ecart de reserve
 Private Sub btnGenEcartRes_click()
     AjoutEcart "RES", Me.ecartRes
 End Sub
 
+' Enregistre un ecart (positif ou negatif) dans le journal specifie
 Private Sub AjoutEcart(ByVal Jou As String, ByVal ctrlEcart As control)
     Dim IdExt As Long
     Dim ecart As Double
@@ -164,6 +171,7 @@ erreur:
     Resume Fin
 
 End Sub
+' Enregistre un virement interne entre caisse et reserve
 Private Sub btnVI_Click()
 On Error GoTo Err_btnVI_Click
     Dim lReserve As Double
@@ -202,6 +210,7 @@ Err_btnVI_Click:
     
 End Sub
 
+' Ecrit un mouvement de caisse dans PaiemDet pour un extrait et un tiers donnes
 Private Sub EcrCaisse(ByVal IdExt As Long, ByVal DateTicket As Date, ByVal CompteTiers As String, ByVal Montant As Double, ByVal CodeVi As String)
     On Error GoTo erreur
     Dim ssql As String
@@ -268,40 +277,49 @@ erreur:
 End Sub
 
 
+' Navigations par double-clic vers les onglets du formulaire frmliqbal
 Private Sub Bal_DblClick(Cancel As Integer)
     Forms!frmliqbal!Onglets.Value = 0
 End Sub
 
 
 
+' Naviguer vers l'onglet Terminal de paiement
 Private Sub TermPaiem_DblClick(Cancel As Integer)
     Forms!frmliqbal!Onglets.Value = 1
 End Sub
 
+' Naviguer vers l'onglet Credit
 Private Sub Credit_DblClick(Cancel As Integer)
     Forms!frmliqbal!Onglets.Value = 2
 End Sub
 
+' Naviguer vers l'onglet Mouvements de caisse
 Private Sub MvtCaisse_DblClick(Cancel As Integer)
     Forms!frmliqbal!Onglets.Value = 3
 End Sub
 
+' Naviguer vers l'onglet Comptage caisse
 Private Sub ComptageCaisse_DblClick(Cancel As Integer)
     Forms!frmliqbal!Onglets.Value = 4
 End Sub
 
+' Naviguer vers l'onglet Comptage reserve
 Private Sub ComptageRes_DblClick(Cancel As Integer)
     Forms!frmliqbal!Onglets.Value = 5
 End Sub
 
+' Naviguer vers l'onglet Fond de caisse
 Private Sub fc_DblClick(Cancel As Integer)
     Forms!frmliqbal!Onglets.Value = 6
 End Sub
 
+' Naviguer vers l'onglet Mouvements reserve
 Private Sub mvtRes_DblClick(Cancel As Integer)
     Forms!frmliqbal!Onglets.Value = 7
 End Sub
 
+' Genere le rapport de controle de caisse (non implemente)
 Public Sub CtrlCaisseRapport()
 
 End Sub

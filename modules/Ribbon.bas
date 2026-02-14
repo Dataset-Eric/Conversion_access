@@ -1,7 +1,16 @@
 Attribute VB_Name = "Ribbon"
+'=============================================================
+' Module : Ribbon
+' Description : Gestion du ruban personnalise (Ribbon XML)
+'   - Chargement du fichier menu.xml au demarrage
+'   - Dispatch des actions du ruban vers les formulaires/rapports
+' Dependances : Fichier menu.xml dans le repertoire de la base
+'               Microsoft Scripting Runtime (FileSystemObject)
+'=============================================================
 Option Compare Database
 Option Explicit
 
+' Charge le ruban personnalise depuis le fichier menu.xml
 Public Function LoadRibbon()
     On Error GoTo erreur
     Dim strXML As String
@@ -26,6 +35,7 @@ erreur:
 End Function
 
 
+' Ouvre un formulaire par son nom
 Public Sub ouvrirForm(ByVal nomForm As String)
 
 On Error GoTo erreur
@@ -39,14 +49,18 @@ erreur:
     Resume Fin
 End Sub
 
+' Action directe : ouvre le formulaire des categories
 Public Sub cat_action(ByVal control As IRibbonControl)
     ouvrirForm "frmCat"
 End Sub
 
+' Action groupe categories (non implementee)
 Public Sub grpCat_action(ByVal control As IRibbonControl)
     
 End Sub
 
+' Dispatcher principal du ruban : ouvre le formulaire/rapport correspondant au bouton clique
+' Les identifiants (control.Id) correspondent aux attributs id dans menu.xml
 Public Sub ouvrirForm_action(ByVal control As IRibbonControl)
    
     Select Case control.Id
@@ -154,6 +168,7 @@ Public Sub ouvrirForm_action(ByVal control As IRibbonControl)
     End Select
 End Sub
 
+' Ouvre le rapport des resultats mensuels en apercu avant impression
 Private Sub resultatMens()
 On Error GoTo Err_btnCatMois_Click
 

@@ -21,6 +21,7 @@ Private Sub BascFiltre_Click()
     Me.FilterOn = Not BascFiltre.Value
 End Sub
 
+' Recherche et positionne sur le tiers selectionne dans la liste
 Private Sub cboTiersRech_AfterUpdate()
     On Error GoTo erreur
     ' Rechercher l'enregistrement correspondant au contr�le.
@@ -37,6 +38,7 @@ erreur:
 End Sub
 
 
+' Active ou desactive le filtre par nom
 Private Sub chkNom_AfterUpdate()
     On Error GoTo erreur
     If chkNom.Value = True Then
@@ -51,6 +53,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Filtre les factures par montant exact
 Private Sub btnFiltreM_Click()
    
     If Me.btnFiltreM.Value = True Then
@@ -64,6 +67,7 @@ Private Sub btnFiltreM_Click()
     End If
 End Sub
 
+' Filtre les factures par fourchette de montants
 Private Sub btnFiltreM2_Click()
     If Me.btnFiltreM2.Value = True Then
         TiersFact.Form.Filter = "Total>=" & Me.Montant1 & " and Total<=" & Me.Montant2
@@ -75,9 +79,11 @@ Private Sub btnFiltreM2_Click()
     End If
 End Sub
 
+' Applique le filtre paye/non paye lors du changement de la case a cocher
 Private Sub chkPaye_AfterUpdate()
     Call FiltreNonPaye
 End Sub
+' Filtre le sous-formulaire pour afficher uniquement les factures non payees
 Private Sub FiltreNonPaye()
     On Error GoTo erreur
     Dim fact As Object
@@ -98,6 +104,7 @@ erreur:
 End Sub
 
 
+' Initialise les filtres au chargement du formulaire
 Private Sub Form_Load()
     Dim rs As DAO.Recordset
     Me.chkPaye = True
@@ -105,6 +112,7 @@ Private Sub Form_Load()
     Call FiltreNonPaye
     Call btnFiltreM_Click
 End Sub
+' Sauvegarde et ferme le formulaire
 Private Sub btnFermer_Click()
 On Error GoTo Err_btnFermer_Click
 

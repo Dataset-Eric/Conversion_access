@@ -7,9 +7,16 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = True
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
+'=============================================================
+' Formulaire : frmListPaiement
+' Description : Liste des paiements avec ouverture du
+'               formulaire de paiement au double-clic
+' Dependances : Form frmPaiem
+'=============================================================
 Option Compare Database
 Option Explicit
 
+' Ouvre le formulaire de paiement pour l'enregistrement selectionne
 Private Sub btnOk_Click()
 On Error GoTo Err_btnOk_Click
 
@@ -31,9 +38,11 @@ Err_btnOk_Click:
     
 End Sub
 
+' Double-clic sur l'identifiant : ouvre le formulaire de paiement
 Private Sub Id_DblClick(Cancel As Integer)
     Call btnOk_Click
 End Sub
+' Ferme le formulaire de liste des paiements
 Private Sub btnClose_Click()
 On Error GoTo Err_btnClose_Click
 

@@ -7,9 +7,16 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = True
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
+'=============================================================
+' Formulaire : HistoTiers2
+' Description : Historique des tiers avec navigation vers le detail
+'               des achats, ventes et paiements
+' Dependances : Formulaires Date, AchatsVentes, FinPrinc, Table Jou
+'=============================================================
 Option Compare Database
 Option Explicit
 
+' Ouvre le formulaire de selection de date
 Private Sub cmdDate_Click()
 On Error GoTo Err_cmdDate_Click
 
@@ -28,6 +35,7 @@ Err_cmdDate_Click:
     
 End Sub
 
+' Double-clic sur une piece pour ouvrir le formulaire d'achat, vente ou paiement
 Private Sub Piece_DblClick(Cancel As Integer)
     On Error GoTo erreur
     Dim rst As DAO.Recordset

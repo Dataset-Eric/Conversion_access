@@ -9,24 +9,26 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 '=============================================================
 ' Formulaire : Form_frmLigneV
-' Description : Gestion des lignes de détail des documents de vente
+' Description : Gestion des lignes de dï¿½tail des documents de vente
 '               Recherche d'articles, calcul TVA, gestion des remises
 ' Sous-formulaire de : frmVentes (via frmPiedsV)
-' Dépendances : frmPiedsV, frmArtListe, tables LignesV/Art/Tiers
+' Dï¿½pendances : frmPiedsV, frmArtListe, tables LignesV/Art/Tiers
 '=============================================================
 Option Compare Database
 Option Explicit
 
-' Dernière date de livraison saisie (reportée entre les lignes)
+' Derniï¿½re date de livraison saisie (reportï¿½e entre les lignes)
 Dim maDate As Date
 
+' Sauvegarder la derniere date de livraison saisie
 Private Sub DateLiv_AfterUpdate()
     If Not IsNull(Me.DateLiv) And IsDate(Me.DateLiv) Then
-        'sauvegarde de la dernière date de livraison
+        'sauvegarde de la derniï¿½re date de livraison
         maDate = Me.DateLiv
     End If
 End Sub
 
+' Initialiser la date de livraison par defaut lors de la prise de focus
 Private Sub DateLiv_GotFocus()
     On Error GoTo erreur
     Dim rs As Object
@@ -56,6 +58,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Memoriser la date de livraison a la perte de focus
 Private Sub DateLiv_LostFocus()
     On Error GoTo erreur
     If Not IsNull(Me.DateLiv) Then
@@ -71,10 +74,11 @@ erreur:
     Resume Fin
 End Sub
 
+' Empecher l'ajout si aucun document n'est selectionne
 Private Sub Form_BeforeInsert(Cancel As Integer)
 On Error GoTo erreur
     If IsNull(Me.IdVente) Then
-        MsgBox "Attention Ninique, tu dois choisir un numéro de document existant ou bien cliquer sur Ajouter!"
+        MsgBox "Attention Ninique, tu dois choisir un numï¿½ro de document existant ou bien cliquer sur Ajouter!"
         Forms!frmventes.Form!btnAjout.SetFocus
         Cancel = True
     End If
@@ -86,9 +90,10 @@ erreur:
     Resume Fin
 End Sub
 
+' Recalculer les montants apres modification du prix unitaire
 Private Sub Pu_AfterUpdate()
 On Error GoTo erreur
-    'Recalcul après que le prix unitaire ai changé
+    'Recalcul aprï¿½s que le prix unitaire ai changï¿½
     Call Calcul
 Fin:
     Exit Sub
@@ -98,9 +103,10 @@ erreur:
     Resume Fin
 End Sub
 
+' Recalculer les montants apres modification de la quantite
 Private Sub Q_AfterUpdate()
 On Error GoTo erreur
-    'Recalcul après que la quantité ai changé
+    'Recalcul aprï¿½s que la quantitï¿½ ai changï¿½
     Call Calcul
 Fin:
     Exit Sub
@@ -110,9 +116,10 @@ erreur:
     Resume Fin
 End Sub
 
+' Recalculer les montants apres modification de la remise
 Private Sub Remise_AfterUpdate()
 On Error GoTo erreur
-    'Recalcul après que la remise ai changé
+    'Recalcul aprï¿½s que la remise ai changï¿½
     Call Calcul
 Fin:
     Exit Sub
@@ -122,9 +129,10 @@ erreur:
     Resume Fin
 End Sub
 
+' Recalculer les montants apres modification du taux de TVA
 Private Sub TauxTva_AfterUpdate()
 On Error GoTo erreur
-    'Recalcul après que le taux de tva ai changé
+    'Recalcul aprï¿½s que le taux de tva ai changï¿½
     Call Calcul
 Fin:
     Exit Sub
@@ -136,6 +144,7 @@ End Sub
 
 
 
+' Rechercher un article par cle, id ou designation
 Public Function RechArt(cle As String) As Boolean
 On Error GoTo erreur
     'Recherche l'article sur base de la cle1 ou sur base de l'id
@@ -170,7 +179,7 @@ On Error GoTo erreur
             reponse = True
         Else
             rst.Close
-            'Recherche d'un article sur base du libellé
+            'Recherche d'un article sur base du libellï¿½
             MonFiltre = "Designation like '*" & cle & "*'"
             ssql = "select * from art where " & MonFiltre
             Set rst = CurrentDb.OpenRecordset(ssql, dbOpenSnapshot)
@@ -184,7 +193,7 @@ On Error GoTo erreur
                     DoCmd.Restore
                 End If
             Else
-                MsgBox "Article non trouvé !"
+                MsgBox "Article non trouvï¿½ !"
                 reponse = False
             End If
         End If
@@ -199,9 +208,10 @@ erreur:
     MsgBox Err.Number & " " & Err.Description
     Resume Fin
 End Function
+' Copier les donnees de l'article trouve dans les champs du formulaire
 Public Sub copier(ByVal rst As Recordset)
 On Error GoTo erreur
-    'Mise à jour des champs du formulaire  une fois l'article trouvés
+    'Mise ï¿½ jour des champs du formulaire  une fois l'article trouvï¿½s
     Dim Prix As Double
     Dim prixRemise As Double
     Dim s As String
@@ -222,6 +232,7 @@ erreur:
     MsgBox Err.Number & " " & Err.Description
     Resume Fin
 End Sub
+' Calculer les montants HTVA, TVA et total de la ligne
 Public Sub Calcul()
 On Error GoTo erreur
     'Calcul la tva
@@ -238,9 +249,10 @@ erreur:
 End Sub
 
 
+' Rechercher le taux de remise par defaut du client
 Private Function RemCli(IdCli As Long) As Double
 On Error GoTo erreur
-    'Recherche le montant de la remise par défaut du client
+    'Recherche le montant de la remise par dï¿½faut du client
     Dim ssql As String
     Dim rstCli As DAO.Recordset
     ssql = "select remise from tiers where id=" & IdCli
@@ -258,6 +270,7 @@ erreur:
     Resume Fin
 End Function
 
+' Ouvrir la fiche de l'article selectionne
 Private Sub btnArt_Click()
 On Error GoTo Err_btnArt_Click
 
@@ -278,9 +291,10 @@ Err_btnArt_Click:
     
 End Sub
 
+' Lancer la recherche d'article apres saisie du code
 Public Sub txtArt_AfterUpdate()
 On Error GoTo erreur
-    'Recherche l'article lors de la mise à jour si le code n'est pas null
+    'Recherche l'article lors de la mise ï¿½ jour si le code n'est pas null
     If Not IsNull(Me.txtArt) Then
         If RechArt(Me.txtArt) = False Then
            Me.Q.SetFocus

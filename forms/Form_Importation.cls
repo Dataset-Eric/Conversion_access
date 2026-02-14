@@ -7,9 +7,16 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = True
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
+'=============================================================
+' Formulaire : Importation
+' Description : Importation d'articles depuis un fichier Excel
+'               avec mise a jour de la table Art
+' Dependances : Table ArticlesXls, Art, Formulaire frmArtListe
+'=============================================================
 Option Compare Database
 Option Explicit
 
+' Importe les articles depuis le fichier Excel selectionne
 Private Sub btnImport_Click()
     On Error GoTo erreur
     CurrentDb.Execute "delete * from articlesXls", dbFailOnError
@@ -26,11 +33,13 @@ erreur:
 
 End Sub
 
+' Lance la mise a jour des articles
 Private Sub btnMaj_Click()
     Call MajArt
 End Sub
 
 
+' Ouvre la boite de dialogue pour selectionner le fichier Excel
 Private Sub btnOuvrir_click()
     On Error GoTo erreur
     Dim fd As Office.FileDialog
@@ -48,6 +57,7 @@ erreur:
     MsgBox Err.Description
     Resume Fin
 End Sub
+' Met a jour la table Art avec les donnees importees depuis ArticlesXls
 Private Sub MajArt()
     On Error GoTo erreur
     Dim ArtXls As DAO.Recordset

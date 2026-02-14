@@ -7,9 +7,16 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = True
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
+'=============================================================
+' Formulaire : frmGraphGroupeTiers
+' Description : Affichage graphique des groupes de tiers
+'               Filtrage par type et impression des rapports
+' Dependances : formulaire Date, rapports RappGroupeTiers, RappFinTarte
+'=============================================================
 Option Compare Database
 Option Explicit
 
+' Filtrer les enregistrements selon le type de tiers selectionne
 Private Sub cboTypeTiers_AfterUpdate()
     On Error GoTo erreur
     Dim rs As Object
@@ -24,9 +31,11 @@ erreur:
     Resume Fin
 End Sub
 
+' Rafraichir le graphique apres changement de type
 Private Sub cboTypeTiers_Change()
     Me.graph1.Requery
 End Sub
+' Ouvrir le formulaire de selection de date
 Private Sub Commande10_Click()
 On Error GoTo Err_Commande10_Click
 
@@ -44,6 +53,7 @@ Err_Commande10_Click:
     Resume Exit_Commande10_Click
     
 End Sub
+' Ouvrir le rapport des groupes de tiers
 Private Sub BtnRapport_Click()
 On Error GoTo Err_BtnRapport_Click
 
@@ -60,6 +70,7 @@ Err_BtnRapport_Click:
     Resume Exit_BtnRapport_Click
     
 End Sub
+' Ouvrir le rapport graphique en camembert
 Private Sub btnGraphique_Click()
 On Error GoTo Err_btnGraphique_Click
 

@@ -7,10 +7,16 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = True
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
+'=============================================================
+' Rapport : HistoTiers
+' Description : Historique des operations par tiers
+' Dependances : Formulaire FiltreRapp05
+'=============================================================
 Option Compare Database
 Option Explicit
 
+' Annulation du rapport si aucune donnee trouvee
 Private Sub Report_NoData(Cancel As Integer)
-    MsgBox "Aucunes données trouvées"
+    MsgBox "Aucunes donnï¿½es trouvï¿½es"
     Cancel = True
 End Sub

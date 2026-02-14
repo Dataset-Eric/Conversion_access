@@ -7,9 +7,15 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = True
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
+'=============================================================
+' Formulaire : Listing_Tva
+' Description : Listing TVA avec export Excel et apercu rapport
+' Dependances : Formulaire Date, Rapport Listing_tva2, Excel
+'=============================================================
 Option Compare Database
 Option Explicit
 
+' Ouvre le formulaire de selection de date
 Private Sub btndate_Click()
 On Error GoTo Err_btndate_Click
 
@@ -28,6 +34,7 @@ Err_btndate_Click:
     Resume Exit_btndate_Click
     
 End Sub
+' Actualise les donnees du formulaire
 Private Sub btnactu_Click()
 On Error GoTo Err_btnactu_Click
     Me.Requery
@@ -42,15 +49,18 @@ Err_btnactu_Click:
     
 End Sub
 
+' Exporte le listing TVA vers un fichier Excel
 Private Sub btnExportXls_Click()
 
     DoCmd.TransferSpreadsheet acExport, acSpreadsheetTypeExcel12Xml, "Listing_tva2", "Listing_tva", True
     
 End Sub
 
+' Rafraichit les donnees a l'activation du formulaire
 Private Sub Form_Activate()
     Me.Requery
 End Sub
+' Ouvre une instance d'Excel
 Private Sub Commande34_Click()
 On Error GoTo Err_Commande34_Click
 
@@ -70,6 +80,7 @@ Err_Commande34_Click:
     Resume Exit_Commande34_Click
     
 End Sub
+' Ouvre le rapport Listing_tva2 en apercu
 Private Sub btnetat_Click()
 On Error GoTo Err_btnetat_Click
 

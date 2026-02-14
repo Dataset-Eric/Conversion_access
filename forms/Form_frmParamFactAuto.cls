@@ -7,13 +7,21 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = True
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
+'=============================================================
+' Formulaire : frmParamFactAuto
+' Description : Parametrage de la facturation automatique
+'               Validation des champs et preparation des donnees
+' Dependances : Requetes FactAuto_00/04/05, Formulaire frmFactAuto, Table Tiers
+'=============================================================
 Option Compare Database
 Option Explicit
 
+' Annule et ferme le formulaire
 Private Sub btnAnnuler_Click()
     DoCmd.Close
 End Sub
 
+' Valide les parametres et prepare les donnees pour la facturation automatique
 Private Sub btnOk_Click()
     On Error GoTo erreur
     If TestZone() = True Then
@@ -33,13 +41,16 @@ erreur:
     Resume Fin
 End Sub
 
+' Met a jour la date de facture avec la date de fin
 Private Sub DateFin_AfterUpdate()
     Me.DateFacture = Me.DateFin
 End Sub
 
+' Restaure la fenetre au chargement
 Private Sub Form_Load()
     DoCmd.Restore
 End Sub
+' Valide tous les champs obligatoires du formulaire
 Private Function TestZone() As Boolean
 On Error GoTo erreur
     Dim msg As String
@@ -104,6 +115,7 @@ erreur:
     MsgBox Err.Description
     Resume Fin
 End Function
+' Coche automatiquement les tiers configures pour la facturation automatique
 Private Sub CocherTiers()
     On Error GoTo erreur
     Dim rsFactAuto As DAO.Recordset
@@ -122,6 +134,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Verifie si un tiers est coche pour la facturation automatique
 Private Function EstCoch�(TiersId As Long) As Boolean
     On Error GoTo erreur
     Dim rst As DAO.Recordset
@@ -142,6 +155,7 @@ erreur:
     Resume Fin
 End Function
 
+' Deplace le focus sur le bouton OK quand la remarque perd le focus
 Private Sub RemFacture_LostFocus()
     Me.btnOk.SetFocus
 End Sub

@@ -1,7 +1,13 @@
 Attribute VB_Name = "ModVentes"
+'=============================================================
+' Module : ModVentes
+' Description : Fonctions de calcul pour les ventes (TVA, HTVA, totaux, numerotation)
+' Dependances : Tables tva, piedsV ; Formulaire frmVentes
+'=============================================================
 Option Compare Database
 Option Explicit
 
+' Retourne le taux de TVA pour un code TVA donne (ex: "A" -> 21%)
 Public Function FctTaux(Code As String) As Double
     On Error GoTo erreur
     Dim rst As DAO.Recordset
@@ -21,6 +27,7 @@ erreur:
     Resume Fin
 End Function
 
+' Ouvre le formulaire frmVentes filtre sur un journal et positionne sur un document
 Public Sub RechDoc(Jou As String, Doc As Integer)
     On Error GoTo erreur
     DoCmd.OpenForm "frmVentes", acNormal, , "Jou='" & Jou & "'"
@@ -34,6 +41,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Retourne le prochain numero de document (MAX(DOC)+1) pour un journal de vente
 Public Function NumPieds(Jou As String) As Integer
     On Error GoTo erreur
     Dim ssql As String
@@ -57,6 +65,7 @@ erreur:
     MsgBox Err.Number & " " & Err.Description
     Resume Fin
 End Function
+' Calcule le montant TVA : HTVA * (Taux / 100)
 Public Function CalculTva(ByVal Q As Double, ByVal Pu As Double, ByVal Remise As Integer, ByVal Taux As Integer) As Double
     On Error GoTo erreur
     CalculTva = CalculHtva(Q, Pu, Remise) * (Taux / 100)
@@ -67,6 +76,7 @@ erreur:
     Resume Fin
 End Function
 
+' Calcule le montant HTVA : Quantite * PrixUnitaire - Remise en pourcentage
 Public Function CalculHtva(ByVal Q As Double, ByVal Pu As Double, ByVal Remise As Integer) As Double
     On Error GoTo erreur
     CalculHtva = Q * Pu - (Q * Pu * Remise / 100)
@@ -77,6 +87,7 @@ erreur:
     Resume Fin
 End Function
 
+' Calcule le montant TTC : HTVA + TVA
 Public Function CalculTotal(ByVal Q As Double, ByVal Pu As Double, ByVal Remise As Integer, ByVal Taux As Integer) As Double
     On Error GoTo erreur
     CalculTotal = CalculHtva(Q, Pu, Remise) + CalculHtva(Q, Pu, Remise) * (Taux / 100)

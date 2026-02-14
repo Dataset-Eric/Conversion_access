@@ -22,12 +22,14 @@ Private Sub AnneeClot_AfterUpdate()
     Call MajZones
 End Sub
 
+' Lancer la reouverture apres validation des zones
 Private Sub btnOk_Click()
     If TestZone() Then
         Call ReouvSolde
     End If
 End Sub
 
+' Fermer le formulaire
 Private Sub Commande20_Click()
 On Error GoTo Err_Commande20_Click
 
@@ -42,6 +44,7 @@ Err_Commande20_Click:
     
 End Sub
 
+' Mettre a jour les dates, pieces et comptes selon l'annee de cloture
 Private Sub MajZones()
     Me.DateAch = fctDateReouv(Me.AnneeClot)
     Me.DateVen = fctDateReouv(Me.AnneeClot)
@@ -53,6 +56,7 @@ Private Sub MajZones()
     Me.PieceFin = 1
 End Sub
 
+' Rechercher l'identifiant d'une categorie comptable par son code
 Private Function idCat(Cat As String) As Long
     Dim rst As DAO.Recordset
     Set rst = CurrentDb.OpenRecordset("select id from cat where cpte= '" & Cat & "'", dbOpenSnapshot)
@@ -66,14 +70,17 @@ Private Function idCat(Cat As String) As Long
     Set rst = Nothing
 End Function
 
+' Calculer la date de reouverture (1er janvier de l'annee suivante)
 Private Function fctDateReouv(ByVal anneecloture As Long) As Date
     fctDateReouv = DateSerial(anneecloture + 1, 1, 1)
 End Function
 
+' Calculer le numero de piece de reouverture
 Private Function fctPieceReouv(ByVal anneecloture As Long) As Long
     fctPieceReouv = str(Right(anneecloture, 1) + 1) & "000"
 End Function
 
+' Valider tous les champs du formulaire avant la reouverture
 Private Function TestZone() As Boolean
     Dim test As Boolean
     Dim r As VbMsgBoxResult
@@ -139,6 +146,7 @@ Private Function TestZone() As Boolean
     TestZone = test
 End Function
 
+' Generer les pieces de reouverture des soldes tiers
 Private Sub ReouvSolde()
     On Error GoTo erreur
     Dim rsReouv As DAO.Recordset
@@ -223,6 +231,7 @@ erreur:
 
 End Sub
 
+' Restaurer la fenetre a l'ouverture du formulaire
 Private Sub Form_Open(Cancel As Integer)
     DoCmd.Restore
 End Sub

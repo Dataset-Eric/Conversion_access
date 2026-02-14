@@ -9,30 +9,33 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 '=============================================================
 ' Formulaire : Form_frmPiece2
-' Description : Sous-formulaire de pièce comptable - gestion des
-'               échéances, années et validation des VCS
-' Dépendances : Form_frmPiece, Form_frmAVDetail, FctVCS
+' Description : Sous-formulaire de piï¿½ce comptable - gestion des
+'               ï¿½chï¿½ances, annï¿½es et validation des VCS
+' Dï¿½pendances : Form_frmPiece, Form_frmAVDetail, FctVCS
 '=============================================================
 Option Compare Database
 Option Explicit
 
+' Initialiser la date d'echeance avec la date de la piece parente
 Private Sub Echeance_GotFocus()
     If IsNull(Me.Echeance) Then
         Me.Echeance = Me.Parent.Form!frmPiece!Date
     End If
 End Sub
 
+' Empecher l'ajout si la date d'echeance est nulle
 Private Sub Form_BeforeInsert(Cancel As Integer)
     If IsNull(Me.Echeance) Then
-        MsgBox "La date d'échéance ne peut être nulle !"
+        MsgBox "La date d'ï¿½chï¿½ance ne peut ï¿½tre nulle !"
         Me.Echeance.SetFocus
         Cancel = True
     End If
 End Sub
 
+' Valider l'echeance et l'annee avant la mise a jour
 Private Sub Form_BeforeUpdate(Cancel As Integer)
     If IsNull(Me.Echeance) Then
-        MsgBox "La date d'échéance ne peut être nulle !"
+        MsgBox "La date d'ï¿½chï¿½ance ne peut ï¿½tre nulle !"
         Me.Echeance.SetFocus
         Cancel = True
     Else
@@ -41,13 +44,14 @@ Private Sub Form_BeforeUpdate(Cancel As Integer)
         End If
     End If
     If IsNull(Me.Annee) Then
-        MsgBox "Veuillez indiquer l'année"
+        MsgBox "Veuillez indiquer l'annï¿½e"
         Me.Annee.SetFocus
         Cancel = True
     End If
 
 End Sub
 
+' Positionner le focus sur le champ echeance
 Private Sub Form_GotFocus()
     On Error GoTo erreur
     Me.Echeance.SetFocus
@@ -59,6 +63,7 @@ erreur:
 End Sub
 
 
+' Deplacer le focus vers le sous-formulaire de detail
 Private Sub Rem_LostFocus()
 On Error GoTo erreur
     Me.Parent.Form!frmAVDetail.SetFocus
@@ -69,6 +74,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Valider le numero VCS avant la mise a jour
 Private Sub vcs_BeforeUpdate(Cancel As Integer)
 On Error GoTo erreur
     If FctVCS(VCS) = False Then

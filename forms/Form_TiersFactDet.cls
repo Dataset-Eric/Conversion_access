@@ -7,6 +7,11 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = True
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
+'=============================================================
+' Formulaire : TiersFactDet
+' Description : Detail des factures par tiers
+' Dependances : Table Pieds, Lignes
+'=============================================================
 Option Compare Database
 Option Explicit
 

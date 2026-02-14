@@ -7,9 +7,15 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = True
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
+'=============================================================
+' Formulaire : ListPieds
+' Description : Liste des pieds de piece avec ouverture de detail
+' Dependances : Formulaires frmPieds, frmRech
+'=============================================================
 Option Compare Database
 Option Explicit
 
+' Ferme le formulaire
 Private Sub btnClose_Click()
 On Error GoTo Err_btnClose_Click
 
@@ -24,6 +30,7 @@ Err_btnClose_Click:
     
 End Sub
 
+' Ouvre le detail de la piece selectionnee en mode edition
 Private Sub btnOk_Click()
     On Error GoTo erreur
     Dim fPiece As String
@@ -42,6 +49,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Double-clic sur le nom ouvre le detail de la piece
 Private Sub Nom_DblClick(Cancel As Integer)
     Call btnOk_Click
 End Sub

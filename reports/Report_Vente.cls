@@ -7,9 +7,15 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = True
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
+'=============================================================
+' Rapport : Vente
+' Description : Rapport d'impression de facture de vente avec gestion de visibilite des champs
+' Dependances : Formulaires frmPiedsV, frmVentes
+'=============================================================
 Option Compare Database
 Option Explicit
 
+' Masque les colonnes de detail si aucun article sur la ligne
 Private Sub D�tail_Print(Cancel As Integer, PrintCount As Integer)
     If IsNull(Me.art) Then
         DateLiv.visible = False
@@ -34,6 +40,7 @@ Private Sub Report_Activate()
     'MsgBox "report_activate"
 End Sub
 
+' Verification de l'impression et mise a jour du statut imprime dans piedsV
 Private Sub Report_Close()
     On Error GoTo erreur
     Dim rep As Long
@@ -53,6 +60,7 @@ erreur:
 End Sub
 
 
+' Application du filtre sur l'identifiant de la piece a l'ouverture
 Private Sub Report_Open(Cancel As Integer)
     On Error GoTo erreur
     Me.Filter = "id=" & Forms!frmventes.Form!frmPiedsV!Id
@@ -69,6 +77,8 @@ Private Sub Report_Page()
       'MsgBox "report_page"
 End Sub
 
+' Gestion de la visibilite des elements de fin de page selon la pagination
+' Les controles avec Tag="FINPAGE" ne sont visibles que sur la derniere page
 Private Sub Cacher()
     On Error GoTo erreur
     Dim obj As Object
@@ -94,6 +104,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Masquage du champ Imprime dans l'en-tete de page
 Private Sub ZoneEnt�tePage_Print(Cancel As Integer, PrintCount As Integer)
     Me.Imprim�.visible = False
     'If IsNull(Me.Fax) Then
@@ -108,6 +119,7 @@ Private Sub ZonePiedPage_Format(Cancel As Integer, FormatCount As Integer)
     
 End Sub
 
+' Appel de la procedure Cacher lors de l'impression du pied de page
 Private Sub ZonePiedPage_Print(Cancel As Integer, PrintCount As Integer)
     'MsgBox "Impression"
     Call Cacher

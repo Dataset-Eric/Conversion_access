@@ -1,8 +1,19 @@
 Attribute VB_Name = "ModDate"
+'=============================================================
+' Module : ModDate
+' Description : Fonctions utilitaires de manipulation de dates
+'   - Conversion numero de mois en nom francais
+'   - Calcul de tranches d'echeance pour la balance agee
+'   - Validation de dates (limite dans le passe)
+'   - Navigation semaine/mois (courante, prochaine)
+' Dependances : Requete croisee balAgee_5 (les tranches T0-T8 doivent correspondre)
+'=============================================================
 Option Compare Database
 Option Explicit
 
-Public Const NbrAnnee = 5 'Permet de v�rifier la incoh�rence d'une date trop ancienne
+Public Const NbrAnnee = 5 'Permet de verifier l'incoherence d'une date trop ancienne
+
+' Retourne le nom francais d'un mois (1=Janvier ... 12=Decembre)
 Public Function fctMois(I As Integer) As String
 On Error GoTo erreur
     Select Case I
@@ -38,6 +49,11 @@ erreur:
     Resume Fin
 End Function
 
+' Determine la tranche d'echeance pour la balance agee
+' Tranches basees sur l'ecart en jours entre DateRef et Echeance :
+'   T0: <= -90j (tres en retard), T1: -89 a -60j, T2: -59 a -30j, T3: -29 a -1j (en retard)
+'   T4: 0 a 29j (a jour), T5: 30 a 59j, T6: 60 a 89j, T7: >= 90j (long terme)
+' ATTENTION : modifier les entetes de la requete croisee balAgee_5 si modification des tranches
 Public Function Tranche(DateRef As Date, Echeance As Date) As String
     On Error GoTo erreur
     Dim T(9) As String
@@ -83,6 +99,7 @@ erreur:
     
 End Function
 
+' Verifie si une date est anterieure a 2011 (premiere facture). Retourne True si la date est trop ancienne
 Public Function DateLimite(maDate As Date, NbrAnnee As Integer) As Boolean
     On Error GoTo erreur
     'modif du 8/12/2018 � la demande de fabrice
@@ -104,6 +121,7 @@ erreur:
     Resume Fin
 End Function
 
+' Renseigne date1 et date2 avec le lundi et dimanche de la semaine prochaine
 Public Sub SemProchaine(ByRef date1 As Variant, ByRef date2 As Variant)
     On Error GoTo erreur
     Dim dte1 As Date
@@ -123,6 +141,7 @@ erreur:
     MsgBox Err.Description
     Resume Fin
 End Sub
+' Renseigne date1 et date2 avec le lundi et dimanche de la semaine courante
 Public Sub SemCourante(ByRef date1, ByRef date2)
     On Error GoTo erreur
     Dim dte1 As Date
@@ -143,12 +162,14 @@ erreur:
     Resume Fin
 End Sub
 
+' Retourne le nombre de jours dans un mois donne
 Public Function DaysInMonth(ByVal nMonth As Integer, ByVal nYear As Integer) As Integer
 
     DaysInMonth = Day(DateAdd("d", -1, DateAdd("m", 1, DateSerial(nYear, nMonth, 1))))
 
 End Function
 
+' Renseigne date1 et date2 avec le premier et dernier jour du mois courant
 Public Sub MoisCourant(ByRef date1, ByRef date2)
     On Error GoTo erreur
     Dim dte1 As Date
@@ -164,6 +185,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Renseigne date1 et date2 avec le premier et dernier jour du mois prochain
 Public Sub MoisProchain(ByRef date1, ByRef date2)
     On Error GoTo erreur
     Dim dte1 As Date
@@ -178,6 +200,7 @@ erreur:
     MsgBox Err.Description
     Resume Fin
 End Sub
+' Borne une echeance a une annee : retourne le 1er janvier si avant, le 31 decembre si apres, sinon la date elle-meme
 Public Function DateCalc(ByVal Echeance As Date, ByVal Annee As Integer) As Date
     On Error GoTo erreur
     

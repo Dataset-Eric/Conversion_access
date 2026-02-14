@@ -9,10 +9,10 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 '=============================================================
 ' Formulaire : Form_frmLiqBal
-' Description : Formulaire principal de liquidités et balance
-'               (contrôle caisse, rapports, comptage)
-' Dépendances : Form_FrmLiqBalJour, rapports CtlCaisse et
-'               CtlCaisseSynth, requêtes Ctl00-Ctl05
+' Description : Formulaire principal de liquiditï¿½s et balance
+'               (contrï¿½le caisse, rapports, comptage)
+' Dï¿½pendances : Form_FrmLiqBalJour, rapports CtlCaisse et
+'               CtlCaisseSynth, requï¿½tes Ctl00-Ctl05
 '=============================================================
 Option Compare Database
 Option Explicit
@@ -31,6 +31,7 @@ Err_btnActualiserTout_Click:
     
 End Sub
 
+' Ouvrir le rapport de controle de caisse non definitif
 Private Sub btnCtlCaisseND_Click()
     Dim stDocName As String
     runReqCtrlCaisse
@@ -38,6 +39,7 @@ Private Sub btnCtlCaisseND_Click()
     DoCmd.OpenReport stDocName, acViewPreview, , , , 2
 End Sub
 
+' Ouvrir le rapport de controle de caisse total
 Private Sub btnCtlCaisseTotal_Click()
     Dim stDocName As String
     runReqCtrlCaisse
@@ -45,6 +47,7 @@ Private Sub btnCtlCaisseTotal_Click()
     DoCmd.OpenReport stDocName, acViewPreview, , , , 1
 End Sub
 
+' Ouvrir le formulaire principal de gestion financiere
 Private Sub btnOuvrirCaisse_Click()
 On Error GoTo Err_btnOuvrirCaisse_Click
 
@@ -63,11 +66,13 @@ Err_btnOuvrirCaisse_Click:
     
 End Sub
 
+' Positionner sur le dernier enregistrement au chargement
 Private Sub Form_Load()
     Dernier
     
 End Sub
 
+' Se positionner sur le dernier enregistrement du sous-formulaire
 Public Sub Dernier()
     On Error GoTo erreur
     Me.FrmLiqBalJour.SetFocus
@@ -83,6 +88,7 @@ erreur:
 
 End Sub
 
+' Ouvrir le rapport de synthese de controle de caisse complet
 Private Sub btnOpenRepSynth_Click()
 On Error GoTo Err_btnOpenRepSynth_Click
         
@@ -98,6 +104,7 @@ Err_btnOpenRepSynth_Click:
     Resume Exit_btnOpenRepSynth_Click
     
 End Sub
+' Executer les requetes de controle de caisse (suppression, terminal, credit, mouvements)
 Private Sub runReqCtrlCaisse()
     CurrentDb.Execute "Ctl00_supp", dbFailOnError
     CurrentDb.Execute "Ctl02_TermPaiem", dbFailOnError
@@ -105,6 +112,7 @@ Private Sub runReqCtrlCaisse()
     CurrentDb.Execute "Ctl05_mvtCaisse", dbFailOnError
 End Sub
 
+' Ouvrir le rapport de controle de caisse officiel
 Private Sub btnRepCtrlCaisse2_Click()
 On Error GoTo Err_btnRepCtrlCaisse2_Click
 
@@ -119,6 +127,7 @@ Err_btnRepCtrlCaisse2_Click:
     Resume Exit_btnRepCtrlCaisse2_Click
     
 End Sub
+' Ouvrir le rapport de comptage de caisse
 Private Sub btnComptage_Click()
 On Error GoTo Err_btnComptage_Click
     Dim stDocName As String

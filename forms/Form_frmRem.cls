@@ -7,29 +7,40 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = True
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
+'=============================================================
+' Formulaire : frmRem
+' Description : Gestion des remarques et echeances sur les
+'               documents de vente (reference, date echeance)
+' Dependances : frmVentes, frmPiedsV, frmLigneV
+'=============================================================
 Option Compare Database
 Option Explicit
 
+' Verifier la date d'echeance apres modification
 Private Sub DateEch_AfterUpdate()
-    Call VérifDateEch
+    Call Vï¿½rifDateEch
 End Sub
 
-Private Sub VérifDateEch()
+' Controler que la date d'echeance n'est pas anterieure a la date du document
+Private Sub Vï¿½rifDateEch()
     If Me.DateEch < Forms!frmventes.Form!frmPiedsV!Date Then
-        MsgBox "Attention, la date d'échéance est inférieur à la date du document"
+        MsgBox "Attention, la date d'ï¿½chï¿½ance est infï¿½rieur ï¿½ la date du document"
         Me.Ref.SetFocus
         Me.DateEch.SetFocus
     End If
 End Sub
 
+' Verifier la date d'echeance a la perte de focus
 Private Sub DateEch_LostFocus()
-    VérifDateEch
+    Vï¿½rifDateEch
 End Sub
 
+' Verifier la date d'echeance avant la sauvegarde
 Private Sub Form_BeforeUpdate(Cancel As Integer)
-    Call VérifDateEch
+    Call Vï¿½rifDateEch
 End Sub
 
+' Deplacer le focus vers les lignes de vente apres saisie de la reference
 Private Sub Ref_AfterUpdate()
     Forms!frmventes.Form!frmLigneV.SetFocus
     Forms!frmventes.Form!frmLigneV!DateLiv.SetFocus

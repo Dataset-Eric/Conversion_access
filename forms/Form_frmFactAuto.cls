@@ -7,13 +7,20 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = True
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
+'=============================================================
+' Formulaire : frmFactAuto
+' Description : Generation des factures automatiques pour les tiers coches
+' Dependances : Tables FactAuto_05, Pieds, Lignes, Fonction NumSuivant, CatDefaut
+'=============================================================
 Option Compare Database
 Option Explicit
 
+' Annule et ferme le formulaire
 Private Sub btnCancel_Click()
     DoCmd.Close
 End Sub
 
+' Genere les factures automatiques dans les tables Pieds et Lignes
 Private Sub btnOk_Click()
     On Error GoTo erreur
     'Recordset Facture automatique
@@ -28,9 +35,9 @@ Private Sub btnOk_Click()
     Set rsPieds = CurrentDb.OpenRecordset("Pieds", dbOpenDynaset)
     Set rsLignes = CurrentDb.OpenRecordset("Lignes", dbOpenDynaset)
     
-    'Parcourir la table des factures automatiques céchées
+    'Parcourir la table des factures automatiques cï¿½chï¿½es
     Do While Not rsFA.EOF
-        'Création d'une nouvelle facture automatique
+        'Crï¿½ation d'une nouvelle facture automatique
         rsPieds.AddNew
         rsPieds!JOURNAL = Me.JrnlFact
         rsPieds!Piece = NumSuivant("Pieds", "Piece", Me.JrnlFact)
@@ -40,7 +47,7 @@ Private Sub btnOk_Click()
         rsPieds!Rem = Me.RemFact & " "
         rsPieds!Annee = Me.Annee
         rsPieds.Update
-        'Ajout du détail de la facture automatique
+        'Ajout du dï¿½tail de la facture automatique
         rsLignes.AddNew
         rsLignes!IdPieds = rsPieds!Id
         rsLignes!Cat = CatDefaut(rsFA!TiersId)
@@ -53,7 +60,7 @@ Private Sub btnOk_Click()
         rsFA.MoveNext
     Loop
     
-    MsgBox "Les factures automatiques ont été générées dans le journal " & Me.JrnlFact
+    MsgBox "Les factures automatiques ont ï¿½tï¿½ gï¿½nï¿½rï¿½es dans le journal " & Me.JrnlFact
     DoCmd.Close
     rsFA.Close
     rsPieds.Close

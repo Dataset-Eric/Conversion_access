@@ -38,6 +38,7 @@ Err_btnCli_Click:
     
 End Sub
 
+' Sauvegarder et rafraichir les sous-formulaires apres selection du client
 Private Sub cboCli_AfterUpdate()
 On Error GoTo erreur
     If Me.Dirty Then Me.Dirty = False
@@ -55,10 +56,12 @@ erreur:
 End Sub
 
 
+' Rafraichir la liste des clients lors de la prise de focus
 Private Sub cboCli_GotFocus()
     Me.cboCli.Requery
 End Sub
 
+' Valider le client, la date et le numero de document avant sauvegarde
 Private Sub Form_BeforeUpdate(Cancel As Integer)
 On Error GoTo erreur
     If cboCli = 0 Or IsNull(cboCli) Then
@@ -86,6 +89,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Rafraichir les lignes et remarques lors du changement d'enregistrement
 Private Sub Form_Current()
 On Error GoTo erreur
     Forms!frmventes.Form!frmLigneV.Requery
@@ -99,6 +103,7 @@ erreur:
 End Sub
 
 
+' Calculer et mettre a jour les totaux HTVA, TVA et TVAC du document
 Private Sub MajTotTva()
 On Error GoTo erreur
     Dim ssql As String
@@ -148,6 +153,7 @@ End Sub
 
 
 
+' Lancer la mise a jour des pieds de document
 Private Sub Commande12_Click()
 On Error GoTo Err_Commande12_Click
 
@@ -218,6 +224,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Remettre a zero puis recalculer tous les totaux TVA du document
 Public Sub MajPieds()
 On Error GoTo erreur
     Call RemiseZeroPieds
@@ -271,6 +278,7 @@ erreur:
     MsgBox Err.Number & " " & Err.Description
     Resume Fin
 End Sub
+' Supprimer le document de vente apres confirmation
 Private Sub BtnSupp_Click()
 On Error GoTo Err_BtnSupp_Click
     Dim num As String
@@ -295,6 +303,7 @@ Err_BtnSupp_Click:
     Resume Exit_BtnSupp_Click
     
 End Sub
+' Determiner le prochain numero de document pour un journal donne
 Private Function NouvNum(Jou As String) As Long
     On Error GoTo erreur
     Dim rst As Object

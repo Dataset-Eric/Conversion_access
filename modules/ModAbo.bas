@@ -1,7 +1,13 @@
 Attribute VB_Name = "ModAbo"
+'=============================================================
+' Module : ModAbo
+' Description : Calculs lies aux abonnements
+' Dependances : Table abotmp
+'=============================================================
 Option Compare Database
 Option Explicit
 
+' Calcule le total des montants d'abonnements sur une periode (hors enregistrements ignores)
 Public Function TotalAbo(Debut As Date, Fin As Date) As Double
     Dim s As String
     Dim rst As DAO.Recordset

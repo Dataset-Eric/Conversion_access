@@ -7,9 +7,16 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = True
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
+'=============================================================
+' Formulaire : frmRech
+' Description : Recherche de documents avec filtres par
+'               journal, tiers, date et numero de piece
+' Dependances : Form ListPieds, Table Tiers
+'=============================================================
 Option Compare Database
 Option Explicit
 
+' Applique les filtres et ouvre le formulaire ListPieds avec les criteres de recherche
 Private Sub btnOk_Click()
     On Error GoTo erreur
     Dim fJou As String
@@ -49,6 +56,7 @@ erreur:
     
 End Sub
 
+' Mise a jour du filtre tiers avant changement du cadre de selection
 Private Sub cadreTiers_BeforeUpdate(Cancel As Integer)
     On Error GoTo erreur
     Call filtreTiers
@@ -58,6 +66,7 @@ erreur:
     MsgBox Err.Description
     Resume Fin
 End Sub
+' Filtre la liste des tiers selon le type selectionne (F/C/P)
 Private Sub filtreTiers()
     On Error GoTo erreur
     Dim ssql As String
@@ -81,6 +90,7 @@ erreur:
 End Sub
 
 
+' Ferme le formulaire de recherche
 Private Sub btnClose_Click()
 On Error GoTo Err_btnClose_Click
 

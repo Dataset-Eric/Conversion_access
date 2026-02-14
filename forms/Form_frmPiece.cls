@@ -40,6 +40,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Deplacer le focus vers l'echeance du sous-formulaire Piece2
 Private Sub btnTiers_LostFocus()
     On Error GoTo erreur
     Me.Parent.Form!frmPiece2.SetFocus
@@ -51,6 +52,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Valider le type de tiers avant la mise a jour
 Private Sub cboTiers_BeforeUpdate(Cancel As Integer)
     Dim flag As Boolean
     flag = False
@@ -58,6 +60,7 @@ Private Sub cboTiers_BeforeUpdate(Cancel As Integer)
     Cancel = Not flag
 End Sub
 
+' Sauvegarder et rafraichir les sous-formulaires apres selection du tiers
 Private Sub cboTiers_LostFocus()
     On Error GoTo erreur
     If Me.Dirty Then Me.Dirty = False
@@ -73,6 +76,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Valider la date avant la mise a jour de l'enregistrement
 Private Sub Form_BeforeUpdate(Cancel As Integer)
     If IsNull(Me.Date) Then
         MsgBox "La date ne peut �tre nulle"
@@ -85,6 +89,7 @@ Private Sub Form_BeforeUpdate(Cancel As Integer)
 
 End Sub
 
+' Rafraichir les sous-formulaires lors du changement d'enregistrement
 Sub Form_Current()
 
     Dim ParentDocName As String
@@ -111,6 +116,7 @@ Form_Current_Err:
 
 End Sub
 
+' Mettre a jour le taux TVA depuis la categorie selectionnee
 Public Sub majTaux()
     On Error GoTo erreur
     Dim rst As DAO.Recordset
@@ -133,6 +139,7 @@ erreur:
     MsgBox Err.Description
     Resume Fin
 End Sub
+' Ouvrir le formulaire de gestion des types de tiers
 Private Sub btnTypeTiers_Click()
 On Error GoTo Err_btnTypeTiers_Click
 
@@ -150,6 +157,7 @@ Err_btnTypeTiers_Click:
     Resume Exit_btnTypeTiers_Click
     
 End Sub
+' Supprimer la facture en cours apres confirmation
 Private Sub btnSup_Click()
 On Error GoTo Err_btnSup_Click
     Dim ssql As String

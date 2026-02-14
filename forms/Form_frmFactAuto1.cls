@@ -9,17 +9,19 @@ Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
 '=============================================================
 ' Formulaire : Form_frmFactAuto1
-' Description : Création automatique de factures comptables
-'               Génére en-tête + détail dans une transaction
+' Description : Crï¿½ation automatique de factures comptables
+'               Gï¿½nï¿½re en-tï¿½te + dï¿½tail dans une transaction
 ' Ouvert depuis : FinDet (bouton btnFactAuto)
-' Dépendances : FinPrinc, FinDet, tables Pieds/Lignes
+' Dï¿½pendances : FinPrinc, FinDet, tables Pieds/Lignes
 '=============================================================
 Option Compare Database
 Option Explicit
 
+' Annule et ferme le formulaire de facture automatique
 Private Sub btnAnnuler_Click()
     DoCmd.Close
 End Sub
+' Valide que tous les champs obligatoires sont remplis et coherents
 Private Function TestForm() As Boolean
     On Error GoTo erreur
     Dim ok As Boolean
@@ -27,12 +29,12 @@ Private Function TestForm() As Boolean
     ok = True
     
     If IsNull(Me.txtAnnee) Or IsNull(Me.cboCat) Or IsNull(Me.cboTiers) Or IsNull(Me.txtDate) Or IsNull(Me.txtEcheance) Or IsNull(Me.txtJou) Or Me.txtMontant = 0 Or IsNull(Me.txtPiece) Then
-        MsgBox "Veuillez complèter les zones vides"
+        MsgBox "Veuillez complï¿½ter les zones vides"
         ok = False
     End If
     
     If Me.txtAnnee <> Year(Me.txtDate) Then
-        If MsgBox("Attention l'année ne correspond pas à la date, voulez-vous corriger o/n ?", vbYesNo) = vbYes Then
+        If MsgBox("Attention l'annï¿½e ne correspond pas ï¿½ la date, voulez-vous corriger o/n ?", vbYesNo) = vbYes Then
             ok = False
         Else
             ok = True
@@ -48,7 +50,7 @@ erreur:
     Resume Fin
 End Function
 
-' Crée une facture automatique (en-tête + détail) dans une transaction
+' Crï¿½e une facture automatique (en-tï¿½te + dï¿½tail) dans une transaction
 Private Sub btnOk_Click()
     On Error GoTo erreur
 
@@ -67,7 +69,7 @@ Private Sub btnOk_Click()
     DBEngine.BeginTrans
     inTransaction = True
 
-    'En-tôte de la facture
+    'En-tï¿½te de la facture
     rsPieds.AddNew
     rsPieds!JOURNAL = Me.txtJou
     rsPieds!Piece = Me.txtPiece
@@ -84,11 +86,11 @@ Private Sub btnOk_Click()
     End If
 
     rsPieds!Annee = Me.txtAnnee
-    rsPieds!Payé = Me.chkPayé
-    Forms!finprinc!FinDet!Payé = True
+    rsPieds!Payï¿½ = Me.chkPayï¿½
+    Forms!finprinc!FinDet!Payï¿½ = True
     rsPieds.Update
 
-    'Dôtail de la facture
+    'Dï¿½tail de la facture
     rsLignes.AddNew
     rsLignes!IdPieds = rsPieds!Id
     rsLignes!Cat = Me.cboCat
@@ -102,7 +104,7 @@ Private Sub btnOk_Click()
     DBEngine.CommitTrans
     inTransaction = False
     DoCmd.Close
-    MsgBox "La facture automatique a été enregistrée"
+    MsgBox "La facture automatique a ï¿½tï¿½ enregistrï¿½e"
 
 Fin:
     If Not rsPieds Is Nothing Then rsPieds.Close
@@ -118,6 +120,7 @@ erreur:
 
 End Sub
 
+' Met a jour les informations apres selection d'une categorie
 Private Sub cbocat_AfterUpdate()
 On Error GoTo erreur
     'Me.txtcat = Lib("cat", Me.cboCat, "nomcat")
@@ -130,6 +133,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Pre-remplit les champs depuis le formulaire FinPrinc/FinDet a l'ouverture
 Private Sub Form_Open(Cancel As Integer)
     On Error GoTo erreur
     
@@ -140,7 +144,7 @@ Private Sub Form_Open(Cancel As Integer)
     Me.txtEcheance = Forms!finprinc!FinDet!Date
     Me.txtRem = Forms!finprinc!FinDet!Rem
     Me.txtAnnee = Forms!finprinc!FinExt!Annee
-    Me.chkPayé = True
+    Me.chkPayï¿½ = True
     Me.cboCat = CatDefaut(Me.cboTiers)
     'Me.txtcat = Lib("cat", Me.cboCat, "NomCat")
     Me.txtMontant = Forms!finprinc!FinDet!Montant * (-1)

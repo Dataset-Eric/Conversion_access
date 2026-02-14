@@ -7,11 +7,17 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = True
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
+'=============================================================
+' Formulaire : Graph_pourc
+' Description : Graphique en pourcentage du chiffre d'affaires
+' Dependances : Formulaires FiltrePer, FiltreRapp03
+'=============================================================
 Option Compare Database
 Option Explicit
 
-Private Sub Périodee_Click()
-On Error GoTo Err_Périodee_Click
+' Ouvre le filtre de periode
+Private Sub Pï¿½riodee_Click()
+On Error GoTo Err_Pï¿½riodee_Click
 
     Dim stDocName As String
     Dim stLinkCriteria As String
@@ -19,19 +25,21 @@ On Error GoTo Err_Périodee_Click
     stDocName = "FiltrePer"
     DoCmd.OpenForm stDocName, , , stLinkCriteria
 
-Exit_Périodee_Click:
+Exit_Pï¿½riodee_Click:
     Exit Sub
 
-Err_Périodee_Click:
+Err_Pï¿½riodee_Click:
     MsgBox Err.Description
-    Resume Exit_Périodee_Click
+    Resume Exit_Pï¿½riodee_Click
     
 End Sub
 
+' Actualise les donnees du graphique
 Private Sub btnActualiser_Click()
     Me.graph1.Requery
     
 End Sub
+' Rafraichit l'affichage du formulaire
 Private Sub Commande6_Click()
 On Error GoTo Err_Commande6_Click
 
@@ -46,6 +54,7 @@ Err_Commande6_Click:
     Resume Exit_Commande6_Click
     
 End Sub
+' Ouvre le filtre du rapport categories
 Private Sub btnrapp_Click()
 On Error GoTo Err_btnrapp_Click
 

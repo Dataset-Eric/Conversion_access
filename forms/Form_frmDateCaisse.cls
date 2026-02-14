@@ -7,9 +7,16 @@ Attribute VB_GlobalNameSpace = False
 Attribute VB_Creatable = True
 Attribute VB_PredeclaredId = True
 Attribute VB_Exposed = False
+'=============================================================
+' Formulaire : frmDateCaisse
+' Description : Selection de periode pour les rapports de caisse
+'               avec calcul automatique des dates
+' Dependances : Formulaire frmMenu, Rapports de caisse
+'=============================================================
 Option Compare Database
 Option Explicit
 
+' Ouvre le rapport de caisse avec les dates selectionnees
 Private Sub btnOk_Click()
     On Error GoTo erreur
     DoCmd.OpenReport Forms!frmmenu.nomRapport, acViewPreview
@@ -20,6 +27,7 @@ erreur:
     Resume Fin
 End Sub
 
+' Remplit les dates de debut et fin selon la periode choisie dans la liste
 Private Sub LstPer_DblClick(Cancel As Integer)
     On Error GoTo erreur
     Dim auj As Date
@@ -81,6 +89,7 @@ erreur:
     MsgBox Err.Description
     Resume Fin
 End Sub
+' Calcule le nombre de jours dans le mois de la date passee en parametre
 Function JoursDansLeMois(dteDateArgument As Date) As Long
     On Error GoTo erreur
     Dim entJours As Long
@@ -98,6 +107,7 @@ erreur:
 End Function
 
 
+' Ferme le formulaire sans action
 Private Sub btnAnnuler_Click()
 On Error GoTo Err_btnAnnuler_Click
 

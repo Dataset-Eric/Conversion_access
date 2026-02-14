@@ -1,7 +1,16 @@
 Attribute VB_Name = "ModuleLiaison"
+'=============================================================
+' Module : ModuleLiaison
+' Description : Gestion de la liaison entre la base front-end (interface) et la base back-end (donnees)
+'   La base back-end porte le meme nom que la base courante avec le suffixe "_be"
+' Dependances : Microsoft Scripting Runtime (FileSystemObject)
+'=============================================================
 Option Compare Database
 Option Explicit
 
+' Relie toutes les tables de la base back-end a la base courante
+' 1. Supprime toutes les tables liees existantes
+' 2. Lie toutes les tables non-systeme de la base back-end
 Public Sub Liaison()
     On Error GoTo erreur
     Dim nomDb2 As String
@@ -63,6 +72,8 @@ erreur:
     Resume Fin
 End Sub
 
+' Construit le chemin de la base back-end en ajoutant "_be" avant l'extension
+' Ex: "MaBase.accdb" -> "MaBase_be.accdb"
 Function AjouterBE() As String
     Dim nomDb As String
     Dim pos As Integer
